@@ -230,3 +230,19 @@ node scripts/screenshots.mjs
 ## 许可
 
 MIT © KannaKuron
+
+## Local pinned copy
+
+This repo is the Kinsman4249 pinned copy of npm package `dsh-ide-git`. `main`
+carries `0.42.1` for Linux `web` (tag `upstream/0.42.1`); `macos-desktop`
+carries `0.43.0` for macOS `desktop` (tag `upstream/0.43.0`). Local changes live
+in the source files and in `patches/local.patch`: deleted-repo guard, cached
+deleted rows, manual path guard, and all-repos scrollbar.
+
+Install it as a local DSH bundle:
+
+```bash
+dsh plugin --profile <profile> add ~/github/dsh-ide-git
+```
+
+Refresh only when a DSH update causes an incompatibility; see `UPSTREAM.md`.

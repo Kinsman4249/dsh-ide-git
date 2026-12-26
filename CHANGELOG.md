@@ -4,6 +4,14 @@ All notable changes to this repository are documented in this file.
 
 ## [Unreleased]
 
+## [0.43.0] - 2026-12-25
+
+### Added
+
+- macOS `desktop` branch `macos-desktop` with pristine npm package
+  `dsh-ide-git@0.43.0`; baseline tag `upstream/0.43.0`.
+- Applied the same local patch (anchors match 0.42.1 and 0.43.0).
+
 ## v0.42.1 — 2026-12-25
 
 ### Added

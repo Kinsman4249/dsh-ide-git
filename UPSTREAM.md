@@ -1,20 +1,21 @@
 # Upstream
 
 - Package: `dsh-ide-git`
-- Pinned version: `0.43.0`
+- Pinned version: `0.43.0` (macOS `desktop` branch `macos-desktop`)
 - Upstream source: https://github.com/KannaKuron/dsh-ide-git
 - Baseline tag: `upstream/0.43.0`
-- Pristine tarball: `dsh-ide-git-0.42.1.tgz`
-- npm shasum: `f2b13f1ea32599c463507854b1fce17544bae7ac`
+- Pristine tarball: `dsh-ide-git-0.43.0.tgz`
+- npm shasum: `64ce6a294e7df6dfd0e0ff7a706aabee74e6885c`
 - npm integrity:
-  `sha512-FHQpgPlMwAKTZ[...]E1Li+fn6bx3Ow==`
+  `sha512-z+sZfd76HXb1z[...]n1r0xIY5/pY+Q==`
 - Local changes: deleted-repo guard, cached deleted rows, manual path guard,
   all-repos scrollbar; upstream tests imported from tag `v0.42.1` and adapted
   to the local deleted-repo behavior.
 
 Profile divergence: the Linux `web` profile uses 0.42.1; the macOS `desktop`
-profile docs use 0.43.0. Keep one branch/tag per profile rather than
-auto-updating. Refresh only when a DSH update causes an incompatibility.
+profile docs use 0.43.0. The Linux baseline is `main` with tag
+`upstream/0.42.1`; the macOS baseline is `macos-desktop` with tag
+`upstream/0.43.0`. Refresh only when a DSH update causes an incompatibility.
 
 Refresh procedure:
 

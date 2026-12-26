@@ -1,8 +1,8 @@
 # AGENTS.md
 
-dsh-ide-git is a pinned copy of npm package dsh-ide-git@0.42.1.
+dsh-ide-git is a pinned copy of npm package dsh-ide-git@0.43.0 (macOS branch).
 Upstream source repo: https://github.com/KannaKuron/dsh-ide-git.
-Baseline tag: upstream/0.42.1.
+Baseline tag: upstream/0.43.0.
 
 Commands:
   pnpm install

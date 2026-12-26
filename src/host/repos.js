@@ -151,8 +151,7 @@ async function scanReposCold(cwd) {
      consumer that decorates or reorders what it received must not write
      through into the next request's answer. */
   if (cached !== undefined && Date.now() - cached.at < REPOS_CACHE_TTL_MS) {
-    // Kinsman4249/dsh-ide-git patch: drop cached deleted checkouts
-    return { cached: true, rows: cached.rows.map((row) => ({ ...row })).filter((row) => existsSync(row.path)) }
+    return { cached: true, rows: cached.rows.map((row) => ({ ...row })) }
   }
   const list = []
   const self = await runGit(cwd, ['rev-parse', '--show-toplevel'])
@@ -222,8 +221,6 @@ async function branchOrNull(root) {
  *  not inside any working tree; `repos` below tolerates that per entry. */
 async function resolveManualRepo(value) {
   const dir = requireAbsolute(value, 'path')
-  // Kinsman4249/dsh-ide-git patch: deleted manual path guard
-  if (!existsSync(dir)) throw new PanelError('repo-missing', 'repository path does not exist: ' + dir, 409)
   const result = await runGit(dir, ['rev-parse', '--show-toplevel'])
   if (result.code !== 0) throw new PanelError('not-a-repo', 'not a git repository: ' + dir, 409)
   const top = result.stdout.trim()

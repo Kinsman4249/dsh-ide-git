@@ -1,9 +1,9 @@
 # Upstream
 
 - Package: `dsh-ide-git`
-- Pinned version: `0.42.1`
+- Pinned version: `0.43.0`
 - Upstream source: https://github.com/KannaKuron/dsh-ide-git
-- Baseline tag: `upstream/0.42.1`
+- Baseline tag: `upstream/0.43.0`
 - Pristine tarball: `dsh-ide-git-0.42.1.tgz`
 - npm shasum: `f2b13f1ea32599c463507854b1fce17544bae7ac`
 - npm integrity:

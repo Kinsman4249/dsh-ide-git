@@ -13,8 +13,9 @@
   to the local deleted-repo behavior.
 
 Profile divergence: the Linux `web` profile uses 0.42.1; the macOS `desktop`
-profile docs use 0.43.0. Keep one branch/tag per profile rather than
-auto-updating. Refresh only when a DSH update causes an incompatibility.
+profile docs use 0.43.0. The Linux baseline is `main` with tag
+`upstream/0.42.1`; the macOS baseline is `macos-desktop` with tag
+`upstream/0.43.0`. Refresh only when a DSH update causes an incompatibility.
 
 Refresh procedure:
 

@@ -1,0 +1,34 @@
+# AGENTS.md
+
+dsh-ide-git is a pinned copy of npm package dsh-ide-git@0.42.1.
+Upstream source repo: https://github.com/KannaKuron/dsh-ide-git.
+Baseline tag: upstream/0.42.1.
+
+Commands:
+  pnpm install
+  pnpm test
+  node --check src/index.js
+
+Install into DSH:
+  dsh plugin --profile <profile> add ~/github/dsh-ide-git
+  or plugin_manager install_bundle with the absolute repo path.
+
+Do not auto-update from npm. Refresh only when a DSH update causes an incompatibility:
+  scripts/refresh-npm.sh <new-version>
+  reapply patches/local.patch
+  pnpm install
+  pnpm test
+  update compatibility fields
+  commit and tag the new baseline
+
+Supply chain:
+- Pin exact versions; keep pnpm-lock.yaml.
+- Review install/build scripts.
+- Never run an automatic latest update.
+
+Boundaries:
+- Keep AGENTS.md, UPSTREAM.md, patches/, scripts/ repo-owned.
+- Keep LICENSE and upstream attribution.
+- Local changes: deleted-repo guard, cached deleted rows, manual path guard,
+  and all-repos scrollbar. Tests are imported from upstream v0.42.1 for local
+  verification.

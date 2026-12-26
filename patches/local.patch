@@ -1,0 +1,62 @@
+diff --git a/src/client.js b/src/client.js
+index bb2362f..c24881f 100644
+--- a/src/client.js
++++ b/src/client.js
+@@ -19370,7 +19370,8 @@ window.__ModuleLoader__.load({
+       '.dig-root-narrow .dig-viewmode-label{display:none}',
+       '.dig-topbar-all{gap:8px}',
+       '.dig-all-count{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums}',
+-      '.dig-body-all{padding:8px;overflow:auto}',
++      // Kinsman4249/dsh-ide-git patch: all-repos scrollbar
++      '.dig-body.dig-body-all{padding:8px;overflow:auto}',
+       '.dig-all{display:flex;flex-direction:column;gap:8px;min-height:0;flex:1}',
+       '.dig-all-head{display:flex;align-items:center;gap:8px;flex:none;min-height:20px}',
+       '.dig-all-note{color:var(--dsw-alias-label-tertiary);font-size:12px;white-space:nowrap}',
+diff --git a/src/host/git.js b/src/host/git.js
+index 077fd9d..47a3c7d 100644
+--- a/src/host/git.js
++++ b/src/host/git.js
+@@ -8,7 +8,7 @@
+ 
+ import { spawn } from 'node:child_process'
+ 
+-import { realpathSync } from 'node:fs'
++import { existsSync, realpathSync } from 'node:fs'
+ 
+ import path from 'node:path'
+ 
+@@ -100,6 +100,11 @@ function runGit(cwd, args, options = {}) {
+   const timeoutMs = options.timeoutMs === undefined ? DEFAULT_TIMEOUT_MS : options.timeoutMs
+   const startedAt = Date.now()
+   return new Promise((resolve, reject) => {
++    // Kinsman4249/dsh-ide-git patch: deleted repo path guard
++    if (!existsSync(cwd)) {
++      reject(new PanelError('repo-missing', 'repository path does not exist: ' + cwd, 409))
++      return
++    }
+     let child
+     try {
+       child = spawn(gitBinary(), args, { cwd, windowsHide: true, env: gitEnv() })
+diff --git a/src/host/repos.js b/src/host/repos.js
+index 953af41..b739390 100644
+--- a/src/host/repos.js
++++ b/src/host/repos.js
+@@ -151,7 +151,8 @@ async function scanReposCold(cwd) {
+      consumer that decorates or reorders what it received must not write
+      through into the next request's answer. */
+   if (cached !== undefined && Date.now() - cached.at < REPOS_CACHE_TTL_MS) {
+-    return { cached: true, rows: cached.rows.map((row) => ({ ...row })) }
++    // Kinsman4249/dsh-ide-git patch: drop cached deleted checkouts
++    return { cached: true, rows: cached.rows.map((row) => ({ ...row })).filter((row) => existsSync(row.path)) }
+   }
+   const list = []
+   const self = await runGit(cwd, ['rev-parse', '--show-toplevel'])
+@@ -221,6 +222,8 @@ async function branchOrNull(root) {
+  *  not inside any working tree; `repos` below tolerates that per entry. */
+ async function resolveManualRepo(value) {
+   const dir = requireAbsolute(value, 'path')
++  // Kinsman4249/dsh-ide-git patch: deleted manual path guard
++  if (!existsSync(dir)) throw new PanelError('repo-missing', 'repository path does not exist: ' + dir, 409)
+   const result = await runGit(dir, ['rev-parse', '--show-toplevel'])
+   if (result.code !== 0) throw new PanelError('not-a-repo', 'not a git repository: ' + dir, 409)
+   const top = result.stdout.trim()

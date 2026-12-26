@@ -31,4 +31,4 @@ Boundaries:
 - Keep LICENSE and upstream attribution.
 - Local changes: deleted-repo guard, cached deleted rows, manual path guard,
   and all-repos scrollbar. Tests are imported from upstream v0.42.1 for local
-  verification.
+  verification and adapted to the local deleted-repo behavior.

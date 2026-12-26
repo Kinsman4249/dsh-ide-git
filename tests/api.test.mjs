@@ -332,7 +332,7 @@ test('changes rejects invalid paths and preserves existing non-repository/spawn 
       for (const [payload, code, status, commands] of [
         [{ cwd: outside }, 'not-a-repo', 409, ['rev-parse --show-toplevel']],
         [{ cwd: root, repoRoot: outside }, 'git-failed', 409, [changesStatusCommand]],
-        [{ cwd: root, repoRoot: join(outside, 'missing') }, 'git-missing', 500, []],
+        [{ cwd: root, repoRoot: join(outside, 'missing') }, 'repo-missing', 409, []],
       ]) {
         gitLog.length = 0
         const result = await call('changes', payload)
@@ -1828,17 +1828,20 @@ test('openRepo validates an absolute checkout and extraPaths appends one manual 
   }
 })
 
-test('repos serves a warm cache entry as-is and marks the answer cached', async () => {
-  const ghost = { path: '/ghost/from-cache', name: 'from-cache', label: 'from-cache', branch: null, kind: 'workspace' }
-  repoScanCache.set(repo, { at: Date.now(), rows: [{ ...ghost }] })
+test('repos serves a warm cache entry and drops cached deleted rows', async () => {
+  const ghostDir = mkdtempSync(join(tmpdir(), 'dig-ghost-'))
+  const ghost = { path: ghostDir, name: 'from-cache', label: 'from-cache', branch: null, kind: 'workspace' }
+  const deleted = { path: join(ghostDir, 'missing'), name: 'deleted', label: 'deleted', branch: null, kind: 'nested' }
+  repoScanCache.set(repo, { at: Date.now(), rows: [{ ...ghost }, { ...deleted }] })
   try {
     const { body } = await call('repos', { cwd: repo })
     assert.equal(body.ok, true)
     assert.equal(body.data.cached, true, 'a fresh entry must be answered from the cache')
-    assert.deepEqual(body.data.repos, [ghost], 'the cached rows come back without any scan')
+    assert.deepEqual(body.data.repos, [ghost], 'the cached rows come back without a scan, minus deleted paths')
     assert.equal(body.data.isRepo, true, 'isRepo is derived from the cached rows like from a scan')
   } finally {
     repoScanCache.delete(repo)
+    rmSync(ghostDir, { recursive: true, force: true })
   }
 })
 

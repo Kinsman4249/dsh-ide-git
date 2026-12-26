@@ -9,7 +9,8 @@
 - npm integrity:
   `sha512-FHQpgPlMwAKTZ[...]E1Li+fn6bx3Ow==`
 - Local changes: deleted-repo guard, cached deleted rows, manual path guard,
-  all-repos scrollbar; upstream tests imported from tag `v0.42.1`.
+  all-repos scrollbar; upstream tests imported from tag `v0.42.1` and adapted
+  to the local deleted-repo behavior.
 
 Profile divergence: the Linux `web` profile uses 0.42.1; the macOS `desktop`
 profile docs use 0.43.0. Keep one branch/tag per profile rather than

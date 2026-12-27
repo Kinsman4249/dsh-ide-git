@@ -19848,7 +19848,8 @@ window.__ModuleLoader__.load({
       '.dig-root-narrow .dig-viewmode-label{display:none}',
       '.dig-topbar-all{gap:8px}',
       '.dig-all-count{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums}',
-      '.dig-body-all{padding:8px;overflow:auto}',
+      // Kinsman4249/dsh-ide-git patch: all-repos scrollbar
+      '.dig-body.dig-body-all{padding:8px;overflow:auto}',
       '.dig-all{display:flex;flex-direction:column;gap:8px;min-height:0;flex:1}',
       '.dig-all-head{display:flex;align-items:center;gap:8px;flex:none;min-height:20px}',
       '.dig-all-note{color:var(--dsw-alias-label-tertiary);font-size:12px;white-space:nowrap}',

@@ -8,7 +8,7 @@
 
 import { spawn } from 'node:child_process'
 
-import { realpathSync } from 'node:fs'
+import { existsSync, realpathSync } from 'node:fs'
 
 import path from 'node:path'
 
@@ -100,6 +100,11 @@ function runGit(cwd, args, options = {}) {
   const timeoutMs = options.timeoutMs === undefined ? DEFAULT_TIMEOUT_MS : options.timeoutMs
   const startedAt = Date.now()
   return new Promise((resolve, reject) => {
+    // Kinsman4249/dsh-ide-git patch: deleted repo path guard
+    if (!existsSync(cwd)) {
+      reject(new PanelError('repo-missing', 'repository path does not exist: ' + cwd, 409))
+      return
+    }
     let child
     try {
       child = spawn(gitBinary(), args, { cwd, windowsHide: true, env: gitEnv() })

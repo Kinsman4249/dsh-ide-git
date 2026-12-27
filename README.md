@@ -8,6 +8,14 @@ Package name: `@Kinsman4249/dsh-ide-git` (upstream package `dsh-ide-git`). This 
 
 DSH's built-in Git panel covers staging, committing, reverting, and history. This plugin brings in the Git tool window IDE users expect: a branch tree with context actions, a commit graph, a draggable commit detail window with text diffs and non-text previews, and a multi-repository overview. It registers as a native dsh-better-sidebar tab, mounts directly in DSH's own right sidebar, and can also live as a Git tab in the conversation area.
 
+## Changes in this fork
+
+- Package renamed to `@Kinsman4249/dsh-ide-git`; package.json, bundle row, client module id, host export, tests, and metadata now match.
+- README rewritten English-only in direct practical voice; README_EN.md removed.
+- Existing icon.svg wired through package.json icon and exports metadata.
+- Local changes on top of upstream 0.45.3: deleted-repo guard, cached deleted rows, manual path guard, and all-repos scrollbar; tests imported from upstream v0.45.3 and adapted.
+- Release history and tags are in [CHANGELOG.md](CHANGELOG.md); legacy `linux-0.3` keeps 0.42.1 for DSH 0.3.
+
 **Contents**
 
 - [What it is](#what-it-is)

@@ -50,7 +50,7 @@ DSH 内置的 Git 面板覆盖暂存、提交、还原和历史。这个插件�
 
 ## 安装与打开
 
-要求：DSH `>=0.2.2-rc.1`（同一份构建同时支持 0.2.2-rc.5 与 0.3.0-rc.x）。本版本的 `web` profile 已在 0.2.2-rc.5 与 0.3.0-rc.4 两条宿主线上真机验证；桌面端复用同一套渲染器，但本轮未单独做桌面真机验证（见「已知限制」）。
+要求：DSH `>=0.2.2-rc.1`（同一份构建保留 0.2.2、0.3.0 与 0.4.0-alpha.2 三条宿主线的兼容面）。本版本的 `web` profile 已在 0.4.0-alpha.2 真机验证；桌面端本版本未单独验证（见「已知限制」）。
 
 ```sh
 dsh plugin --profile web add dsh-ide-git
@@ -75,7 +75,7 @@ dsh plugin --profile web add dsh-better-sidebar
 
 | | |
 |---|---|
-| ![提交右键菜单](docs/screenshots/2-commit-menu.png)<br/>**提交右键**：查看变更文件、复制修订号、签出、新建分支 / 标签、cherry-pick、还原、重置。 | ![中央提交详情浮窗与非文本预览](docs/screenshots/5-commit-detail.png)<br/>**提交详情浮窗**：可拖动、底坞切换文件，文本差异与图片 / PDF / 音视频预览都在同一个窗口里。 |
+| ![提交右键菜单](docs/screenshots/2-commit-menu.png)<br/>**提交右键**：查看变更文件、复制修订号、签出、新建分支 / 标签、cherry-pick、还原、重置。 | ![中央提交详情浮窗与非文本预览](docs/screenshots/5-commit-detail.png)<br/>**提交详情浮窗**：可拖动、底坞切换已打开的文件，文本差异与图片 / PDF / 音视频预览都在同一个窗口里。 |
 | ![删除分支后的撤回提示](docs/screenshots/3-branch-undo.png)<br/>**删除可撤回**：删除分支或贮藏后 30 分钟内可恢复。 | ![同一个面板在原生右侧栏](docs/screenshots/6-right-sidebar.png)<br/>**右侧栏**：窄而高时自动改成堆叠布局。 |
 
 <details>
@@ -102,7 +102,7 @@ dsh plugin --profile web add dsh-better-sidebar
 ### 提交、差异与引用
 
 - **提交列表**：列序对齐 IDEA：日期 → 提交人 → 图谱 → 分支标签 → 提交信息。日期默认相对时间，可在设置里改成绝对时间。
-- **提交详情**：单击提交行只选中，双击或右键「查看变更文件」打开居中的可拖动浮窗。浮窗左侧是带 +/− 的变更文件列表，右侧是预览，底部文件坞可切换具体文件；点窗口外不会关闭，拖标题栏移动，`Esc` 或右上关闭按钮关闭。历史列表始终挂载，关闭后过滤、排序和滚动位置都保留。
+- **提交详情**：单击提交行只选中，双击或右键「查看变更文件」打开居中的可拖动浮窗。左侧是带 +/− 的变更文件列表，右侧是预览；底部标签坞只列出在左侧打开过的文件，按首次打开顺序累积，没有打开文件时不可点击。点击底坞标签可切回对应文件，重复打开不新增标签；关闭后重开或切换提交会清空标签。浮动窗口没有遮罩、不锁住下层界面，开着也能继续操作或输入；点窗口外不会关闭，拖标题栏移动，`Esc`、`Ctrl+W`（macOS `Cmd+W`）或右上关闭按钮关闭，重开回到居中。历史列表始终挂载，关闭后过滤、排序和滚动位置都保留。
 - **提交文件预览**：文本文件显示逐行 diff（行号、hunk 高亮、红绿底）；图片（PNG / JPEG / GIF / WebP / BMP / ICO / AVIF / SVG）、PDF、音频（MP3 / WAV / OGG / M4A / FLAC / AAC）和视频（MP4 / WebM / OGV / MOV）直接内嵌预览，读取的是该提交里的文件字节。其他二进制文件显示类型提示；超过 4 MiB 的预览提示文件过大。
 - **提交右键**：查看变更文件、复制修订号、签出该修订（确认）、在此新建分支、新建标签、cherry-pick、还原提交、重置到此（保留 / 丢弃更改）、发送到对话。
 - **工作区 diff**：点变更列表里的文件时，默认在 Git 面板内的可拖动浮窗中展示，支持左右分栏 / 自动换行、复制、路径操作和选中行发到对话。设置里的「差异打开位置」可选 Git 面板内 / 右侧栏 / 底部工作台，选后工作区差异落到对应位置；没有外部目的地时回到面板内浮窗。提交详情里的文件预览不跟随这个设置。
@@ -165,9 +165,9 @@ dsh plugin --profile web add dsh-better-sidebar
 
 ### 输入框里的 Git
 
-输入框工具条上有仓库 / 分支胶囊，显示着色的未提交、可拉取、待推送计数。点开是可搜索的切换器：仓库按名称、路径、克隆目录或当前分支过滤；分支按 `/` 折成文件夹树，输入即滤，方向键 + Enter 选择。多仓工作区两边都能切，切换与面板实时联动；设置里可以关掉（默认开）。
+输入框工具条上有仓库 / 分支胶囊，显示着色的未提交、可拉取、待推送计数。点开是可搜索的切换器：仓库每行优先显示 origin 对应的仓库名，目录名不同时作为小字副行（完整路径在悬停提示），可按仓库名、路径、克隆目录或当前分支过滤；分支按 `/` 折成文件夹树，输入即滤，方向键 + Enter 选择。面板与输入框的选择器使用同一显示逻辑；多仓工作区两边都能切，切换与面板实时联动；设置里可以关掉（默认开）。
 
-着色的变化统计（`±N` / `+N −N`）本身就是「显示差异」的入口：点它直接打开 Git 面板，并落到第一个未提交文件的差异；没有可用右侧栏时置灰并写明原因。选择器底部可以输入绝对路径，把工作区外的仓库加进来，按会话记住最近 8 条。切到新会话时插件会预热首屏数据。
+着色的变化统计（`±N` / `+N −N`）本身就是「显示差异」的入口：点它直接打开 Git 面板，并落到第一个未提交文件的差异；没有可用右侧栏时置灰并写明原因。选择器底部可以输入相对当前会话目录或绝对路径，把工作区外的仓库加进来，按会话记住最近 8 条。切到新会话时插件会预热首屏数据。
 
 ### 设置与诊断
 
@@ -179,11 +179,13 @@ dsh plugin --profile web add dsh-better-sidebar
 
 ### 兼容性
 
-- `engines.dsh` 与 `@deepseek-ai/dsh` 的 peerDependency 都是 `>=0.2.2-rc.1`，开放下界、不封顶；同一份发布覆盖 0.2.2-rc.5 与 0.3.0-rc.1 两条宿主线。兼容门禁优先读 `engines.dsh`；peer 是第二份声明，标为 optional。
+- `engines.dsh` 与 `@deepseek-ai/dsh` 的 peerDependency 都是 `>=0.2.2-rc.1`，开放下界、不封顶；同一份发布覆盖 0.2.2、0.3.0 与 0.4.0-alpha.2 三条宿主线。兼容门禁优先读 `engines.dsh`；peer 是第二份声明，标为 optional。
+- 在 0.4.0-alpha.2 上，插件不依赖宿主 Forge worktree 服务、`/client/directories`、`newFilePreview` 或自定义客户端名册；Git worktree 操作走 git CLI，原生预览与右侧栏沿用官方座位。工作区默认环境下的全部本地目录会自动加入仓库发现并在目录变更后重新扫描；缺少环境信息时兼容回退到 `WorkspaceView.path`。LineDiff 是 `ui-deliverables` 的受控移植，官方包入口尚未导出可替换组件。
 - `ui-primitives` 自 alpha.3 起从平台 seed 表移到 immediately 动态客户端包；`dsh.client.inject` 已声明 `@deepseek-ai/dsh-client-ui-primitives` 作为工厂加载前置。自定义 Web roster 需要包含该行；缺失时图标 / 差异块仍按 guarded require 降级。
 - 设置只有一份来源：`ctx.configForms` 是唯一入口，每个行 Config 字段都可写；旧的 `localStorage` 配置只在升级时读一次。
 - 站在官方公开面上：宿主半用 `webServer.register({ kind: 'prefix' })` 路由，客户端半用 `window.__ModuleLoader__.load({ id, factory })` 包装与 `slots` 服务；设置卡与词典分别走官方 `configForms` / `locale` 注册表。图标是自带 SVG，文件类型字形与 diff 块可选复用官方 `ui-primitives`，缺失时降级为自绘。
 - `dsh-better-sidebar` 是可选 peer：没装或装坏都不影响本插件挂到原生右侧栏。
+- 提交详情窗口沿用宿主的 `--dsw-alias-bg-layer-2`，底坞用 `--dsw-alias-bg-layer-1`。装了 `dsh-any-background` 时，底色跟随它为各表面设置的透明度；磨砂读取它的 `--dsh-any-blur-card-panels` 变量，卡片模糊设为 0 时不会额外叠加模糊。窗口不使用会触发该插件不透明豁免的模态框属性。
 
 ### 界面语言
 
@@ -194,7 +196,7 @@ dsh plugin --profile web add dsh-better-sidebar
 ### 已知限制
 
 - 还没有：变更列表的多选与批量操作、按文件部分提交（changelist）、交互式变基（`rebase -i`）/ fixup / squash、补丁（`format-patch` / `apply`）、三方合并冲突编辑器、blame / 文件历史。
-- 桌面客户端复用同一套 renderer，但本版本未做桌面真机验证。
+- 桌面端本版本未单独真机验证；与 Web 共用的客户端代码在 0.4.0-alpha.2 Web 上验证。壁纸透明度与模糊只在 `dsh-any-background` 0.5.5 上验证，其他壁纸插件未单独验证。
 - 大仓库：提交列表每页 120 条，diff 输出上限 400KB（超出截断并标记）。
 - 提交详情预览的文件上限为 4 MiB；未知二进制类型不内嵌播放或解码。
 - 插件不直接改 `.git` 内部文件，所有操作都通过 `git` 命令走正常索引和引用。
@@ -230,19 +232,3 @@ node scripts/screenshots.mjs
 ## 许可
 
 MIT © KannaKuron
-
-## Local pinned copy
-
-This repo is the Kinsman4249 pinned copy of npm package `dsh-ide-git`. `main`
-carries `0.42.1` for Linux `web` (tag `upstream/0.42.1`); `macos-desktop`
-carries `0.43.0` for macOS `desktop` (tag `upstream/0.43.0`). Local changes live
-in the source files and in `patches/local.patch`: deleted-repo guard, cached
-deleted rows, manual path guard, and all-repos scrollbar.
-
-Install it as a local DSH bundle:
-
-```bash
-dsh plugin --profile <profile> add ~/github/dsh-ide-git
-```
-
-Refresh only when a DSH update causes an incompatibility; see `UPSTREAM.md`.

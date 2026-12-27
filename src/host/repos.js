@@ -151,8 +151,7 @@ async function scanReposCold(cwd) {
      consumer that decorates or reorders what it received must not write
      through into the next request's answer. */
   if (cached !== undefined && Date.now() - cached.at < REPOS_CACHE_TTL_MS) {
-    // Kinsman4249/dsh-ide-git patch: drop cached deleted checkouts
-    return { cached: true, rows: cached.rows.map((row) => ({ ...row })).filter((row) => existsSync(row.path)) }
+    return { cached: true, rows: cached.rows.map((row) => ({ ...row })) }
   }
   const list = []
   const self = await runGit(cwd, ['rev-parse', '--show-toplevel'])
@@ -217,13 +216,21 @@ async function branchOrNull(root) {
   return name === '' ? null : name
 }
 
-/** Resolve one user-supplied absolute path to its repository top level and
- *  decorate that row like a scanned checkout. Throws a 409 when the path is
- *  not inside any working tree; `repos` below tolerates that per entry. */
-async function resolveManualRepo(value) {
-  const dir = requireAbsolute(value, 'path')
-  // Kinsman4249/dsh-ide-git patch: deleted manual path guard
-  if (!existsSync(dir)) throw new PanelError('repo-missing', 'repository path does not exist: ' + dir, 409)
+/** Resolve a user-supplied path to its repository top level and decorate that
+ *  row like a scanned checkout. Relative paths are anchored at the caller's
+ *  session directory (`cwd`), never the host process directory. Throws a 409
+ *  when the path is not inside any working tree; `repos` below tolerates that
+ *  per entry. */
+async function resolveManualRepo(value, cwd) {
+  if (typeof value !== 'string' || value.trim() === '') throw badRequest('path is required')
+  const input = value.trim()
+  let dir
+  if (path.isAbsolute(input)) {
+    dir = path.resolve(input)
+  } else {
+    if (cwd === undefined) throw badRequest('cwd is required for a relative path')
+    dir = path.resolve(requireAbsolute(cwd, 'cwd'), input)
+  }
   const result = await runGit(dir, ['rev-parse', '--show-toplevel'])
   if (result.code !== 0) throw new PanelError('not-a-repo', 'not a git repository: ' + dir, 409)
   const top = result.stdout.trim()
@@ -239,13 +246,14 @@ async function resolveManualRepo(value) {
 function extraPathList(payload) {
   if (payload === undefined || payload.extraPaths === undefined || payload.extraPaths === null) return []
   if (!Array.isArray(payload.extraPaths)) throw badRequest('extraPaths must be an array')
-  return payload.extraPaths.filter((entry) => typeof entry === 'string' && entry.trim() !== '').slice(0, 20)
+  return payload.extraPaths.filter((entry) => typeof entry === 'string' && entry.trim() !== '').slice(0, 64)
 }
 
-/** Read-only route behind “open another repository…”: validates a typed
- *  absolute path, resolves its top level, and returns the selectable row. */
+/** Read-only route behind “open another repository…”: resolves a typed absolute
+ *  or session-relative path to its top level and returns the selectable row. */
 async function openRepo(payload) {
-  return { repo: await resolveManualRepo(payload === undefined ? undefined : payload.path) }
+  const body = payload === undefined ? {} : payload
+  return { repo: await resolveManualRepo(body.path, body.cwd) }
 }
 
 /**
@@ -267,7 +275,7 @@ async function repos(payload) {
      and a path already found by the scan keeps its scanned row (the workspace
      or nested badge is more informative than “manual”). */
   const manualRows = (await Promise.all(extraPathList(payload).map(async (value) => {
-    try { return await resolveManualRepo(value) } catch { return null }
+    try { return await resolveManualRepo(value, cwd) } catch { return null }
   }))).filter((row) => row !== null)
   const merged = rows.map((row) => ({ ...row }))
   const seen = new Set(merged.map((row) => pathIdentity(row.path)))

@@ -20,6 +20,8 @@ window.__ModuleLoader__.load({
   id: 'dsh-ide-git',
   factory: (require) => {
     const React = require('react')
+    let ReactDOM = null
+    try { ReactDOM = require('react-dom') } catch (error) { void error }
     const E = React.createElement
     const Fragment = React.Fragment
     const useState = React.useState
@@ -118,7 +120,7 @@ window.__ModuleLoader__.load({
       'repo.switch': '切换仓库',
         'repo.manual': '手动',
         'repo.manualOpen': '打开其他仓库…',
-        'repo.manualPlaceholder': '输入仓库绝对路径',
+        'repo.manualPlaceholder': '输入仓库路径（相对或绝对）',
         'repo.manualAdd': '打开',
       'branch.switch': '切换分支',
       'seg.changes': '变更 {n}',
@@ -563,7 +565,7 @@ window.__ModuleLoader__.load({
       'repo.switch': 'Switch repository',
         'repo.manual': 'manual',
         'repo.manualOpen': 'Open another repository…',
-        'repo.manualPlaceholder': 'Enter an absolute repository path',
+        'repo.manualPlaceholder': 'Enter a repository path (relative or absolute)',
         'repo.manualAdd': 'Open',
       'branch.switch': 'Switch branch',
       'seg.changes': 'Changes {n}',
@@ -1016,7 +1018,7 @@ window.__ModuleLoader__.load({
         'repo.switch': '切換存放庫',
         'repo.manual': '手動',
         'repo.manualOpen': '開啟其他存放庫…',
-        'repo.manualPlaceholder': '輸入存放庫絕對路徑',
+        'repo.manualPlaceholder': '輸入存放庫路徑（相對或絕對）',
         'repo.manualAdd': '開啟',
         'branch.switch': '切換分支',
         'seg.changes': '變更 {n}',
@@ -1461,7 +1463,7 @@ window.__ModuleLoader__.load({
         'repo.switch': '切換版本庫',
         'repo.manual': '手動',
         'repo.manualOpen': '開啟其他版本庫…',
-        'repo.manualPlaceholder': '輸入版本庫絕對路徑',
+        'repo.manualPlaceholder': '輸入版本庫路徑（相對或絕對）',
         'repo.manualAdd': '開啟',
         'branch.switch': '切換分支',
         'seg.changes': '變更 {n}',
@@ -1906,7 +1908,7 @@ window.__ModuleLoader__.load({
         'repo.switch': '切換存放庫',
         'repo.manual': '手動',
         'repo.manualOpen': '開啟其他存放庫…',
-        'repo.manualPlaceholder': '輸入存放庫絕對路徑',
+        'repo.manualPlaceholder': '輸入存放庫路徑（相對或絕對）',
         'repo.manualAdd': '開啟',
         'branch.switch': '切換分支',
         'seg.changes': '變更 {n}',
@@ -2351,7 +2353,7 @@ window.__ModuleLoader__.load({
         'repo.switch': 'リポジトリを切り替え',
         'repo.manual': '手動',
         'repo.manualOpen': '別のリポジトリを開く…',
-        'repo.manualPlaceholder': 'リポジトリの絶対パスを入力',
+        'repo.manualPlaceholder': 'リポジトリのパスを入力（相対または絶対）',
         'repo.manualAdd': '開く',
         'branch.switch': 'ブランチを切り替え',
         'seg.changes': '変更 {n}',
@@ -2796,7 +2798,7 @@ window.__ModuleLoader__.load({
         'repo.switch': '저장소 전환',
         'repo.manual': '수동',
         'repo.manualOpen': '다른 저장소 열기…',
-        'repo.manualPlaceholder': '저장소의 절대 경로 입력',
+        'repo.manualPlaceholder': '저장소 경로 입력 (상대 또는 절대)',
         'repo.manualAdd': '열기',
         'branch.switch': '브랜치 전환',
         'seg.changes': '변경 {n}',
@@ -3241,7 +3243,7 @@ window.__ModuleLoader__.load({
         'repo.switch': 'Repository wechseln',
         'repo.manual': 'manuell',
         'repo.manualOpen': 'Anderes Repository öffnen…',
-        'repo.manualPlaceholder': 'Absoluten Repository-Pfad eingeben',
+        'repo.manualPlaceholder': 'Repository-Pfad eingeben (relativ oder absolut)',
         'repo.manualAdd': 'Öffnen',
         'branch.switch': 'Branch wechseln',
         'seg.changes': 'Änderungen {n}',
@@ -3686,7 +3688,7 @@ window.__ModuleLoader__.load({
         'repo.switch': 'Changer de dépôt',
         'repo.manual': 'manuel',
         'repo.manualOpen': 'Ouvrir un autre dépôt…',
-        'repo.manualPlaceholder': 'Saisir le chemin absolu du dépôt',
+        'repo.manualPlaceholder': 'Saisir le chemin du dépôt (relatif ou absolu)',
         'repo.manualAdd': 'Ouvrir',
         'branch.switch': 'Changer de branche',
         'seg.changes': 'Modifications {n}',
@@ -4131,7 +4133,7 @@ window.__ModuleLoader__.load({
         'repo.switch': 'Сменить репозиторий',
         'repo.manual': 'вручную',
         'repo.manualOpen': 'Открыть другой репозиторий…',
-        'repo.manualPlaceholder': 'Введите абсолютный путь к репозиторию',
+        'repo.manualPlaceholder': 'Введите путь к репозиторию (относительный или абсолютный)',
         'repo.manualAdd': 'Открыть',
         'branch.switch': 'Сменить ветку',
         'seg.changes': 'Изменения {n}',
@@ -4576,7 +4578,7 @@ window.__ModuleLoader__.load({
         'repo.switch': 'Trocar de repositório',
         'repo.manual': 'manual',
         'repo.manualOpen': 'Abrir outro repositório…',
-        'repo.manualPlaceholder': 'Digite o caminho absoluto do repositório',
+        'repo.manualPlaceholder': 'Digite o caminho do repositório (relativo ou absoluto)',
         'repo.manualAdd': 'Abrir',
         'branch.switch': 'Trocar de branch',
         'seg.changes': 'Alterações {n}',
@@ -5021,7 +5023,7 @@ window.__ModuleLoader__.load({
         'repo.switch': 'Cambia repository',
         'repo.manual': 'manuale',
         'repo.manualOpen': 'Apri un altro repository…',
-        'repo.manualPlaceholder': 'Inserisci il percorso assoluto del repository',
+        'repo.manualPlaceholder': 'Inserisci il percorso del repository (relativo o assoluto)',
         'repo.manualAdd': 'Apri',
         'branch.switch': 'Cambia branch',
         'seg.changes': 'Modifiche {n}',
@@ -5466,7 +5468,7 @@ window.__ModuleLoader__.load({
         'repo.switch': 'Wissel van repository',
         'repo.manual': 'handmatig',
         'repo.manualOpen': 'Een andere repository openen…',
-        'repo.manualPlaceholder': 'Voer het absolute pad van de repository in',
+        'repo.manualPlaceholder': 'Voer het pad van de repository in (relatief of absoluut)',
         'repo.manualAdd': 'Openen',
         'branch.switch': 'Wissel van branch',
         'seg.changes': 'Wijzigingen {n}',
@@ -5911,7 +5913,7 @@ window.__ModuleLoader__.load({
         'repo.switch': 'Zmień repozytorium',
         'repo.manual': 'ręcznie',
         'repo.manualOpen': 'Otwórz inne repozytorium…',
-        'repo.manualPlaceholder': 'Wpisz bezwzględną ścieżkę repozytorium',
+        'repo.manualPlaceholder': 'Wpisz ścieżkę repozytorium (względną lub bezwzględną)',
         'repo.manualAdd': 'Otwórz',
         'branch.switch': 'Zmień gałąź',
         'seg.changes': 'Zmiany {n}',
@@ -6356,7 +6358,7 @@ window.__ModuleLoader__.load({
         'repo.switch': 'Byt arkiv',
         'repo.manual': 'manuell',
         'repo.manualOpen': 'Öppna ett annat arkiv…',
-        'repo.manualPlaceholder': 'Ange arkivets absoluta sökväg',
+        'repo.manualPlaceholder': 'Ange arkivets sökväg (relativ eller absolut)',
         'repo.manualAdd': 'Öppna',
         'branch.switch': 'Byt gren',
         'seg.changes': 'Ändringar {n}',
@@ -6801,7 +6803,7 @@ window.__ModuleLoader__.load({
         'repo.switch': 'Depoyu değiştir',
         'repo.manual': 'elle',
         'repo.manualOpen': 'Başka bir depo aç…',
-        'repo.manualPlaceholder': 'Deponun mutlak yolunu girin',
+        'repo.manualPlaceholder': 'Depo yolu girin (göreli veya mutlak)',
         'repo.manualAdd': 'Aç',
         'branch.switch': 'Dalı değiştir',
         'seg.changes': 'Değişiklikler {n}',
@@ -7246,7 +7248,7 @@ window.__ModuleLoader__.load({
         'repo.switch': 'Ganti repositori',
         'repo.manual': 'manual',
         'repo.manualOpen': 'Buka repositori lain…',
-        'repo.manualPlaceholder': 'Masukkan jalur absolut repositori',
+        'repo.manualPlaceholder': 'Masukkan jalur repositori (relatif atau absolut)',
         'repo.manualAdd': 'Buka',
         'branch.switch': 'Ganti branch',
         'seg.changes': 'Perubahan {n}',
@@ -7691,7 +7693,7 @@ window.__ModuleLoader__.load({
         'repo.switch': 'Chuyển kho',
         'repo.manual': 'thủ công',
         'repo.manualOpen': 'Mở kho khác…',
-        'repo.manualPlaceholder': 'Nhập đường dẫn tuyệt đối của kho',
+        'repo.manualPlaceholder': 'Nhập đường dẫn kho (tương đối hoặc tuyệt đối)',
         'repo.manualAdd': 'Mở',
         'branch.switch': 'Chuyển nhánh',
         'seg.changes': 'Thay đổi {n}',
@@ -8136,7 +8138,7 @@ window.__ModuleLoader__.load({
         'repo.switch': 'تبديل المستودع',
         'repo.manual': 'يدوي',
         'repo.manualOpen': 'فتح مستودع آخر…',
-        'repo.manualPlaceholder': 'أدخل المسار المطلق للمستودع',
+        'repo.manualPlaceholder': 'أدخل مسار المستودع (نسبي أو مطلق)',
         'repo.manualAdd': 'فتح',
         'branch.switch': 'تبديل الفرع',
         'seg.changes': 'التغييرات {n}',
@@ -8581,7 +8583,7 @@ window.__ModuleLoader__.load({
         'repo.switch': 'रिपॉज़िटरी बदलें',
         'repo.manual': 'मैन्युअल',
         'repo.manualOpen': 'दूसरा रिपॉज़िटरी खोलें…',
-        'repo.manualPlaceholder': 'रिपॉज़िटरी का पूर्ण पथ दर्ज करें',
+        'repo.manualPlaceholder': 'रिपॉज़िटरी का पथ दर्ज करें (सापेक्ष या निरपेक्ष)',
         'repo.manualAdd': 'खोलें',
         'branch.switch': 'शाखा बदलें',
         'seg.changes': 'परिवर्तन {n}',
@@ -9026,7 +9028,7 @@ window.__ModuleLoader__.load({
         'repo.switch': 'สลับรีโพซิทอรี',
         'repo.manual': 'ด้วยตนเอง',
         'repo.manualOpen': 'เปิดที่เก็บอื่น…',
-        'repo.manualPlaceholder': 'ป้อนพาธแบบเต็มของที่เก็บ',
+        'repo.manualPlaceholder': 'ป้อนพาธที่เก็บ (แบบสัมพัทธ์หรือแบบเต็ม)',
         'repo.manualAdd': 'เปิด',
         'branch.switch': 'สลับแบรนช์',
         'seg.changes': 'การเปลี่ยนแปลง {n}',
@@ -9634,6 +9636,13 @@ window.__ModuleLoader__.load({
        fallback at all (same-origin requests are always admitted). */
     let viaRemoteChannel = false
 
+    async function exactLogTag(cwd, repoRoot, head) {
+      const page = await request('log', { cwd, repoRoot, rev: head, limit: 1 })
+      const tip = page.commits[0]
+      const tag = tip?.hash === head && tip.refs.find((ref) => ref.startsWith('tag: '))
+      return tag ? tag.slice(5) : ''
+    }
+
     async function request(method, payload) {
       /* Issue #33: a route call that never settles used to strand the panel in
          its loading state forever — every phase already finished, the list
@@ -9651,7 +9660,15 @@ window.__ModuleLoader__.load({
       }
       if (controller !== null) init.signal = controller.signal
       try {
-        return await send(method, init)
+        const data = await send(method, init)
+        // A running host can still have the pre-headTag summary handler loaded.
+        if (method === 'summary' && data?.detached && data.head && data.headTag == null) {
+          try {
+            const headTag = await exactLogTag(payload.cwd, data.repoRoot, data.head)
+            if (headTag) return { ...data, headTag }
+          } catch { /* The short hash remains usable when history is unavailable. */ }
+        }
+        return data
       } catch (error) {
         if (timedOut === true) {
           const failure = new Error('the host did not answer within ' + String(Math.round(REQUEST_TIMEOUT_MS / 1000)) + 's')
@@ -9784,15 +9801,23 @@ window.__ModuleLoader__.load({
       } catch (error) { void error }
     }
 
-    function readPaintRepos(cwd) {
+    /* The scan result depends on the workspace directory set, which can change
+       while a session lives. Store that input signature with the entry so a
+       cached answer for an older directory set is not mistaken for a hit. */
+    function paintExtrasKey(extraPaths) {
+      return JSON.stringify(Array.isArray(extraPaths) ? extraPaths : [])
+    }
+
+    function readPaintRepos(cwd, extraPaths) {
       hydratePaint()
       const entry = paintRepos.get(cwd)
       if (entry === undefined || Date.now() - entry.at > PAINT_REPOS_TTL_MS) return undefined
+      if (entry.extraKey !== paintExtrasKey(extraPaths)) return undefined
       return entry.data
     }
 
-    function writePaintRepos(cwd, data) {
-      paintRepos.set(cwd, { at: Date.now(), data: data })
+    function writePaintRepos(cwd, data, extraPaths) {
+      paintRepos.set(cwd, { at: Date.now(), data: data, extraKey: paintExtrasKey(extraPaths) })
       if (paintRepos.size > 16) paintRepos.delete(paintRepos.keys().next().value)
       persistPaint()
     }
@@ -9931,19 +9956,25 @@ window.__ModuleLoader__.load({
       collect(summary.changes.untracked)
       collect(summary.changes.conflicted)
       rows.sort()
-      return rows.join('|') + '#' + String(summary.head === undefined || summary.head === null ? '' : summary.head)
+      return rows.join('|') + '#' + String(summary.head === undefined || summary.head === null ? '' : summary.head) + '#' + (summary.headTag || '')
+    }
+
+    function checkoutLabel(summary, branch) {
+      if (branch !== 'HEAD' || !summary || !summary.detached) return branch
+      return summary.headTag || (summary.head || '').slice(0, 8) || branch
     }
 
     async function prewarmWorkspace(sessionId, cwd) {
       const generation = ++prewarmGeneration
       try {
-        let data = readPaintRepos(cwd)
+        const extraPaths = repoExtraPathsOf(sessionId, workspaceDirsOf(sessionId))
+        let data = readPaintRepos(cwd, extraPaths)
         if (data === undefined) {
-          data = await request('repos', { cwd: cwd, extraPaths: readManualRepos(sessionId) })
+          data = await request('repos', { cwd: cwd, extraPaths: extraPaths })
           /* A newer switch arrived while this scan ran: drop the stale
              result on the floor instead of writing and fetching on. */
           if (generation !== prewarmGeneration) return
-          writePaintRepos(cwd, data)
+          writePaintRepos(cwd, data, extraPaths)
         }
         const pick = prewarmPickOf(sessionId, cwd, data)
         if (pick === null || readPaintPage(pick) !== undefined) return
@@ -10005,7 +10036,7 @@ window.__ModuleLoader__.load({
         if (typeof cwd !== 'string' || cwd === '') return
         /* Skip everything when BOTH cache layers already cover what the panel
            would paint: repos fresh AND the pick's page kept warm. */
-        const cachedRepos = readPaintRepos(cwd)
+        const cachedRepos = readPaintRepos(cwd, repoExtraPathsOf(sessionId, workspaceDirsOf(sessionId)))
         if (cachedRepos !== undefined) {
           const pick = prewarmPickOf(sessionId, cwd, cachedRepos)
           if (pick !== null && readPaintPage(pick) !== undefined) return
@@ -10162,6 +10193,26 @@ window.__ModuleLoader__.load({
         next[sessionId] = [repoPath].concat(current.filter((entry) => entry !== repoPath)).slice(0, MANUAL_REPO_LIMIT)
         window.localStorage.setItem(MANUAL_REPO_KEY, JSON.stringify(next))
       } catch (error) { void error }
+    }
+
+    /** The discovery inputs for a session: every local directory of its
+     *  workspace (default environment, primary first) plus its manually opened
+     *  repositories. Exact duplicates collapse; the host still canonicalizes
+     *  paths and prefers scanned rows when merging. */
+    function repoExtraPathsOf(sessionId, workspaceDirs) {
+      const seen = new Set()
+      const out = []
+      for (const value of workspaceDirs === undefined ? [] : workspaceDirs) {
+        if (typeof value !== 'string' || value === '' || seen.has(value)) continue
+        seen.add(value)
+        out.push(value)
+      }
+      for (const value of readManualRepos(sessionId)) {
+        if (seen.has(value)) continue
+        seen.add(value)
+        out.push(value)
+      }
+      return out
     }
 
     const FAV_KEY = 'dsh-ide-git.favorites.v1'
@@ -10341,8 +10392,8 @@ window.__ModuleLoader__.load({
     }
 
     /* The conversation seat's immersive mode (issue #8 round 3, placement
-       group): the view rides the host's composer-overlay contract so it fills
-       the WHOLE conversation height, and the composer seat hides while the Git
+       group): the view fills the WHOLE conversation height through the
+       plugin's own CSS rule on the seat's data-immersive marker, and the composer seat hides while the Git
        view owns the ring. Default ON — that full-height space is why the tab
        placement exists at all; the settings card flips it live. A host without
        the row Config keeps the immersive seat (same policy as the tab switch). */
@@ -12165,6 +12216,11 @@ window.__ModuleLoader__.load({
       useEffect(() => {
         const onDown = (event) => {
           if (ref.current !== null && ref.current.contains(event.target)) return
+          /* The header's repo/branch triggers own their toggling. Swallowing
+             their pointerdown lets the following click decide (open, switch,
+             or close the same picker) instead of closing here and reopening. */
+          if (event.target !== null && event.target !== undefined && typeof event.target.closest === 'function'
+            && event.target.closest('[data-dig-picker-trigger]') !== null) return
           closeRef.current()
         }
         const onKey = (event) => { if (event.key === 'Escape') closeRef.current() }
@@ -12242,6 +12298,22 @@ window.__ModuleLoader__.load({
         sub === null ? null : E('div', { className: 'dig-menu dig-menu-sub', 'data-menu-material': 'translucent', style: sub.flip === true ? { right: '100%', top: sub.top + 'px' } : { left: '100%', top: sub.top + 'px' } },
           E('div', { className: 'dig-menu-scroll' },
             sub.items.map((item, index) => renderItem(item, index, true)))))
+    }
+
+    /* Repository selectors lead with the checkout's own repository name (the
+       origin URL basename) and fall back to the directory name. A single
+       directory level becomes a secondary line only when the two differ, so
+       renamed or duplicate clones stay distinguishable. The panel and the
+       composer both feed their rows through this one mapping. */
+    function repoPickerOptions(repos) {
+      return (Array.isArray(repos) ? repos : []).map((repo) => {
+        const dirName = baseNameOf(repo.path)
+        const displayName = typeof repo.origin === 'string' && repo.origin !== '' ? repo.origin : dirName
+        return Object.assign({}, repo, {
+          name: displayName,
+          sub: dirName !== displayName ? dirName : undefined,
+        })
+      })
     }
 
     /* Searchable picker body shared by the panel header switchers and the
@@ -13545,11 +13617,11 @@ window.__ModuleLoader__.load({
         E('div', { className: 'dig-loadtrace-detail', title: detail }, detail))
     }
 
-    /* “Open another repository…” (issue #29): the host only scans the
-       workspace tree, so a checkout elsewhere needs one typed absolute path.
-       The host resolves the path to its top level and the caller merges the
-       resulting row into the picker. Local busy/error state keeps a bad path
-       next to the field instead of closing the menu over a banner. */
+    /* “Open another repository…” (issue #29): the host resolves a typed
+       absolute path, or a path relative to the session directory, to its
+       repository top level and the caller merges the resulting row into the
+       picker. Local busy/error state keeps a bad path next to the field
+       instead of closing the menu over a banner. */
     function ManualRepoEntry(props) {
       const t = props.t
       const [open, setOpen] = useState(false)
@@ -13648,6 +13720,7 @@ window.__ModuleLoader__.load({
         E('button', {
           type: 'button',
           className: 'dig-select dig-select-btn dig-select-repo',
+          'data-dig-picker-trigger': '',
           onClick: props.onOpenMenu,
         },
           E('span', { className: 'dig-repo-name' },
@@ -15436,7 +15509,19 @@ window.__ModuleLoader__.load({
       return (size / (1024 * 1024)).toFixed(1) + ' MB'
     }
 
-    function floatBackdropNoop() {}
+    let floatShortcutSeq = 0
+
+    /* The shortcut service is optional, and is the only cross-platform way to
+       reserve a key while this window is mounted. Without it the DOM listener
+       in FloatWindow is the fallback. */
+    function shortcutsOf(ctx) {
+      if (ctx === undefined || ctx === null || typeof ctx.get !== 'function') return null
+      let shortcuts = null
+      try { shortcuts = ctx.get('shortcuts') } catch (error) { return null }
+      if (shortcuts === null || shortcuts === undefined) return null
+      if (typeof shortcuts.registerFixed !== 'function' || typeof shortcuts.observeFixedInput !== 'function' || typeof shortcuts.describeBinding !== 'function') return null
+      return shortcuts
+    }
 
     function FloatWindow(props) {
       const t = props.t
@@ -15444,6 +15529,19 @@ window.__ModuleLoader__.load({
       const dragRef = useRef(null)
       const [offset, setOffset] = useState({ x: 0, y: 0 })
       const [moving, setMoving] = useState(false)
+      const shortcutOwnerRef = useRef(null)
+      /* Parent callbacks and the translator can change identity on every
+         render. The shortcut reservation below must live for the whole mount:
+         registering notifies the host shortcut store and can re-render this
+         tree. Read the latest values through refs instead of re-subscribing. */
+      const onCloseRef = useRef(props.onClose)
+      onCloseRef.current = props.onClose
+      const labelRef = useRef(t)
+      labelRef.current = t
+      if (shortcutOwnerRef.current === null) {
+        floatShortcutSeq += 1
+        shortcutOwnerRef.current = 'dsh-ide-git.float-window.close.' + String(floatShortcutSeq)
+      }
       useLayoutEffect(() => {
         const host = windowRef.current
         if (host === null) return
@@ -15455,16 +15553,67 @@ window.__ModuleLoader__.load({
       useEffect(() => {
         const closeOnEscape = (event) => {
           if (event.key !== 'Escape' || event.defaultPrevented) return
+          if (document.querySelector('[role="dialog"][aria-modal="true"]') !== null) return
           event.preventDefault()
           event.stopPropagation()
-          props.onClose()
+          onCloseRef.current()
         }
-        /* The modal backdrop does not close this window, and clicking it can
-           move focus to the document body. Listen at the document so Escape
-           still closes the floating window from anywhere. */
+        /* The window is non-modal, so focus stays wherever the user is working.
+           Listen at the document so Escape closes from any focused control. */
         document.addEventListener('keydown', closeOnEscape, true)
         return () => document.removeEventListener('keydown', closeOnEscape, true)
-      }, [props.onClose])
+      }, [])
+
+      useEffect(() => {
+        const shortcuts = props.shortcuts
+        const closeOnPrimaryW = (event) => {
+          if (event.defaultPrevented || event.repeat || event.altKey || event.shiftKey) return
+          if (!(event.ctrlKey || event.metaKey) || event.code !== 'KeyW') return
+          const target = event.target instanceof Element ? event.target : null
+          if (target !== null && target.closest('.xterm') !== null) return
+          if (document.querySelector('[role="dialog"][aria-modal="true"]') !== null) return
+          event.preventDefault()
+          event.stopPropagation()
+          onCloseRef.current()
+        }
+        let disposeFixed = null
+        let stopObserving = null
+        if (shortcuts !== null && shortcuts !== undefined && typeof shortcuts.registerFixed === 'function' && typeof shortcuts.observeFixedInput === 'function' && typeof shortcuts.describeBinding === 'function') {
+          try {
+            const raw = { code: 'KeyW', modifiers: ['primary'] }
+            const described = shortcuts.describeBinding(raw)
+            const binding = described === null || described === undefined ? null : described.binding
+            if (binding !== null && binding !== undefined) {
+              /* Reserve primary+W while open: the desktop app must not turn it
+                 into its own close-page accelerator before it reaches the DOM. */
+              disposeFixed = shortcuts.registerFixed({
+                id: shortcutOwnerRef.current,
+                label: () => labelRef.current('toast.close'),
+                keys: described.keys,
+                bindings: [raw],
+                group: 'application',
+              })
+              stopObserving = shortcuts.observeFixedInput((input) => {
+                if (input.type !== 'keydown') return
+                const gesture = input.gesture
+                if (gesture.composing || gesture.defaultPrevented || gesture.repeat) return
+                if (input.context !== undefined && input.context !== null && (input.context.modal !== null || input.context.region === 'terminal')) return
+                if (gesture.code !== binding.code || gesture.secondCode !== binding.secondCode) return
+                if (!['control', 'alt', 'shift', 'meta'].every((name) => gesture[name] === (binding.modifiers.indexOf(name) >= 0))) return
+                input.consume()
+                onCloseRef.current()
+              })
+            }
+          } catch (error) { void error }
+        }
+        if (typeof disposeFixed === 'function' && typeof stopObserving === 'function') {
+          return () => { stopObserving(); disposeFixed() }
+        }
+        if (typeof stopObserving === 'function') stopObserving()
+        if (typeof disposeFixed === 'function') disposeFixed()
+        document.addEventListener('keydown', closeOnPrimaryW, true)
+        return () => document.removeEventListener('keydown', closeOnPrimaryW, true)
+      }, [])
 
       const onPointerDown = (event) => {
         if (event.button !== 0) return
@@ -15503,17 +15652,17 @@ window.__ModuleLoader__.load({
         setMoving(false)
       }
 
-      const Modal = UIPrimitives !== null && typeof UIPrimitives.Modal === 'function' ? UIPrimitives.Modal : null
-      if (Modal === null) return null
       const title = props.title === undefined || props.title === null || props.title === '' ? t('action.details') : props.title
-      return E(Modal, {
-        open: true,
-        headless: true,
-        title: title,
-        onClose: floatBackdropNoop,
-        backdropBlur: false,
-        className: 'dig-float-dialog' + (moving ? ' dig-float-moving' : ''),
-      }, E('div', { ref: windowRef, className: 'dig-float-window' + (moving ? ' is-moving' : '') },
+      if (typeof document === 'undefined' || ReactDOM === null || typeof ReactDOM.createPortal !== 'function') return null
+      /* Non-modal by design: no mask or focus trap, and the layer itself lets
+         pointer events through. Only the window catches them, so the page
+         underneath stays usable while this window is open. */
+      return ReactDOM.createPortal(
+        E('div', { className: 'dig-float-layer' },
+          E('div', {
+            role: 'dialog', 'aria-modal': 'false', 'aria-label': title, tabIndex: -1,
+            className: 'dig-float-dialog' + (moving ? ' dig-float-moving' : ''),
+          }, E('div', { ref: windowRef, className: 'dig-float-window' + (moving ? ' is-moving' : '') },
         E('div', {
           className: 'dig-float-bar',
           onPointerDown: onPointerDown, onPointerMove: onPointerMove,
@@ -15530,7 +15679,8 @@ window.__ModuleLoader__.load({
             onClick: props.onClose,
           }, E(Icon, { name: 'close', size: 15 }))),
         E('div', { className: 'dig-float-body' }, props.children),
-        props.footer ? E('div', { className: 'dig-float-footer' }, props.footer) : null))
+        props.footer ? E('div', { className: 'dig-float-footer' }, props.footer) : null))),
+        document.body)
     }
 
     function CommitDetail(props) {
@@ -15539,6 +15689,8 @@ window.__ModuleLoader__.load({
       const files = detail !== null && detail !== undefined && Array.isArray(detail.files) ? detail.files : []
       const selectedFile = props.selectedPath === null || props.selectedPath === undefined
         ? null : files.find((file) => file.path === props.selectedPath) || null
+      const openedFiles = (Array.isArray(props.openedPaths) ? props.openedPaths : [])
+        .map((path) => files.find((file) => file.path === path)).filter(Boolean)
       const selectedKind = selectedFile === null ? null : commitPreviewKind(selectedFile.path, selectedFile.binary === true)
       const [content, setContent] = useState({ status: 'idle', path: null })
       const [objectUrl, setObjectUrl] = useState(null)
@@ -15577,7 +15729,7 @@ window.__ModuleLoader__.load({
       }, [content, selectedFile])
 
       if (detail === null || detail === undefined) {
-        return E(FloatWindow, { t: t, title: t('action.details'), onClose: props.onBack },
+        return E(FloatWindow, { t: t, title: t('action.details'), onClose: props.onBack, shortcuts: props.shortcuts },
           E('div', { className: 'dig-empty' }, t('status.loading')))
       }
 
@@ -15659,18 +15811,14 @@ window.__ModuleLoader__.load({
       }
 
       const footer = E('div', { className: 'dig-detail-dock' },
-        E('div', { className: 'dig-detail-dock-head' },
-          E('span', { className: 'dig-detail-dock-title' }, t('detail.files')),
-          E('button', {
-            type: 'button', className: 'dig-float-file-chip dig-float-all' + (props.selectedPath === null ? ' is-active' : ''),
-            onClick: () => { if (props.onSelectAll !== undefined) props.onSelectAll() },
-          }, t('detail.allFiles') + ' · ' + String(files.length))),
-        E('div', { className: 'dig-detail-dock-list' }, files.map((file) => E('button', {
-          key: file.path, type: 'button', title: file.path,
-          className: 'dig-float-file-chip' + (props.selectedPath === file.path ? ' is-active' : ''),
-          'data-file-path': file.path,
-          onClick: () => props.onSelectFile(file),
-        }, FileTypeGlyph({ path: file.path }), E('span', { className: 'dig-float-file-name' }, baseName(file.path))))))
+        openedFiles.length === 0
+          ? E('div', { className: 'dig-detail-dock-empty' }, t('detail.pickFile'))
+          : E('div', { className: 'dig-detail-dock-list' }, openedFiles.map((file) => E('button', {
+            key: file.path, type: 'button', title: file.path,
+            className: 'dig-float-file-chip' + (props.selectedPath === file.path ? ' is-active' : ''),
+            'data-file-path': file.path,
+            onClick: () => props.onSelectFile(file),
+          }, FileTypeGlyph({ path: file.path }), E('span', { className: 'dig-float-file-name' }, baseName(file.path))))))
 
       return E(FloatWindow, {
         t: t,
@@ -15691,6 +15839,25 @@ window.__ModuleLoader__.load({
     function WorktreesPane(props) {
       const t = props.t
       const items = Array.isArray(props.worktrees) ? props.worktrees : []
+      const { repoRoot, head, headTag } = props.summary || {}
+      // Linked worktrees share refs. Look up each other detached tip once, only while visible.
+      const otherHeads = Array.from(new Set(items.filter((row) => row.detached && row.head && row.head !== head).map((row) => row.head))).join(' ')
+      const [tags, setTags] = useState(null)
+      useEffect(() => {
+        if (!repoRoot || !otherHeads) return undefined
+        let cancelled = false
+        const load = async () => {
+          const byHead = new Map()
+          for (const oid of otherHeads.split(' ')) {
+            const tag = await exactLogTag(repoRoot, repoRoot, oid).catch(() => '')
+            if (cancelled) return
+            if (tag) byHead.set(oid, tag)
+          }
+          setTags({ repoRoot, byHead })
+        }
+        void load()
+        return () => { cancelled = true }
+      }, [repoRoot, otherHeads])
       const busy = props.busy === true
       const hasPrunable = items.some((item) => item.prunable === true)
       const open = (item) => {
@@ -15727,6 +15894,7 @@ window.__ModuleLoader__.load({
           ? E('div', { className: 'dig-empty' }, t('worktrees.empty'))
           : E('div', { className: 'dig-wt-scroll' }, items.map((item) => {
             const badges = badgesOf(item)
+            const tag = item.detached && item.head && (item.head === head ? headTag : tags?.repoRoot === repoRoot ? tags?.byHead.get(item.head) : '')
             const label = item.detached === true ? t('worktrees.detached') : String(item.branch === undefined || item.branch === '' ? t('worktrees.detached') : item.branch)
             return E('div', {
               key: item.path,
@@ -15743,6 +15911,7 @@ window.__ModuleLoader__.load({
                 E('div', { className: 'dig-wt-path dig-mono', title: item.path }, String(item.path)),
                 E('div', { className: 'dig-wt-meta' },
                   item.head === undefined || item.head === null || item.head === '' ? null : E('span', { className: 'dig-wt-hash dig-mono' }, String(item.head).slice(0, 8)),
+                  tag ? E('span', { className: 'dig-wt-reason', title: tag }, '· ' + tag) : null,
                   item.pruneReason === '' || item.pruneReason === undefined ? null : E('span', { className: 'dig-wt-reason', title: item.pruneReason }, item.pruneReason))),
               E('div', { className: 'dig-wt-row-actions' },
                 E('button', {
@@ -16233,6 +16402,9 @@ window.__ModuleLoader__.load({
       const scopeCwd = typeof scope.cwd === 'string' && scope.cwd !== '' ? scope.cwd : undefined
       const sessionId = typeof scope.sessionId === 'string' ? scope.sessionId : 'default'
       const cwd = useSessionCwd(props.ctx, sessionId, scopeCwd)
+      const workspaceDirs = useWorkspaceDirs(sessionId)
+      const repoExtras = repoExtraPathsOf(sessionId, workspaceDirs)
+      const repoExtrasKey = JSON.stringify(repoExtras)
       const hostRef = useRef(null)
       const railHostRef = useRef(null)
       const [size, setSize] = useState({ width: 0, height: 0 })
@@ -16300,6 +16472,9 @@ window.__ModuleLoader__.load({
       const [detail, setDetail] = useState(null)
       const [selectedHash, setSelectedHash] = useState(null)
       const [selectedPath, setSelectedPath] = useState(null)
+      /* Commit-detail files opened from the left list in this window. The
+         footer is a list of visited files, not a second copy of every change. */
+      const [openedPaths, setOpenedPaths] = useState([])
       /* The path the inline diff is actually showing. selectedPath is the row
          the user clicked; a multi-file patch lets LineDiff switch files inside
          the pane, and the header + the right-sidebar hand-off must follow that
@@ -16407,6 +16582,7 @@ window.__ModuleLoader__.load({
         headRef.current = null
         setDetail(null)
         setSelectedHash(null)
+        setOpenedPaths([])
         resetDiff()
         setView('history')
         setPathFilter('')
@@ -16757,7 +16933,7 @@ window.__ModuleLoader__.load({
           rememberPaintRoot(cwd, pick)
           return pick
         }
-        const cached = readPaintRepos(cwd)
+        const cached = readPaintRepos(cwd, repoExtras)
         if (cached !== undefined) apply(cached, readPaintRoot(cwd))
         /* A cache hit paints the picker at once, so the background re-scan is
            not a user-visible wait and does not open a trace. A cold scan does:
@@ -16765,9 +16941,9 @@ window.__ModuleLoader__.load({
         const trace = cached === undefined ? beginTrace('repos', false) : null
         void (async () => {
           try {
-            const data = await request('repos', { cwd: cwd, extraPaths: readManualRepos(sessionId) })
+            const data = await request('repos', { cwd: cwd, extraPaths: repoExtras })
             if (cancelled) return
-            writePaintRepos(cwd, data)
+            writePaintRepos(cwd, data, repoExtras)
             apply(data, readPaintRoot(cwd))
           } catch (caught) {
             if (!cancelled) { setErrorCode(null); setError(caught instanceof Error ? caught.message : String(caught)) }
@@ -16776,7 +16952,7 @@ window.__ModuleLoader__.load({
           }
         })()
         return () => { cancelled = true }
-      }, [cwd, sessionId, tick, beginTrace, endTrace])
+      }, [cwd, sessionId, tick, beginTrace, endTrace, repoExtrasKey])
 
       /* Changes view state, lifted out of ChangesPanel so the "..." menu (a
          rail action, invariant 14) can drive the same groupBy and the sort
@@ -17151,7 +17327,7 @@ window.__ModuleLoader__.load({
          remembered-manual list both know it. The host has already validated
          the path; a bad one rejects and stays as an inline picker error. */
       const openManualRepo = useCallback(async (path) => {
-        const result = await request('openRepo', { path: path })
+        const result = await request('openRepo', { path: path, cwd: cwd })
         const row = result !== null && typeof result === 'object' ? result.repo : null
         if (row === null || typeof row.path !== 'string' || row.path === '') throw new Error('the host did not return a repository')
         setRepoState((state) => {
@@ -17163,7 +17339,7 @@ window.__ModuleLoader__.load({
         pickRepo(row.path)
         setPicker(null)
         return row
-      }, [sessionId, pickRepo])
+      }, [sessionId, cwd, pickRepo])
 
       /* The composer status pill and this panel are separate trees; when the
          pill (or any other seat) switches the repository or the branch, this
@@ -17314,6 +17490,15 @@ window.__ModuleLoader__.load({
         return false
       }, [repoRoot, scope, props.openDiffExternal, props.ctx])
 
+      /* Selecting a commit file is also what opens its footer tab. The footer
+         reads this list, so only files visited from the left list appear. */
+      const openDetailFile = useCallback((file) => {
+        const path = file === null || file === undefined || file.path === undefined || file.path === null ? null : file.path
+        setSelectedPath(path)
+        if (path === null) return
+        setOpenedPaths((previous) => previous.indexOf(path) >= 0 ? previous : previous.concat(path))
+      }, [])
+
       /* The one diff verb every surface calls (row click, row menu, detail
          file menu, working-diff shortcut): external first, inline fallback. */
       const showDiff = useCallback((seed) => {
@@ -17322,13 +17507,13 @@ window.__ModuleLoader__.load({
         if (seed.hash !== undefined && seed.hash !== null) {
           /* A commit file is previewed inside its detail window; selecting the
              path is all the window needs to fetch the text diff or binary. */
-          setSelectedPath(seed.path === undefined ? null : seed.path)
+          openDetailFile({ path: seed.path === undefined || seed.path === null ? null : seed.path })
           return
         }
         setSelectedPath(null)
         setDiffContext({ kind: 'worktree', staged: seed.staged === true, untracked: seed.untracked === true })
         void openDiff({ path: seed.path, staged: seed.staged === true, untracked: seed.untracked === true })
-      }, [previewDiff, openDiff])
+      }, [previewDiff, openDiff, openDetailFile])
 
       /* Inline pane → right sidebar (issue #28): keep the inline pane and add a
          second view of the same diff. better-sidebar's DiffTab handles a
@@ -17383,6 +17568,7 @@ window.__ModuleLoader__.load({
       const selectCommit = useCallback(async (commit) => {
         setSelectedHash(commit.hash)
         setSelectedPath(null)
+        setOpenedPaths([])
         resetDiff()
         setView('detail')
         setDetail(null)
@@ -17404,11 +17590,13 @@ window.__ModuleLoader__.load({
       const closeDetail = useCallback(() => {
         setView('history')
         setSelectedPath(null)
+        setOpenedPaths([])
         resetDiff()
       }, [resetDiff])
 
       const checkout = useCallback(async (entry) => {
-        if (entry.tag === true) { void run('checkout', { branch: entry.name }); return }
+        // Use the selected tag object's full ID, not a possibly ambiguous branch name.
+        if (entry.tag === true) { setDialog({ kind: 'checkoutCommit', hash: entry.hash, tagName: entry.name }); return }
         if (entry.remote === true) { void run('checkout', { branch: entry.name.slice(entry.name.indexOf('/') + 1) }); return }
         void run('checkout', { branch: entry.name })
       }, [run])
@@ -17446,17 +17634,27 @@ window.__ModuleLoader__.load({
          of a fixed item list. Keeping it separate means the generic context
          menus do not grow search state they never use. */
       const openPickerAt = useCallback((event, kind) => {
+        if (picker !== null && picker.kind === kind) { setPicker(null); return }
         const element = hostRef.current
         const rect = element === null ? null : element.getBoundingClientRect()
+        /* Anchor under the trigger, not at the pointer: a menu starting at the
+           click point covers the right half of the capsule, so the next press
+           lands inside the menu instead of toggling it closed. */
+        const trigger = event !== null && event !== undefined && event.currentTarget !== null && event.currentTarget !== undefined
+          && typeof event.currentTarget.getBoundingClientRect === 'function'
+          ? event.currentTarget.getBoundingClientRect()
+          : null
+        const originX = rect === null ? 0 : rect.left
+        const originY = rect === null ? 0 : rect.top
         setMenu(null)
         setPicker({
           kind: kind,
-          x: event.clientX - (rect === null ? 0 : rect.left),
-          y: event.clientY - (rect === null ? 0 : rect.top),
+          x: trigger === null ? event.clientX - originX : trigger.left - originX,
+          y: trigger === null ? event.clientY - originY : trigger.bottom - originY + 4,
           boundsWidth: rect === null ? 0 : Math.round(rect.width),
           boundsHeight: rect === null ? 0 : Math.round(rect.height),
         })
-      }, [])
+      }, [picker])
 
       /* ---------- toast plumbing ---------- */
       /* Declared BEFORE the context menus on purpose: the send-to-chat bindings
@@ -17944,7 +18142,7 @@ window.__ModuleLoader__.load({
         }
         const pushItem = { id: 'push', icon: 'push', tone: 'success', label: t('action.push'), disabled: blocked, reason: t('operation.hint'), run: () => setDialog({ kind: 'push' }) }
         const items = [
-          { id: 'checkout', icon: 'checkout', tone: 'accent', label: t('action.checkout'), disabled: entry.head === true || entry.tag === true || blocked, reason: blocked ? t('operation.hint') : reason, run: () => { void checkout(entry) } },
+          { id: 'checkout', icon: 'checkout', tone: 'accent', label: t('action.checkout'), disabled: entry.head === true || blocked, reason: blocked ? t('operation.hint') : reason, run: () => { void checkout(entry) } },
           // v0.21.2: on a LOCAL row the two high-frequency verbs sit right under
           // 签出 (2nd/3rd) instead of past 删除; remote/tag rows keep the old
           // tail placement (their menu is about the ref, not the working tree).
@@ -18109,14 +18307,14 @@ window.__ModuleLoader__.load({
       const detailFileMenu = useCallback((event, file) => {
         openMenuAt(event, [
           { id: 'diff', icon: 'file', tone: 'primary', label: t('action.showDiff'), run: () => {
-            setSelectedPath(file.path)
+            openDetailFile(file)
           } },
           openFileItem(file.path),
           { id: 'sendRef', icon: 'send', tone: 'accent', label: t('menu.sendToChat'), run: () => sendFileReferenceToChat(file.path) },
           null,
           { id: 'copy', icon: 'tag', tone: 'secondary', label: t('action.copyPath'), run: () => { copyText(file.path) } },
         ])
-      }, [openMenuAt, sendFileReferenceToChat, sendToComposer, t, openFileItem])
+      }, [openMenuAt, sendFileReferenceToChat, sendToComposer, t, openFileItem, openDetailFile])
 
       /* The diff pane's own context menu (v0.13.5): select text in the diff,
          right-click, send a self-describing line reference to the composer.
@@ -18379,11 +18577,13 @@ window.__ModuleLoader__.load({
         const origin = summary === null ? '' : summary.origin
         headerRepos = repoOptions.concat([{
           path: repoRoot,
+          origin: origin !== undefined && origin !== null ? origin : '',
           name: origin !== undefined && origin !== null && origin !== '' ? origin : baseNameOf(repoRoot),
           branch: branches === null ? null : branches.branch,
           worktree: true,
         }])
       }
+      const repoChoices = repoPickerOptions(headerRepos)
       const dirty = summary === null ? 0 : summary.changes.staged.length + summary.changes.unstaged.length + summary.changes.untracked.length + summary.changes.conflicted.length
       /* Every path "Discard All Changes" will touch: staged and unstaged
          tracked paths (deduped) plus untracked. Conflicts are excluded. */
@@ -18428,18 +18628,19 @@ window.__ModuleLoader__.load({
       const repoTopBar = E('div', { className: 'dig-topbar' },
         viewModeButton,
         E(RepoSelect, {
-          t: t, repos: headerRepos, value: repoRoot,
+          t: t, repos: repoChoices, value: repoRoot,
           loading: repoState === null,
           onOpenMenu: openRepoMenu,
         }),
-        branches === null || branches.local.length === 0 ? null : E('span', { className: 'dig-select-wrap', title: branches.branch },
+        branches === null || (branches.local.length === 0 && branches.branch !== 'HEAD') ? null : E('span', { className: 'dig-select-wrap', title: checkoutLabel(summary, branches.branch) },
           E(Icon, { name: 'branch', size: 12 }),
           E('button', {
             type: 'button',
             className: 'dig-select dig-select-btn dig-select-branch',
+            'data-dig-picker-trigger': '',
             onClick: openBranchSwitchMenu,
           },
-            E('span', { className: 'dig-repo-name' }, branches.branch),
+            E('span', { className: 'dig-repo-name' }, checkoutLabel(summary, branches.branch)),
             E(Icon, { name: 'chevron', size: 12 }))),
         summary === null || summary.upstream === null ? null : E('span', { className: 'dig-track' },
           summary.ahead > 0 ? E('span', { className: 'dig-track-ahead' }, '↑' + summary.ahead) : null,
@@ -18520,17 +18721,19 @@ window.__ModuleLoader__.load({
       const detailOverlay = view === 'detail'
         ? E(CommitDetail, {
             t: t, detail: detail, base: base, selectedPath: selectedPath,
+            openedPaths: openedPaths,
             onBack: closeDetail,
-            onSelectFile: (file) => { setSelectedPath(file.path) },
-            onSelectAll: () => { setSelectedPath(null) },
+            onSelectFile: openDetailFile,
             onFileMenu: detailFileMenu,
+            shortcuts: shortcutsOf(props.ctx),
           })
         : null
       /* A working-tree diff with no external destination opens in the same
          draggable window instead of the old inline pane. */
       const worktreeFloat = view !== 'detail' && diffContext !== null && diffContext.kind === 'worktree' && diffPath !== null
         ? E(FloatWindow, {
-            t: t, title: baseName(diffPath), subtitle: diffPath, icon: 'file', onClose: () => { resetDiff(); setSelectedPath(null) },
+            t: t, title: baseName(diffPath), subtitle: diffPath, icon: 'file', shortcuts: shortcutsOf(props.ctx),
+            onClose: () => { resetDiff(); setSelectedPath(null) },
           }, E('div', { className: 'dig-worktree-diff' }, patch === '' && patchLoading === false
             ? E('div', { className: 'dig-empty' }, error === null ? t('diff.empty') : error)
             : E(DiffBody, { patch: patch, loading: patchLoading, t: t })))
@@ -18836,7 +19039,7 @@ window.__ModuleLoader__.load({
           const name = key.slice(colon + 1)
           if (kind === 'local') { const entry = branches.local.find((x) => x.name === name); if (entry !== undefined) out.push({ kind: 'local', name: name, entry: entry }) }
           else if (kind === 'remote') { const entry = branches.remote.find((x) => x.name === name); if (entry !== undefined) out.push({ kind: 'remote', name: name, entry: entry }) }
-          else { const entry = branches.tags.find((x) => x.name === name); if (entry !== undefined) out.push({ kind: 'tag', name: name, entry: entry }) }
+          else { const entry = branches.tags.find((x) => x.name === name); if (entry !== undefined) out.push({ kind: 'tag', name: name, entry: { ...entry, tag: true } }) }
         }
         return out
       }
@@ -19109,11 +19312,12 @@ window.__ModuleLoader__.load({
         }))
       } else if (repoRoot === null) {
         body = E('div', { className: 'dig-body', ref: bodyRef }, E(RepoPicker, {
-          t: t, cwd: cwd === undefined ? '' : cwd, repos: repoOptions, onPick: pickRepo, onOpenRepo: openManualRepo,
+          t: t, cwd: cwd === undefined ? '' : cwd, repos: repoChoices, onPick: pickRepo, onOpenRepo: openManualRepo,
         }))
       } else if (view === 'worktrees') {
         body = E('div', { className: 'dig-body dig-body-worktrees', ref: bodyRef }, E(WorktreesPane, {
           t: t,
+          summary: summary,
           worktrees: worktrees,
           busy: busy,
           onBack: () => setView('history'),
@@ -19185,7 +19389,7 @@ window.__ModuleLoader__.load({
             key: picker.kind,
             mode: picker.kind,
             t: t,
-            repos: picker.kind === 'repo' ? headerRepos : [],
+            repos: picker.kind === 'repo' ? repoChoices : [],
             branches: picker.kind === 'branch' ? branchList : [],
             current: picker.kind === 'repo' ? repoRoot : (branches === null ? '' : branches.branch),
             onOpenRepo: picker.kind === 'repo' ? openManualRepo : undefined,
@@ -19502,7 +19706,7 @@ window.__ModuleLoader__.load({
       if (dialog !== null && dialog.kind === 'checkoutCommit') {
         overlays.push(E(ConfirmDialog, {
           key: 'checkoutCommit', t: t,
-          title: t('confirm.title'), text: fill(t('checkoutCommit.confirm'), { hash: dialog.hash.slice(0, 8) }),
+          title: t('confirm.title'), text: fill(t('checkoutCommit.confirm'), { hash: dialog.tagName || dialog.hash.slice(0, 8) }),
           okLabel: t('confirm.ok'), cancelLabel: t('confirm.cancel'),
           onCancel: () => setDialog(null),
           onConfirm: () => { setDialog(null); void run('checkout', { branch: dialog.hash }) },
@@ -19644,8 +19848,7 @@ window.__ModuleLoader__.load({
       '.dig-root-narrow .dig-viewmode-label{display:none}',
       '.dig-topbar-all{gap:8px}',
       '.dig-all-count{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums}',
-      // Kinsman4249/dsh-ide-git patch: all-repos scrollbar
-      '.dig-body.dig-body-all{padding:8px;overflow:auto}',
+      '.dig-body-all{padding:8px;overflow:auto}',
       '.dig-all{display:flex;flex-direction:column;gap:8px;min-height:0;flex:1}',
       '.dig-all-head{display:flex;align-items:center;gap:8px;flex:none;min-height:20px}',
       '.dig-all-note{color:var(--dsw-alias-label-tertiary);font-size:12px;white-space:nowrap}',
@@ -19731,6 +19934,7 @@ window.__ModuleLoader__.load({
       '.dig-settings-check{flex:none;accent-color:var(--dsw-alias-brand-primary)}',
       '.dig-settings-glyph{display:inline-flex;flex:none;color:var(--dsw-alias-label-secondary)}',
       '.dig-settings-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}',
+      '.dig-root-narrow .dig-menu{min-width:0}',
       '.dig-root-narrow .dig-settings-label{white-space:normal}',
       /* Collapsible setting sections (hand-drawn, same pattern as dsh-gitbash-shell v0.38.4). */
       '.dig-fold{border:1px solid var(--dsw-alias-border-l2);border-radius:var(--dsw-radius-sm,8px);padding:4px 12px 12px;background:var(--dsw-alias-bg-layer-1,transparent)}',
@@ -19967,7 +20171,7 @@ window.__ModuleLoader__.load({
       /* Absolute mode (#26): `YYYY/MM/DD HH:mm` is the widest shape, and a fixed
          width keeps every row's author/graph columns aligned. */
       '.dig-commit-date[data-format="absolute"]{width:116px}',
-      '.dig-commit-author{color:var(--dsw-alias-label-secondary);flex:none;width:96px;overflow:hidden;text-overflow:ellipsis;font-weight:500}',
+      '.dig-commit-author{color:var(--dsw-alias-label-secondary);flex:none;width:96px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}',
       '.dig-commit-subject{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}',
       '.dig-commit-fill{flex:1 1 0;min-width:0}',
       '.dig-ref{font-size:10px;padding:0 5px;border-radius:999px;corner-shape:round;background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-secondary);flex:none;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}',
@@ -20021,7 +20225,7 @@ window.__ModuleLoader__.load({
          token; data-cordis-panel (set at the render site) lets transparency
          skins sync it exactly like the official menus. */
       /* Local alias restore: dsh-any-background re-declares --dsw-alias-bg-layer-1/2/3
-         on [data-conversation-composer-overlay] (the session seat) as its trajectory
+         on the session seat as its trajectory
          vars, which are absent when that feature is off — the seat inherits
          guaranteed-invalid values, and var() fallbacks do NOT rescue IVCT, so the
          whole background chain below resolves to transparent. Re-declaring the two
@@ -20137,7 +20341,7 @@ window.__ModuleLoader__.load({
          The submenu is a second card offset to the parent card's edge, flipping
          left when the panel runs out of room (see ContextMenu.openSub). */
       '.dig-menu-wrap{position:absolute;z-index:70;width:max-content;max-width:calc(100% - 8px)}',
-      '.dig-menu{box-sizing:border-box;min-width:200px;max-height:calc(100% - 8px);padding:4px;border:0;border-radius:var(--dsw-radius-md,12px);background:transparent;box-shadow:var(--dsw-elevation-prominent,0 10px 28px rgba(0,0,0,.35));--dsw-elevation-stroke-color:var(--dsw-alias-border-l1);isolation:isolate;display:flex;flex-direction:column}',
+      '.dig-menu{box-sizing:border-box;min-width:200px;max-width:100%;max-height:calc(100% - 8px);padding:4px;border:0;border-radius:var(--dsw-radius-md,12px);background:transparent;box-shadow:var(--dsw-elevation-prominent,0 10px 28px rgba(0,0,0,.35));--dsw-elevation-stroke-color:var(--dsw-alias-border-l1);isolation:isolate;display:flex;flex-direction:column}',
       '.dig-menu-sub{position:absolute;min-width:180px;max-width:300px;z-index:71}',
       '.dig-menu::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--dsw-specific-menu,var(--dsw-alias-bg-layer-2,var(--dsw-alias-bg-layer-1)));-webkit-backdrop-filter:var(--dsw-menu-backdrop-filter,blur(14px) saturate(1.2));backdrop-filter:var(--dsw-menu-backdrop-filter,blur(14px) saturate(1.2));pointer-events:none}',
       '.dig-menu-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column}',
@@ -20151,19 +20355,23 @@ window.__ModuleLoader__.load({
       '.dig-menu-disabled{opacity:.38;cursor:default}',
       '.dig-menu-sep{height:1px;margin:3px 6px;background:var(--dsw-alias-hairline,var(--dsw-alias-border-l1))}',
       /* ---- immersive conversation seat (issue #8 round 3) ---- */
-      /* The seat itself carries `data-conversation-composer-overlay` (the
-         host's own opt-in, what TrajectoryView rides): the host CSS flips the
-         view area to `flex: 1 1 0; min-height: 0; overflow: hidden` and the
-         composer seat to an overlay. What the host does NOT do is hide the
-         composer — that is ours, and it is a single structural rule patterned
-         after dsh-context's `.lc-root` rule: while a Git view owns the
-         conversation ring, the composer seat displays none. The :not() chain
+      /* The seat carries `data-immersive` and the plugin's CSS limits the
+         view area to `flex: 1 1 0; min-height: 0; overflow: hidden` (full height,
+         internal scrolling) while the composer seat hides. This is one
+         structural rule patterned after dsh-context's `.lc-root` rule: while a
+         Git view owns the conversation ring, the composer seat displays none.
+         The :not() chain
          is the SAFETY VALVE and its attribute names are verified against the
          host sources (ui-approval ApprovalPanel `data-approval-key`,
          ui-user-questions QuestionComposer `data-question-key`, PlanReviewPanel
          `data-plan-review-key`): a blocking interaction riding the seat must
          stay reachable even though the plain input card is hidden, or a user
          sitting in the Git view could never approve anything. */
+      /* While a Git seat is immersive, every real box ancestor of the seat
+         inside the scroll body (the view area and any layout wrappers; display:contents
+         wrappers ignore flex) is a flexible, clipped flex child, so the seat's
+         height:100% resolves and the panel scrolls inside itself. */
+      '[data-conversation-scroll]:has(.dig-conversation-seat[data-immersive="1"]) :has(.dig-conversation-seat):not(.dig-conversation-seat){flex:1 1 0;min-height:0;overflow:hidden}',
       '[data-conversation-scroll]:has(.dig-conversation-seat[data-immersive="1"]) > [data-composer-seat]:not(:has([data-approval-key],[data-question-key],[data-plan-review-key])){display:none}',
       /* The transcript-width drag strips live in the shared conversation body
          (siblings of the scroller in the current skeleton), full-height and
@@ -20354,7 +20562,8 @@ window.__ModuleLoader__.load({
          Styled from the same menu tokens so it reads as part of the product. */
       '.dig-tip{position:fixed;z-index:9999;display:none;box-sizing:border-box;max-width:280px;padding:5px 8px;border-radius:var(--dsw-radius-sm,8px);background:var(--dsw-specific-menu,var(--dsw-alias-bg-layer-2,var(--dsw-alias-bg-layer-1)));color:var(--dsw-alias-label-primary);box-shadow:var(--dsw-elevation-prominent,0 8px 22px rgba(0,0,0,.32));font-family:var(--dsw-font-family,system-ui,sans-serif);font-size:calc(11px + var(--dsh-content-font-delta-secondary,0px));font-weight:500;line-height:1.45;text-align:left;white-space:normal;overflow-wrap:anywhere;pointer-events:none}',
       '.dig-tip[data-show="true"]{display:block}',
-      ".dig-float-dialog.dig-float-dialog{box-sizing:border-box;width:min(1120px,calc(100vw - 32px));height:min(760px,calc(100vh - 32px));max-width:none;max-height:none;padding:0;gap:0;display:flex;flex-direction:column;overflow:hidden;animation:none;border:1px solid var(--dsw-alias-border-l2);border-radius:var(--dsw-radius-lg,12px);background:var(--dsw-alias-bg-layer-2,var(--dsw-alias-bg-layer-1));color:var(--dsw-alias-label-primary);box-shadow:var(--dsw-elevation-prominent,0 24px 70px rgba(0,0,0,.4))}",
+      '.dig-float-layer{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:16px;pointer-events:none}',
+      '.dig-float-dialog.dig-float-dialog{box-sizing:border-box;pointer-events:auto;width:min(1120px,calc(100vw - 32px));height:min(760px,calc(100vh - 32px));max-width:none;max-height:none;padding:0;gap:0;display:flex;flex-direction:column;overflow:hidden;animation:none;border:1px solid var(--dsw-alias-border-l2);border-radius:var(--dsw-radius-lg,12px);background:var(--dsw-alias-bg-layer-2,var(--dsw-alias-bg-layer-1));color:var(--dsw-alias-label-primary);box-shadow:var(--dsw-elevation-prominent,0 24px 70px rgba(0,0,0,.4));backdrop-filter:var(--dsh-any-blur-card-panels,none);-webkit-backdrop-filter:var(--dsh-any-blur-card-panels,none)}',
       ".dig-float-window{display:flex;flex-direction:column;flex:1;width:100%;min-width:0;min-height:0}",
       ".dig-float-window.is-moving{user-select:none}",
       ".dig-float-bar{display:flex;align-items:center;gap:10px;flex:none;min-width:0;padding:12px 12px 12px 14px;border-bottom:1px solid var(--dsw-alias-border-l2);cursor:grab;touch-action:none;user-select:none}",
@@ -20372,7 +20581,7 @@ window.__ModuleLoader__.load({
       ".dig-detail-preview-pane{display:flex;flex-direction:column;flex:1;min-width:0;min-height:0}",
       ".dig-detail-files-head{flex:none;padding:10px 12px 6px;font-size:12px;font-weight:600;color:var(--dsw-alias-label-secondary)}",
       ".dig-detail-side .dig-detail-files{display:flex;flex-direction:column;gap:2px;flex:1;min-height:0;overflow:auto;padding:2px 6px 10px}",
-      ".dig-detail-side .dig-row-file{gap:7px;height:30px;padding:0 8px;border-radius:var(--dsw-radius-sm,8px);font-size:12px}",
+      ".dig-detail-side .dig-row-file{flex:none;gap:7px;height:30px;padding:0 8px;border-radius:var(--dsw-radius-sm,8px);font-size:12px}",
       ".dig-detail-side .dig-row-file:hover{background:var(--dsw-alias-interactive-bg-hover)}",
       ".dig-detail-side .dig-row-file:focus-visible{outline:2px solid var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary));outline-offset:-2px}",
       ".dig-detail-file-name{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
@@ -20398,14 +20607,12 @@ window.__ModuleLoader__.load({
       ".dig-detail-audio{width:min(520px,100%)}",
       ".dig-detail-video{display:block;max-width:100%;max-height:100%;border-radius:var(--dsw-radius-sm,8px);background:#000}",
       ".dig-detail-dock{display:flex;flex-direction:column;gap:6px;flex:none;min-width:0;padding:8px 12px 10px;border-top:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);border-radius:inherit}",
-      ".dig-detail-dock-head{display:flex;align-items:center;gap:8px;min-height:24px}",
-      ".dig-detail-dock-title{font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--dsw-alias-label-tertiary)}",
+      ".dig-detail-dock-empty{display:flex;align-items:center;min-height:24px;color:var(--dsw-alias-label-tertiary);font-size:12px;line-height:18px}",
       ".dig-detail-dock-list{display:flex;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;padding-bottom:2px;min-width:0}",
       ".dig-float-file-chip{display:inline-flex;align-items:center;gap:5px;flex:none;max-width:210px;padding:4px 9px;border:1px solid var(--dsw-alias-border-l2);border-radius:var(--dsw-radius-sm,8px);background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;font-size:12px;line-height:18px;cursor:pointer}",
       ".dig-float-file-chip:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}",
       ".dig-float-file-chip.is-active{background:var(--dsw-alias-interactive-bg-active,var(--dsw-alias-interactive-bg-hover));color:var(--dsw-alias-label-primary);border-color:transparent;font-weight:600}",
       ".dig-float-file-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".dig-float-all{font-weight:500}",
       ".dig-worktree-diff{display:flex;flex-direction:column;flex:1;min-height:0;overflow:auto}",
       ".dig-worktree-diff>.dig-diff{flex:1;min-height:0}",
     ].concat(LANE_TRACE_RULES).join('\n')
@@ -20802,6 +21009,97 @@ window.__ModuleLoader__.load({
       }
       return ''
     }
+    /* ---- workspace default-environment directories (soft injected) ---- */
+    /* WorkspaceView.sessionIds identifies the workspace; the directory list
+       lives on its default EnvironmentView. Both stores publish through the
+       workspaces service; a host without that service leaves the ref null and
+       every component falls back to the session cwd. */
+    let workspaceControllerRef = null
+    const workspaceSubs = new Set()
+
+    function sameWorkspaceDirs(left, right) {
+      if (left.length !== right.length) return false
+      for (let index = 0; index < left.length; index += 1) {
+        if (left[index] !== right[index]) return false
+      }
+      return true
+    }
+
+    function workspaceDirsOf(sessionId) {
+      const controller = workspaceControllerRef
+      if (controller === null || controller === undefined) return []
+      try {
+        const snapshot = typeof controller.list.getSnapshot === 'function' ? controller.list.getSnapshot() : null
+        const items = snapshot !== null && typeof snapshot === 'object' && Array.isArray(snapshot.items) ? snapshot.items : []
+        let workspace = null
+        for (const item of items) {
+          if (item === null || typeof item !== 'object') continue
+          if (!Array.isArray(item.sessionIds) || item.sessionIds.indexOf(sessionId) < 0) continue
+          workspace = item
+          break
+        }
+        if (workspace === null) return []
+        const environments = controller.environments
+        const rows = environments !== null && environments !== undefined && typeof environments.getSnapshot === 'function'
+          ? environments.getSnapshot()
+          : null
+        if (Array.isArray(rows)) {
+          let environment = null
+          for (const row of rows) {
+            if (row !== null && typeof row === 'object' && row.environmentId === workspace.defaultEnvironmentId) { environment = row; break }
+          }
+          const resources = environment === null ? null : environment.resources
+          if (Array.isArray(resources)) {
+            const dirs = []
+            const seen = new Set()
+            for (const resource of resources) {
+              if (resource === null || typeof resource !== 'object' || resource.kind !== 'dir') continue
+              if (typeof resource.path !== 'string' || resource.path === '' || seen.has(resource.path)) continue
+              seen.add(resource.path)
+              dirs.push(resource.path)
+            }
+            if (dirs.length > 0) return dirs
+          }
+        }
+        return typeof workspace.path === 'string' && workspace.path !== '' ? [workspace.path] : []
+      } catch (error) { void error; return [] }
+    }
+
+    function useWorkspaceDirs(sessionId) {
+      const [injectVersion, setInjectVersion] = useState(0)
+      const [dirs, setDirs] = useState(() => workspaceDirsOf(sessionId))
+      useEffect(() => {
+        const bump = () => setInjectVersion((value) => value + 1)
+        workspaceSubs.add(bump)
+        return () => { workspaceSubs.delete(bump) }
+      }, [])
+      useEffect(() => {
+        let stopped = false
+        const sync = () => {
+          if (stopped) return
+          const next = workspaceDirsOf(sessionId)
+          setDirs((previous) => (sameWorkspaceDirs(previous, next) ? previous : next))
+        }
+        sync()
+        const controller = workspaceControllerRef
+        const disposers = []
+        if (controller !== null && controller !== undefined) {
+          for (const source of [controller.list, controller.environments]) {
+            if (source === null || source === undefined || typeof source.subscribe !== 'function') continue
+            try {
+              const dispose = source.subscribe(sync)
+              if (typeof dispose === 'function') disposers.push(dispose)
+            } catch (error) { void error }
+          }
+        }
+        return () => {
+          stopped = true
+          for (const dispose of disposers) { try { dispose() } catch (error) { void error } }
+        }
+      }, [sessionId, injectVersion])
+      return dirs
+    }
+
     let modelDirectoriesRef = null
     const modelDirectorySubs = new Set()
     function ModelRoutePicker(props) {
@@ -20988,13 +21286,16 @@ window.__ModuleLoader__.load({
       const sessionId = typeof props.sessionId === 'string' && props.sessionId !== '' ? props.sessionId : 'default'
       const [enabled, setEnabled] = useState(() => composerStatusEnabled())
       const cwd = useSessionCwd(ctx, sessionId)
+      const workspaceDirs = useWorkspaceDirs(sessionId)
+      const repoExtras = repoExtraPathsOf(sessionId, workspaceDirs)
+      const repoExtrasKey = JSON.stringify(repoExtras)
       /* Warm first paint: a workspace the panel, the pill or the prewarmer
          has already visited starts from the keep-warm cache, so a session
          switch swaps text instead of flashing through an empty pill. */
       const [repoState, setRepoState] = useState(() => {
         const cwd0 = sessionCwdOf(ctx, sessionId)
         if (cwd0 === undefined) return null
-        const cached = readPaintRepos(cwd0)
+        const cached = readPaintRepos(cwd0, repoExtras)
         return cached === undefined ? null : cached
       })
       /* Like Panel, the pill's repoRoot is bound to the cwd that produced it.
@@ -21003,7 +21304,7 @@ window.__ModuleLoader__.load({
       const [repoRootBinding, setRepoRootBinding] = useState(() => {
         const cwd0 = sessionCwdOf(ctx, sessionId)
         if (cwd0 === undefined) return null
-        const cached = readPaintRepos(cwd0)
+        const cached = readPaintRepos(cwd0, repoExtras)
         if (cached === undefined) return null
         return { cwd: cwd0, root: composerPickRepoOf(sessionId, cwd0, cached) }
       })
@@ -21054,18 +21355,18 @@ window.__ModuleLoader__.load({
            silently re-proves them. A failed refresh must not evict a good
            seed — only fall back to the empty state when nothing is on
            screen. */
-        const seeded = readPaintRepos(cwd)
+        const seeded = readPaintRepos(cwd, repoExtras)
         if (seeded !== undefined) applyRepos(seeded)
         void (async () => {
           try {
-            const data = await request('repos', { cwd: cwd, extraPaths: readManualRepos(sessionId) })
+            const data = await request('repos', { cwd: cwd, extraPaths: repoExtras })
             if (cancelled === true) return
-            writePaintRepos(cwd, data)
+            writePaintRepos(cwd, data, repoExtras)
             applyRepos(data)
           } catch (error) { void error; if (cancelled !== true && seeded === undefined) setRepoState({ repos: [], isRepo: false }) }
         })()
         return () => { cancelled = true }
-      }, [cwd, sessionId, enabled])
+      }, [cwd, sessionId, enabled, repoExtrasKey])
 
       /* Summary on a slow poll: branch, ahead/behind and the change counters.
          The panel keeps its own 12s poll for its bigger surface; 30s here is
@@ -21263,7 +21564,7 @@ window.__ModuleLoader__.load({
 
       /* Same manual-open flow as the panel, scoped to the pill's own menu. */
       const openManualRepo = async (path) => {
-        const result = await request('openRepo', { path: path })
+        const result = await request('openRepo', { path: path, cwd: cwd })
         const row = result !== null && typeof result === 'object' ? result.repo : null
         if (row === null || typeof row.path !== 'string' || row.path === '') throw new Error('the host did not return a repository')
         setRepoState((state) => {
@@ -21294,7 +21595,7 @@ window.__ModuleLoader__.load({
           onClick: () => { if (menu !== 'branch') void openBranchMenu(); else setMenu(null) },
         },
           E(Icon, { name: 'branch', size: 13 }),
-          E(ComposerMarqueeName, { text: detached === true ? t('composer.detached') : branchName }),
+          E(ComposerMarqueeName, { text: detached === true ? checkoutLabel(summary, branchName) : branchName }),
           E(Icon, { name: 'chevron', size: 10 })) : null,
         statsNode,
         behind > 0 ? E('span', { className: 'dig-cs-badge dig-cs-behind', title: t('composer.behindHint') }, '↓' + String(behind)) : null,
@@ -21311,15 +21612,9 @@ window.__ModuleLoader__.load({
             key: 'composer-repo',
             mode: 'repo',
             t: t,
-            repos: data.repos.map((row) => {
-              const dirName = baseNameOf(row.path)
-              const displayName = row.origin !== undefined && row.origin !== '' ? row.origin : dirName
-              return {
-                path: row.path,
-                name: displayName,
-                sub: dirName !== displayName ? dirName : undefined,
-              }
-            }),
+            /* The composer picker shows only the display fields it has always
+               consumed: no branch badge or kind metadata from the scan row. */
+            repos: repoPickerOptions(data.repos).map((row) => ({ path: row.path, name: row.name, sub: row.sub })),
             current: repoRoot,
             onOpenRepo: openManualRepo,
             onPick: (path) => pickRepoRoot(path),
@@ -21361,15 +21656,14 @@ window.__ModuleLoader__.load({
       const ctx = props.ctx
       const sessionId = typeof props.sessionId === 'string' ? props.sessionId : ''
       const [cwd, setCwd] = useState(() => sessionCwdOf(ctx, sessionId))
-      /* Immersive mode (issue #8 round 3): when on, the seat declares the
-         host's composer-overlay contract (`data-conversation-composer-overlay`)
-         and the conversation view area goes `flex: 1 1 0; min-height: 0;
-         overflow: hidden` — the panel fills the WHOLE conversation height and
-         scrolls inside itself, with the composer seat hidden away (CSS keeps
-         the blocking approvals visible). The v0.13.2 pin-to-scrollport
-         machinery below is the FALLBACK for immersive-off: it exists because
-         the active view area is `flex: 1 0 auto` (content height) in the
-         normal layout, which is exactly what the overlay contract replaces. */
+      /* Immersive mode (issue #8 round 3): when on, the seat carries
+         `data-immersive` and the plugin's CSS limits the conversation view area
+         to `flex: 1 1 0; min-height: 0; overflow: hidden` — the panel fills the
+         WHOLE conversation height and scrolls inside itself, with the composer
+         seat hidden away (CSS keeps the blocking approvals visible). The v0.13.2
+         pin-to-scrollport machinery below is the FALLBACK for immersive-off: it
+         exists because the active view area is `flex: 1 0 auto` (content height)
+         in the normal layout. */
       const [immersive, setImmersive] = useState(() => conversationImmersiveEnabled())
       useEffect(() => {
         const sync = () => { setImmersive(conversationImmersiveEnabled()) }
@@ -21390,7 +21684,7 @@ window.__ModuleLoader__.load({
       useEffect(() => {
         const el = seatRef.current
         if (el === null) return undefined
-        /* Immersive ON: the host's overlay layout owns this seat's height
+        /* Immersive ON: the plugin's immersive layout owns this seat's height
            (the view area is the flex child now) — no pinning, no convergence,
            none of the scrollport arithmetic below applies. Toggling the
            setting re-runs this effect through the dependency below, so the
@@ -21504,14 +21798,12 @@ window.__ModuleLoader__.load({
         }
       }, [ctx, sessionId])
       const scope = useMemo(() => ({ cwd: cwd, sessionId: sessionId }), [cwd, sessionId])
-      /* The overlay marker rides the SEAT element (a viewArea descendant): the
-         host's `.scrollBody:has([data-conversation-composer-overlay])` rules
-         pick it up from anywhere inside, flipping the view area to
-         `flex: 1 1 0; min-height: 0; overflow: hidden` (full-height, internal
-         scrolling) and the composer seat to an overlay. `data-immersive`
-         drives the plugin's own CSS (composer hide + width-handle hide). */
+      /* The `data-immersive` marker on the SEAT element drives the plugin's
+         own CSS: it limits the conversation view area to the remaining height
+         (internal scrolling), hides the plain composer and the width-handle
+         strips, and keeps blocking approvals visible. */
       const immersiveAttrs = immersive === true
-        ? { 'data-conversation-composer-overlay': '', 'data-immersive': '1' }
+        ? { 'data-immersive': '1' }
         : {}
       return E('div', Object.assign({
         ref: seatRef,
@@ -21641,14 +21933,14 @@ window.__ModuleLoader__.load({
          channel, the same one every @-mention file click rides. The diff stays
          the place to read the CHANGE; this jumps to the whole file with the
          product's line-numbered reader. Address grammar (workspace-path):
-         `dsh-resource://file/session/<sessionId>/<per-segment encoded rel>`. */
+         `dsh-resource://file/session/<sessionId>/<per-segment encoded absolute path>`. */
       const openInFilePreview = () => {
         if (seed === null || seed.path === undefined || seed.path === null || seed.path === '') return
         let sidebarRight = undefined
         try { sidebarRight = props.ctx === undefined || props.ctx === null ? undefined : props.ctx.get('sidebarRight') } catch (error) { void error }
         try {
           if (sidebarRight !== undefined && sidebarRight !== null && typeof sidebarRight.openResource === 'function') {
-            sidebarRight.openResource(filePreviewAddress(seed.sessionId, seed.path))
+            sidebarRight.openResource(filePreviewAddress(seed.sessionId, absolutePathOf(seed.repoRoot || seed.cwd, seed.path)))
             return
           }
         } catch (error) { void error }
@@ -21658,7 +21950,7 @@ window.__ModuleLoader__.load({
            is exactly what issue #28 reported. */
         const dock = fileDockOf(props.ctx)
         if (dock === null) return
-        try { dock.openFile({ sessionId: seed.sessionId, cwd: seed.cwd }, absolutePathOf(seed.repoRoot, seed.path)) } catch (error) { void error }
+        try { dock.openFile({ sessionId: seed.sessionId, cwd: seed.cwd }, absolutePathOf(seed.repoRoot || seed.cwd, seed.path)) } catch (error) { void error }
       }
       return E('div', { className: 'dig-preview-root' },
         E('div', { className: 'dig-preview-head' },
@@ -22166,6 +22458,33 @@ window.__ModuleLoader__.load({
         if (md === undefined || md === null || typeof md.directoryFor !== 'function') return
         modelDirectoriesRef = md
         for (const notify of modelDirectorySubs) { try { notify() } catch (error) { void error } }
+      })
+
+      /* ---- workspace default-environment directories (soft injected) ---- */
+      /* A workspace may now hold several local directories. Their authoritative
+         list is the workspace default EnvironmentView, not the legacy single
+         path field. A host without this service keeps using cwd. */
+      ctx.inject(['workspaces'], (workspaceCtx) => {
+        const workspaces = workspaceCtx.get('workspaces')
+        if (workspaces === undefined || workspaces === null) return
+        if (workspaces.list === undefined || workspaces.list === null
+          || typeof workspaces.list.getSnapshot !== 'function' || typeof workspaces.list.subscribe !== 'function'
+          || workspaces.environments === undefined || workspaces.environments === null
+          || typeof workspaces.environments.getSnapshot !== 'function' || typeof workspaces.environments.subscribe !== 'function') return
+        workspaceCtx.effect(() => {
+          workspaceControllerRef = workspaces
+          for (const notify of workspaceSubs) { try { notify() } catch (error) { void error } }
+          const wake = () => { schedulePrewarm(ctx) }
+          const disposers = []
+          try { disposers.push(workspaces.list.subscribe(wake)) } catch (error) { void error }
+          try { disposers.push(workspaces.environments.subscribe(wake)) } catch (error) { void error }
+          schedulePrewarm(ctx)
+          return () => {
+            for (const dispose of disposers) { try { if (typeof dispose === 'function') dispose() } catch (error) { void error } }
+            if (workspaceControllerRef === workspaces) workspaceControllerRef = null
+            for (const notify of workspaceSubs) { try { notify() } catch (error) { void error } }
+          }
+        }, 'dsh-ide-git: workspace directories')
       })
 
       /* ---- settings: the row Config is the rail's source of truth ---- */

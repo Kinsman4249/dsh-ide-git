@@ -42,7 +42,7 @@ const BASELINE = new Set([
 test('release bookkeeping: package.json and dsh.plugin.json agree', () => {
   assert.equal(manifest.version, pkg.version)
   assert.equal(manifest.main, './' + pkg.main)
-  assert.equal(pkg.name, 'dsh-ide-git')
+  assert.equal(pkg.name, '@Kinsman4249/dsh-ide-git')
   assert.match(manifest.id, /^dsh-external\//)
   assert.equal(pkg.license, 'MIT')
   assert.ok(exists('LICENSE'))
@@ -95,18 +95,18 @@ test('client half injects the alpha.3 dynamic ui-primitives row', () => {
     'dsh.client.inject must not list a package twice')
 })
 
-test('cordis patch mounts exactly one row named dsh-ide-git', () => {
+test('cordis patch mounts exactly one row named @Kinsman4249/dsh-ide-git', () => {
   // Commented-out examples must not count: only live YAML lines are the mount.
   const active = patch.split('\n').filter((line) => !line.trim().startsWith('#')).join('\n')
   assert.match(active, /- insert:/)
   const names = active.match(/name: '([^']+)'/g) || []
-  assert.deepEqual(names, ["name: 'dsh-ide-git'"])
+  assert.deepEqual(names, ["name: '@Kinsman4249/dsh-ide-git'"])
   assert.match(active, /id: ide-git/)
 })
 
 test('client half uses the no-build ModuleLoader wrapper', () => {
   assert.match(client, /window\.__ModuleLoader__\.load\(\{/)
-  assert.match(client, /id: 'dsh-ide-git'/)
+  assert.match(client, /id: '@Kinsman4249\/dsh-ide-git'/)
   assert.match(client, /factory: \(require\) =>/)
   assert.doesNotMatch(client, /^\s*import\s/m, 'client half must not use import')
   assert.doesNotMatch(client, /\bexport\s+(default\s+)?(const|function|class)\b/)
@@ -788,7 +788,7 @@ test('client half has three doors: better-sidebar, native right sidebar, convers
 })
 
 test('host half is an ESM cordis plugin with argv-only git calls', () => {
-  assert.match(host, /export const name = 'dsh-ide-git'/)
+  assert.match(host, /export const name = '@Kinsman4249\/dsh-ide-git'/)
   assert.match(host, /export const inject = \['webServer'\]/)
   assert.match(host, /export function apply\(ctx\)/)
   assert.match(host, /ctx\.webServer\.register\(\{ kind: 'prefix', path: ROUTE_PREFIX/)
@@ -1048,19 +1048,19 @@ test('changelog tracks the current version', () => {
   // maintainer has not published. Either way the newest entry is on top.
   const first = changelog.slice(changelog.indexOf('\n## ') + 1).split('\n')[0]
   if (first === '## Unreleased') {
-    assert.match(changelog, new RegExp('^## v' + pkg.version.replace(/\./g, '\\.') + ' — \\d{4}-\\d{2}-\\d{2}$', 'm'),
+    assert.match(changelog, new RegExp('^## v' + pkg.version.replace(/\./g, '\\.') + ' - \\d{4}-\\d{2}-\\d{2}$', 'm'),
       'the released version keeps its dated heading below the unreleased one')
   } else {
-    assert.match(changelog, new RegExp('^## v' + pkg.version.replace(/\./g, '\\.') + ' — \\d{4}-\\d{2}-\\d{2}$', 'm'))
+    assert.match(changelog, new RegExp('^## v' + pkg.version.replace(/\./g, '\\.') + ' - \\d{4}-\\d{2}-\\d{2}$', 'm'))
   }
-  assert.ok(exists('README.md') && exists('README_EN.md') && exists('AGENTS.md'))
+  assert.ok(exists('README.md') && exists('AGENTS.md'))
 })
 
 test('markdown stays well-formed: fences paired, files newline-terminated', () => {
   // 2026-09-14: README 的 8 个代码围栏被写成「反引号 + @」,GitHub 上「安装」整段错乱。
   // README 是别人看到的第一屏,在这之前没有任何测试看着它。
   const fence = '`'.repeat(3)
-  for (const name of ['README.md', 'README_EN.md', 'CHANGELOG.md', 'AGENTS.md']) {
+  for (const name of ['README.md', 'CHANGELOG.md', 'AGENTS.md']) {
     const lines = read(name).split('\n')
     assert.ok(!lines.some((line) => line.startsWith('`@')), name + ' has a half-typed fence')
     assert.ok(read(name).endsWith('\n'), name + ' must end with a newline')
@@ -1824,7 +1824,7 @@ test('the rail settings live in the row Config, and the order is persisted there
 
   // Client wiring: the detail-page seat, the rc.1 configForms service, one-shot
   // migration, and a gear that always opens the editor with the reorder controls.
-  assert.match(client, /const SETTINGS_BUNDLE = 'dsh-ide-git'/)
+  assert.match(client, /const SETTINGS_BUNDLE = '@Kinsman4249\/dsh-ide-git'/)
   assert.match(client, /const RAIL_NS = 'ide-git'/)
   assert.match(client, /slots\.inject\('plugins\.bundle\.config'/)
   assert.match(client, /\{ name: 'plugins\.bundle\.config', key: SETTINGS_BUNDLE, locale: LOCALE_NS \}/)

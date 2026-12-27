@@ -2,7 +2,7 @@
   "id": "dsh-external/dsh-ide-git",
   "version": "0.45.3",
   "main": "./src/index.js",
-  "description": "IDE 级 Git 操作面板:分支树 + 提交图谱 + 变更/暂存/提交 + 提交详情。装了 dsh-better-sidebar 时挂成它的原生 tab(右侧栏 + 底部工作台);没装时直接挂 DSH 原生右侧栏,单独安装即可用。JetBrains 风格 Git 工具窗口 for DeepSeek Harness.",
+  "description": "IDE-grade Git tool window for DeepSeek Harness: branch tree, commit graph, changes/staging/commit, and commit details. With dsh-better-sidebar it mounts as a native tab in the right sidebar and bottom workbench; without it, it mounts directly in DSH's native right sidebar and works as a standalone install.",
   "engines": {
     "dsh": ">=0.2.2-rc.1"
   },

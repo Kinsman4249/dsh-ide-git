@@ -1,6 +1,6 @@
 # Upstream
 
-- Package: `dsh-ide-git`
+- Package: `dsh-ide-git` (upstream); local package: `@Kinsman4249/dsh-ide-git`
 - Pinned version: `0.45.3` (current `main`/`macos-desktop`; legacy `linux-0.3` 0.42.1)
 - Upstream source: https://github.com/KannaKuron/dsh-ide-git
 - Baseline tag: `upstream/0.45.3`

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-dsh-ide-git is a pinned copy of npm package dsh-ide-git@0.45.3 (current main/macos-desktop).
+dsh-ide-git is a pinned copy of upstream npm package dsh-ide-git@0.45.3 (current main/macos-desktop); the local package name is `@Kinsman4249/dsh-ide-git`.
 Upstream source repo: https://github.com/KannaKuron/dsh-ide-git.
 Baseline tag: upstream/0.45.3.
 

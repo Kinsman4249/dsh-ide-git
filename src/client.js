@@ -17,7 +17,7 @@
  * exactly like better-sidebar's own panels do.
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-ide-git',
+  id: '@Kinsman4249/dsh-ide-git',
   factory: (require) => {
     const React = require('react')
     let ReactDOM = null
@@ -61,7 +61,7 @@ window.__ModuleLoader__.load({
     const TAB_ID = 'dsh-ide-git:panel'
     /* The bundle's package name: the key the Plugins page uses for a bundle's own
        page and its `plugins.bundle.config` slot. */
-    const SETTINGS_BUNDLE = 'dsh-ide-git'
+    const SETTINGS_BUNDLE = '@Kinsman4249/dsh-ide-git'
     /* The namespace this plugin's dictionaries are published under in the DSH
        locale registry. */
     const LOCALE_NS = 'dsh-ide-git'

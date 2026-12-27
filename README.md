@@ -2,233 +2,233 @@
 
 [![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com)
 
-简体中文 | [English](README_EN.md)
+Package name: `@Kinsman4249/dsh-ide-git` (upstream package `dsh-ide-git`). This repo is the Kinsman4249 pinned copy of `KannaKuron/dsh-ide-git`.
 
-> 给 DeepSeek Harness 的 Git 工具窗口：分支树、提交图谱、变更与提交、逐行 diff 都在同一个面板里，操作方式对齐 JetBrains 系 IDE。
+> An IDE-grade Git tool window for DeepSeek Harness: branch tree, commit graph, changes and commit box, and line-level diffs in one panel, with JetBrains-style actions.
 
-DSH 内置的 Git 面板覆盖暂存、提交、还原和历史。这个插件把 IDE 里常见的 Git 工具窗口搬进来：分支树与右键操作、提交图谱、可拖动的提交详情浮窗、文本差异与非文本预览、多仓概览。它注册为 `dsh-better-sidebar` 的原生 Tab，也能直接挂在 DSH 原生右侧栏，还可以作为主对话区的 Git 标签页。
+DSH's built-in Git panel covers staging, committing, reverting, and history. This plugin brings in the Git tool window IDE users expect: a branch tree with context actions, a commit graph, a draggable commit detail window with text diffs and non-text previews, and a multi-repository overview. It registers as a native dsh-better-sidebar tab, mounts directly in DSH's own right sidebar, and can also live as a Git tab in the conversation area.
 
-**目录**
+**Contents**
 
-- [它是什么](#它是什么)
-- [安装与打开](#安装与打开)
-- [截图](#截图)
-- [核心用法](#核心用法)
-  - [分支与历史](#分支与历史)
-  - [提交、差异与引用](#提交差异与引用)
-  - [变更、暂存与提交](#变更暂存与提交)
-  - [全部仓库](#全部仓库)
-  - [发送到对话](#发送到对话)
-- [界面与设置](#界面与设置)
-  - [挂在哪里](#挂在哪里)
-  - [布局与动作条](#布局与动作条)
-  - [输入框里的 Git](#输入框里的-git)
-  - [设置与诊断](#设置与诊断)
-- [兼容性与限制](#兼容性与限制)
-  - [兼容性](#兼容性)
-  - [界面语言](#界面语言)
-  - [已知限制](#已知限制)
-- [开发](#开发)
-  - [实现](#实现)
-- [许可](#许可)
+- [What it is](#what-it-is)
+- [Install and open](#install-and-open)
+- [Screenshots](#screenshots)
+- [Core workflows](#core-workflows)
+  - [Branches and history](#branches-and-history)
+  - [Commits, diffs and references](#commits-diffs-and-references)
+  - [Changes, staging and commits](#changes-staging-and-commits)
+  - [All repositories](#all-repositories)
+  - [Send to chat](#send-to-chat)
+- [UI and settings](#ui-and-settings)
+  - [Where it mounts](#where-it-mounts)
+  - [Layout and action rail](#layout-and-action-rail)
+  - [Git in the composer](#git-in-the-composer)
+  - [Settings and diagnostics](#settings-and-diagnostics)
+- [Compatibility and limits](#compatibility-and-limits)
+  - [Compatibility](#compatibility)
+  - [Interface language](#interface-language)
+  - [Known limits](#known-limits)
+- [Development](#development)
+  - [Implementation](#implementation)
+- [License](#license)
 
-## 它是什么
+## What it is
 
-它是一个面板，不是一组命令。宽布局里左边是分支树，中间是提交图谱，右边是变更与提交框；容器变窄时自动改为纵向堆叠。同一个面板会出现在右侧栏、底部工作台或主对话区，布局按容器宽度自适应。
+It is a panel, not a set of commands. In a wide layout you get a branch tree on the left, a commit graph in the middle, and changes plus a commit box on the right; narrow containers switch to a vertical stack. The same panel appears in the right sidebar, the bottom workbench, or the conversation area, and adapts to the width it is given.
 
-和内置面板的关系：
+Compared with the built-in panel:
 
-| 维度 | DSH 内置 Git 面板 | dsh-ide-git |
+| Aspect | DSH built-in Git panel | @Kinsman4249/dsh-ide-git |
 |---|---|---|
-| 定位 | 暂存、提交、还原、历史 | IDE 风格的 Git 工具窗口 |
-| 分支 | 一个下拉 | HEAD / 本地 / 远程 / 标签树，带右键操作 |
-| 历史 | 列表 | 图谱、范围切换、过滤、框选 |
-| 多仓 | 需要来回切仓 | 「全部仓库」概览，一仓一卡 |
-| 代码引用 | 无 | 右键把提交、分支、文件或 diff 行发进对话 |
+| Scope | staging, committing, reverting, history | an IDE-style Git tool window |
+| Branches | one dropdown | HEAD / local / remote / tag tree with context actions |
+| History | a list | graph, scope switch, filters, rubber-band selection |
+| Multiple repos | switch back and forth | an All repositories overview, one card per repo |
+| Code references | none | send commits, branches, files, or diff lines to chat |
 
-两者可以同时存在，本插件不替换内置面板。
+Both can coexist; this plugin does not replace the built-in panel.
 
-## 安装与打开
+## Install and open
 
-要求：DSH `>=0.2.2-rc.1`（同一份构建保留 0.2.2、0.3.0 与 0.4.0-alpha.2 三条宿主线的兼容面）。本版本的 `web` profile 已在 0.4.0-alpha.2 真机验证；桌面端本版本未单独验证（见「已知限制」）。
+Requires DSH `>=0.2.2-rc.1` (one build preserves compatibility with the 0.2.2, 0.3.0 and 0.4.0-alpha.2 host lines). This release has been verified in the `web` profile with 0.4.0-alpha.2; the desktop client was not verified separately for this release (see Known limits).
 
 ```sh
-dsh plugin --profile web add dsh-ide-git
+dsh plugin --profile web add @Kinsman4249/dsh-ide-git
 
-# 可选：底部工作台 + better-sidebar 的侧栏外壳
+# optional: bottom workbench + better-sidebar chrome
 dsh plugin --profile web add dsh-better-sidebar
 
-# 重启 dsh web
+# restart dsh web
 ```
 
-打开方式：
+Open it:
 
-- 只装本插件：会话头右侧「打开右侧边栏」→ Guide 页的 **Git** 胶囊。
-- 装了 better-sidebar：底部面板 `+` → **Git**；或原生右侧栏 `+` → **Git**。两者是同一注册、同一份状态。
-- 主对话区：会话顶部「对话 / 轨迹」旁的 **Git** 标签。不需要时可在插件设置里关掉。
+- Plugin alone: session header -> open right sidebar -> the **Git** capsule on the Guide page.
+- With better-sidebar: bottom panel `+` -> **Git**; or native right sidebar `+` -> **Git**. Same registration, same state.
+- Conversation area: the **Git** tab next to Chat / Trajectory. Switch it off in plugin settings if you do not want it.
 
-## 截图
+## Screenshots
 
-![底部工作台：分支树、提交图谱、变更与提交](docs/screenshots/1-bottom-workbench.png)
+![Bottom workbench: branch tree, commit graph, changes and commit box](docs/screenshots/1-bottom-workbench.png)
 
-*底部工作台：左列动作条，中间提交图谱，右列变更与提交框。*
+*Bottom workbench: action rail on the left, commit graph in the middle, changes and commit box on the right.*
 
 | | |
 |---|---|
-| ![提交右键菜单](docs/screenshots/2-commit-menu.png)<br/>**提交右键**：查看变更文件、复制修订号、签出、新建分支 / 标签、cherry-pick、还原、重置。 | ![中央提交详情浮窗与非文本预览](docs/screenshots/5-commit-detail.png)<br/>**提交详情浮窗**：可拖动、底坞切换已打开的文件，文本差异与图片 / PDF / 音视频预览都在同一个窗口里。 |
-| ![删除分支后的撤回提示](docs/screenshots/3-branch-undo.png)<br/>**删除可撤回**：删除分支或贮藏后 30 分钟内可恢复。 | ![同一个面板在原生右侧栏](docs/screenshots/6-right-sidebar.png)<br/>**右侧栏**：窄而高时自动改成堆叠布局。 |
+| ![Commit context menu](docs/screenshots/2-commit-menu.png)<br/>**Commit context menu**: view changed files, copy revision, checkout, new branch / tag, cherry-pick, revert, reset. | ![Centered commit detail window with non-text preview](docs/screenshots/5-commit-detail.png)<br/>**Commit detail window**: draggable, with a dock for switching opened files and text diffs plus image / PDF / audio / video previews in one window. |
+| ![Undo after branch delete](docs/screenshots/3-branch-undo.png)<br/>**Delete with undo**: a deleted branch or stash can be restored for 30 minutes. | ![The same panel in the native right sidebar](docs/screenshots/6-right-sidebar.png)<br/>**Right sidebar**: narrow and tall switches to the stacked layout. |
 
 <details>
-<summary>更多截图</summary>
+<summary>More screenshots</summary>
 
-![动作条设置](docs/screenshots/4-rail-settings.png)
+![Action rail settings](docs/screenshots/4-rail-settings.png)
 
-*动作条设置：拖动排序、逐项显隐。*
+*Action rail settings: drag to reorder, show or hide each action.*
 
 </details>
 
-## 核心用法
+## Core workflows
 
-### 分支与历史
+### Branches and history
 
-- **分支树**：`HEAD`、本地、远程、标签四组，可折叠、可过滤；每个分支显示 ahead/behind、上游和 worktree 占用标记 `W`。本地蓝、远程紫、标签黄、HEAD 绿。
-- **历史图谱**：lane 拓扑连线跨行对齐，HEAD 是空心点，refs 徽章最多显示 3 个，多出的收成 `+n`。每页 120 条，滚到底自动加载；分支、提交和文件列表都支持框选批量选中。
-- **范围**：历史可以在当前分支、全部分支、任意本地或远程分支之间切换。别的分支领先的提交不会因为不在当前祖先链上而消失。双击分支直接浏览它的历史，不强制签出；有合并关系时定位到最近的合并点。
-- **过滤**：文本或哈希、分支或标签、提交人（含「我」）、日期（今天 / 近 7 天 / 近 30 天 / 今年），可切换新→旧 / 旧→新，一键清除。路径过滤回车后由 git 服务端执行 `git log -- <path>`。
-- **分支右键**：签出、变基当前到此、合并此分支到当前、比较、从该分支新建、重命名、删除、Fetch、Push、发送到对话。菜单和合并按钮直接写出两端分支名，例如「将当前 master 变基到 test」「合并 test 到当前 master 分支」；变基开始时有提示条。合并可选默认 / `--no-ff` / `--squash` / `--no-ff --no-commit`；比较结果按文件和提交数汇报。挂起的 no-commit 合并可在「更多操作 → 提交 → 中止合并」退出。
-- **工作树**：动作条里的「工作树」列出主工作树和链接工作树（当前 / 主 / 锁定 / 可清理、分支、短 HEAD、路径），可新建（新分支或挂已有分支，可指定起点）、在面板中打开、复制路径、移除（有未提交改动要二次强制确认）、清理失效记录。它和官方「变更请求」面板并存。
-- **常用动作**：动作条里还有刷新、新建分支、签出、删除、比较、显示差异、收藏、贮藏（列表 / 保存 / 应用 / 删除）、标签、Fetch、Pull --ff-only、Push 等；每个按钮按当前状态点亮或置灰，悬停会说明为什么不能点。
+- **Branch tree**: four groups (HEAD, local, remote, tags), collapsible and filterable; each branch shows ahead/behind, upstream, and a `W` marker when checked out in another worktree. Local is blue, remote violet, tags amber, HEAD green.
+- **History graph**: lane topology lines align across rows; HEAD is a hollow dot; refs show at most three badges, with the rest folded into `+n`. 120 commits per page, loading more at the bottom; the branch, commit, and file lists support rubber-band selection.
+- **Scope**: switch history between the current branch, all branches, or any local or remote branch. Commits that are ahead on another branch do not disappear just because they are not on the current ancestry chain. Double-click a branch to browse its history without checking it out; when a merge connects the two, the view lands on the nearest merge point.
+- **Filters**: text or hash, branch or tag, author (including Me), date (today / last 7 days / last 30 days / this year), newest/oldest toggle, and clear all. A path filter runs server-side as `git log -- <path>` after Enter.
+- **Branch context menu**: checkout, rebase current onto this, merge this into current, compare, create from this branch, rename, delete, fetch, push, send to chat. Menu items and the merge button name both ends, for example "Rebase current master onto test" and "Merge test into current master"; a toast confirms when a rebase starts. Merge offers default / `--no-ff` / `--squash` / `--no-ff --no-commit`; compare reports by files and commits. A pending no-commit merge can be aborted from More -> Commit -> Abort merge.
+- **Worktrees**: the Worktrees action lists the main and linked worktrees (current / main / locked / prunable, branch, short HEAD, path). You can create one (new branch or existing branch, optional start point), open it in the panel, copy its path, remove it (a second forced confirmation if it has uncommitted changes), and prune stale entries. It coexists with the official Change Requests panel.
+- **Common actions**: the rail also has refresh, new branch, checkout, delete, compare, show diff, favourite, stash (list / save / apply / drop), tags, fetch, pull --ff-only, and push. Each button lights up or greys out with the current state, and hovering explains why it is unavailable.
 
-### 提交、差异与引用
+### Commits, diffs and references
 
-- **提交列表**：列序对齐 IDEA：日期 → 提交人 → 图谱 → 分支标签 → 提交信息。日期默认相对时间，可在设置里改成绝对时间。
-- **提交详情**：单击提交行只选中，双击或右键「查看变更文件」打开居中的可拖动浮窗。左侧是带 +/− 的变更文件列表，右侧是预览；底部标签坞只列出在左侧打开过的文件，按首次打开顺序累积，没有打开文件时不可点击。点击底坞标签可切回对应文件，重复打开不新增标签；关闭后重开或切换提交会清空标签。浮动窗口没有遮罩、不锁住下层界面，开着也能继续操作或输入；点窗口外不会关闭，拖标题栏移动，`Esc`、`Ctrl+W`（macOS `Cmd+W`）或右上关闭按钮关闭，重开回到居中。历史列表始终挂载，关闭后过滤、排序和滚动位置都保留。
-- **提交文件预览**：文本文件显示逐行 diff（行号、hunk 高亮、红绿底）；图片（PNG / JPEG / GIF / WebP / BMP / ICO / AVIF / SVG）、PDF、音频（MP3 / WAV / OGG / M4A / FLAC / AAC）和视频（MP4 / WebM / OGV / MOV）直接内嵌预览，读取的是该提交里的文件字节。其他二进制文件显示类型提示；超过 4 MiB 的预览提示文件过大。
-- **提交右键**：查看变更文件、复制修订号、签出该修订（确认）、在此新建分支、新建标签、cherry-pick、还原提交、重置到此（保留 / 丢弃更改）、发送到对话。
-- **工作区 diff**：点变更列表里的文件时，默认在 Git 面板内的可拖动浮窗中展示，支持左右分栏 / 自动换行、复制、路径操作和选中行发到对话。设置里的「差异打开位置」可选 Git 面板内 / 右侧栏 / 底部工作台，选后工作区差异落到对应位置；没有外部目的地时回到面板内浮窗。提交详情里的文件预览不跟随这个设置。
-- **路径操作**：diff 头部完整路径按 `/` 分段，悬停高亮；右键任一级目录可丢弃该目录下全部更改或加入 `.gitignore`（仅未跟踪内容），最后一段文件可单独丢弃或加入 `.gitignore`。
-- **选中行发到对话**：在 diff 里选中一段文本再右键，具体发送格式见「发送到对话」。
+- **Commit list**: IDEA column order: date -> author -> graph -> refs -> subject. Dates are relative by default and can be absolute in settings.
+- **Commit details**: clicking a commit row only selects it; double-click it or right-click -> View changed files to open a centered draggable window. The left side lists changed files with +/- and the right side previews the selected file. The bottom dock only lists files opened from the left, accumulating in first-opened order; it has no clickable controls until a file is opened. Clicking a dock tab switches back to that file, reopening a file adds no duplicate, and closing and reopening or switching commits clears the tabs. The window has no backdrop and does not lock the interface underneath: you can keep interacting or typing while it stays open. Clicking outside does not close it; drag the title bar to move it and use `Esc`, `Ctrl+W` (macOS `Cmd+W`), or the close button to dismiss it; reopening returns it to the center. The history list stays mounted, so filters, sort order and scroll position survive closing the window.
+- **Commit file previews**: text files show a line-level diff (line numbers, hunk highlights, red/green backgrounds). Images (PNG / JPEG / GIF / WebP / BMP / ICO / AVIF / SVG), PDFs, audio (MP3 / WAV / OGG / M4A / FLAC / AAC) and video (MP4 / WebM / OGV / MOV) preview inline from the file blob stored in that commit. Other binary files show a type notice; previews over 4 MiB report that the file is too large.
+- **Commit context menu**: view changed files, copy revision, checkout this revision (confirm), new branch here, new tag, cherry-pick, revert commit, reset here (keep / discard changes), send to chat.
+- **Working-tree diff**: clicking a file in the changes list opens a draggable window inside the Git panel by default, with side-by-side / wrap, copy, path actions, and send selected lines to chat. Settings -> Diff open location can be Git panel / right sidebar / bottom workbench for working-tree diffs; when no external destination exists, it falls back to the in-panel window. Commit detail previews do not follow this setting.
+- **Path actions**: the full path in the diff header is split on `/` and highlights on hover. Right-click any directory segment to discard all changes under it or add it to `.gitignore` (untracked content only); the last segment handles the file itself.
+- **Send selected lines to chat**: select text in a diff and right-click; see Send to chat for the exact formats.
 
-### 变更、暂存与提交
+### Changes, staging and commits
 
-- **变更列表**：冲突 / 已暂存 / 更改 / 未跟踪四组，行内暂存、取消暂存、丢弃；分组头可全部暂存 / 取消暂存；点击行看 diff。
-- **文件夹操作**：文件夹头右键可按目录暂存 / 取消 / 丢弃 / 复制路径；含未跟踪内容时可加入 `.gitignore`（冲突文件不参与批量丢弃）。
-- **提交框**：多行提交信息，`Ctrl+Enter`（macOS `Cmd+Enter`）提交，也支持提交并推送；`--amend` 可修补上次提交。AI 写提交信息可选模型，模型选择器显示徽章。
-- **文件右键**：显示差异、在右侧栏打开文件、暂存 / 取消、丢弃、复制路径、发送到对话；未跟踪文件可加入 `.gitignore`。提交详情里的文件行也可以右键在当前浮窗预览、在右侧栏打开、复制路径或发送到对话。
-- **安全与撤回**：删除分支或贮藏是真删除，但会先记下对象 id，右下角提示条可撤回（一次性，30 分钟内有效），顶栏也有最近撤回入口。删除 `main` / `master` / `trunk` 要输入分支名；有未合并提交时二次确认后强制删除，撤回仍可用。破坏性确认框默认焦点在「取消」；同一仓库的写操作串行执行；仓库里有未结束的 merge / rebase / cherry-pick / revert / bisect 时，相关动作置灰并说明原因。
+- **Changes list**: conflicted / staged / changes / untracked, with stage, unstage, and discard inline; group headers stage or unstage all; click a row for its diff.
+- **Folder actions**: right-click a folder header to stage / unstage / discard / copy the path; add untracked content to `.gitignore` (conflicted files are excluded from bulk discard).
+- **Commit box**: multi-line message, `Ctrl+Enter` (macOS `Cmd+Enter`) to commit, or commit and push; `--amend` amends the last commit. AI commit message can use a selected model; the model picker shows a badge.
+- **File context menu**: show diff, open file in right sidebar, stage / unstage, discard, copy path, send to chat; untracked files can be added to `.gitignore`. File rows in commit details can preview in the current window, open in the right sidebar, copy the path, or send to chat.
+- **Safety and undo**: deleting a branch or stash is real, but the object id is recorded first and a toast can undo it (one-shot, valid for 30 minutes); the top bar also has a recent-undo entry. Deleting `main` / `master` / `trunk` requires typing the branch name; unmerged commits need a second confirmation and force delete, and undo is still available. Destructive dialogs focus Cancel by default. Writes to the same repository run serially. When a merge / rebase / cherry-pick / revert / bisect is in progress, related actions are disabled with a reason.
 
-### 全部仓库
+### All repositories
 
-顶栏最左的视图按钮在「当前仓库 / 全部仓库」之间切换，默认当前仓库，选择按浏览器记住。
+The view button at the far left of the top bar switches between Current repository / All repositories. The default is Current repository, and the choice is remembered by the browser.
 
-- 每个仓库一张卡，卡内是自己的变更列表、提交框和 diff：暂存 / 取消、丢弃（带撤回提示）、AI 写提交信息、修补、提交、提交并推送、点文件看 diff、右键菜单。所有操作只作用于该仓，不改变会话绑定的仓库。
-- 概要读取并发上限 2；写操作只刷新本卡。
-- 干净仓库折叠成一行「没有未提交的变更 + 打开仓库」；读取失败的卡显示原因和「重试」。
-- 顶栏显示「N 个仓库 · M 处改动」。概览下左右动作条隐藏；窄于 400px 时单列，视图按钮只剩图标。
+- One card per repository, with its own changes list, commit box, and diff: stage / unstage, discard (with an undo toast), AI commit message, amend, commit, commit and push, click a file for its diff, and the context menu. Every action applies only to that repository and does not change the repository bound to the session.
+- Summary reads are capped at 2 concurrent requests; a write refreshes only its own card.
+- A clean repository collapses to one row: "No uncommitted changes + Open repository". A failed card shows the reason and Retry.
+- The top bar shows "N repositories - M changes". The left and right action rails are hidden in the overview; below 400px the grid is one column and the view button becomes icon-only.
 
-### 发送到对话
+### Send to chat
 
-面板里的提交、分支、文件、diff 选中行都能右键送进当前会话输入框。走 DSH 官方 composer 插入通道：不覆盖已输入内容，追加在末尾；发送中或服务不在时退化为复制到剪贴板并提示。
+Commits, branches, files, and selected diff lines can be sent to the current session's composer from the panel. This uses DSH's official composer insertion path: existing text is not overwritten and the new content is appended. If a send is already in progress or the service is unavailable, it falls back to copying to the clipboard with a notice.
 
-| 对象 | 发送内容 |
+| Object | What is inserted |
 |---|---|
-| 提交 | `git 提交 47ad017「提交标题」（仓库 xxx）` |
-| 分支 | `git 分支 main（仓库 xxx）` |
-| 文件 | `@路径` 文件引用 chip，或纯路径；含空格自动加引号 |
-| diff 选中行 | `@文件` chip + 行号说明；提交场景带短哈希 / 标题 / 分支，工作区场景带已暂存 / 未提交 |
+| Commit | `git commit 47ad017 "Commit subject" (repo xxx)` |
+| Branch | `git branch main (repo xxx)` |
+| File | an `@path` file-reference chip, or a plain path; spaces are quoted |
+| Selected diff lines | an `@file` chip plus line information; commits include the short hash / subject / branch, the working tree includes staged / unstaged |
 
-行号按 diff hunk 换算成新文件行号；全是删除行时用旧行号并标注。选区落不到 diff 行时退化为「发送选中片段」（最多 600 字符），不编造行号；右键菜单里还有「复制选中引用」。没有选区时保持浏览器默认菜单。
+Line numbers are mapped through diff hunks to the new file. Pure deletions use the old line number with a note. If the selection cannot be mapped to a diff line, it degrades to "Send selected snippet" (up to 600 characters) rather than inventing line numbers. The menu also offers **Copy selected reference**. With no selection, the browser context menu is left alone.
 
-## 界面与设置
+## UI and settings
 
-### 挂在哪里
+### Where it mounts
 
-| 宿主 | 条件 | 你得到什么 |
+| Host | Condition | What you get |
 |---|---|---|
-| **dsh-better-sidebar** | 装了它 | 右侧栏原生 Tab，加上底部工作台；它的设置页「侧边卡片」里能看到本插件 |
-| **DSH 原生右侧栏** | 没装底座时自动接管 | 右侧栏 Guide 页的 **Git** 胶囊 → 同一个面板 |
-| **主对话区标签页** | 总是可用（可在设置里关闭） | 会话顶部「对话 / 轨迹」旁的 **Git** 标签，整块主对话区变成 Git 工具窗口 |
+| **dsh-better-sidebar** | installed | a native right-sidebar tab plus the bottom workbench; the plugin appears under Sidebar cards in its settings |
+| **DSH native right sidebar** | automatic when the host is absent | the **Git** capsule on the Guide page of the right sidebar -> the same panel |
+| **Conversation tab** | always available (can be disabled) | the **Git** tab next to Chat / Trajectory, turning the conversation area into a Git tool window |
 
-底座在场时以它为准。底座晚到会顶掉原生注册再挂到它那边；所以只装本插件也能用。
+The host, when present, wins. A late-arriving host replaces the native registration and mounts the panel there; the plugin still works without it.
 
-### 布局与动作条
+### Layout and action rail
 
-| 面 | 形态 | 布局 |
+| Surface | Shape | Layout |
 |---|---|---|
-| 右侧栏（原生或底座桥接） | 窄而高 | `stack`：变更区在上，下方是提交历史列表；分支树可收起 |
-| 底部工作台（底座自有） | 宽而扁 | `columns`：分支树 · 提交图谱 · 变更与提交框，三栏并排 |
-| 侧栏被拖得很窄（< 400px） | 窄 | `compact`：变更列表在上，下方是提交历史列表 |
+| Right sidebar (native or host-bridged) | narrow and tall | `stack`: changes on top, commit history below; the branch tree can collapse |
+| Bottom workbench (host-owned) | wide and flat | `columns`: branch tree - commit graph - changes and commit box |
+| Sidebar dragged narrow (< 400px) | narrow | `compact`: changes on top, commit history below |
 
-插件不猜自己在哪儿，而是用 `ResizeObserver` 量容器：宽 ≥ 600px 且宽 ≥ 高 × 1.15 走三栏，宽 < 400px 走紧凑布局，其余走纵向堆叠。宽度说了算，高度没有否决权。两种纵向布局在变更区下方放提交历史；工作区差异按「差异打开位置」打开在可拖动浮窗或外部目的地。分隔条可拖动、双击复位。自由浮窗和移动端抽屉同样自适应。
+The plugin does not guess where it is; it measures its container with `ResizeObserver`: width >= 600px and width >= height x 1.15 uses columns, width < 400px uses the compact layout, everything else uses the vertical stack. Width decides; height has no veto. Both vertical layouts put commit history below the changes area; working-tree diffs open in a draggable window or an external destination according to Diff open location. The divider can be dragged and double-clicked to reset. Free-floating windows and mobile drawers adapt the same way.
 
-动作条在底部工作台是左侧竖排，在右侧栏是顶部横排。它按可用空间决定放几个按钮，放不下的收进 `⋯`，末尾 `gear` 可调整顺序和显隐。每个按钮按当前状态点亮或置灰；置灰时悬停会给出原因。状态行显示当前分支、上游、ahead/behind、stash 数和忙碌指示。悬停 120ms 会出现操作名，提示卡挂在窗口层，底部工作台裁不到。
+The action rail is a vertical strip on the left in the bottom workbench and a horizontal strip at the top in the right sidebar. It fits as many buttons as the space allows, folds the rest into `...`, and ends with `gear` for reordering and visibility. Each button lights up or greys out with state; hovering a disabled button gives the reason. The status line shows the current branch, upstream, ahead/behind, stash count, and busy state. Hovering for 120ms shows the action name; the hint card is mounted at the window layer so the workbench cannot clip it.
 
-### 输入框里的 Git
+### Git in the composer
 
-输入框工具条上有仓库 / 分支胶囊，显示着色的未提交、可拉取、待推送计数。点开是可搜索的切换器：仓库每行优先显示 origin 对应的仓库名，目录名不同时作为小字副行（完整路径在悬停提示），可按仓库名、路径、克隆目录或当前分支过滤；分支按 `/` 折成文件夹树，输入即滤，方向键 + Enter 选择。面板与输入框的选择器使用同一显示逻辑；多仓工作区两边都能切，切换与面板实时联动；设置里可以关掉（默认开）。
+The composer toolbar has repository / branch capsules with coloured counts for uncommitted, pullable, and unpushed changes. Clicking one opens a searchable switcher: each repository leads with the name derived from its origin URL (falling back to the directory name), with a different directory name shown as a subline and the full path in the tooltip; repositories filter by name, path, clone directory, or current branch. The panel and composer selectors use the same display logic; branches fold on `/` into a folder tree, filter as you type, and support arrow keys + Enter. In a multi-repo workspace both sides switch, and the panel follows live; you can turn this off in settings (on by default).
 
-着色的变化统计（`±N` / `+N −N`）本身就是「显示差异」的入口：点它直接打开 Git 面板，并落到第一个未提交文件的差异；没有可用右侧栏时置灰并写明原因。选择器底部可以输入相对当前会话目录或绝对路径，把工作区外的仓库加进来，按会话记住最近 8 条。切到新会话时插件会预热首屏数据。
+The coloured change counts (`+/-N` / `+N -N`) are themselves a Show diff entry: click to open the Git panel on the first uncommitted file's diff; with no usable right sidebar the control is disabled with a reason. The switcher footer accepts a path relative to the session directory or an absolute path to add a repository outside the workspace and remembers the last 8 per session. The plugin prewarms the first screen when you switch to a new session.
 
-### 设置与诊断
+### Settings and diagnostics
 
-设置卡里可以改：面板放置（主对话区标签开关）、工作区差异打开位置（Git 面板内浮窗 / 右侧栏 / 底部工作台）、历史日期格式、动作条排序与显隐、输入框状态条开关、AI 提交信息模型。
+Settings include: panel placement (conversation tab on/off), working-tree diff open location (in-panel window / right sidebar / bottom workbench), history date format, action rail order and visibility, composer status bar on/off, and the AI commit message model.
 
-面板加载超过 2 秒会出现诊断条：分段进度（fetch / summary / stats / branches / log）、当前活动的 git 子命令与已运行时长；宿主 2.5 秒不应答时提示「宿主无响应」，并可一键复制诊断 JSON。正常加载和后台轮询不显示。
+If the panel takes more than 2 seconds to load, a diagnostic bar appears: phase progress (fetch / summary / stats / branches / log), the active git subcommand and its elapsed time; if the host does not answer within 2.5 seconds it says Host not responding and offers a one-click copy of the diagnostic JSON. Normal loads and background polling do not show it.
 
-## 兼容性与限制
+## Compatibility and limits
 
-### 兼容性
+### Compatibility
 
-- `engines.dsh` 与 `@deepseek-ai/dsh` 的 peerDependency 都是 `>=0.2.2-rc.1`，开放下界、不封顶；同一份发布覆盖 0.2.2、0.3.0 与 0.4.0-alpha.2 三条宿主线。兼容门禁优先读 `engines.dsh`；peer 是第二份声明，标为 optional。
-- 在 0.4.0-alpha.2 上，插件不依赖宿主 Forge worktree 服务、`/client/directories`、`newFilePreview` 或自定义客户端名册；Git worktree 操作走 git CLI，原生预览与右侧栏沿用官方座位。工作区默认环境下的全部本地目录会自动加入仓库发现并在目录变更后重新扫描；缺少环境信息时兼容回退到 `WorkspaceView.path`。LineDiff 是 `ui-deliverables` 的受控移植，官方包入口尚未导出可替换组件。
-- `ui-primitives` 自 alpha.3 起从平台 seed 表移到 immediately 动态客户端包；`dsh.client.inject` 已声明 `@deepseek-ai/dsh-client-ui-primitives` 作为工厂加载前置。自定义 Web roster 需要包含该行；缺失时图标 / 差异块仍按 guarded require 降级。
-- 设置只有一份来源：`ctx.configForms` 是唯一入口，每个行 Config 字段都可写；旧的 `localStorage` 配置只在升级时读一次。
-- 站在官方公开面上：宿主半用 `webServer.register({ kind: 'prefix' })` 路由，客户端半用 `window.__ModuleLoader__.load({ id, factory })` 包装与 `slots` 服务；设置卡与词典分别走官方 `configForms` / `locale` 注册表。图标是自带 SVG，文件类型字形与 diff 块可选复用官方 `ui-primitives`，缺失时降级为自绘。
-- `dsh-better-sidebar` 是可选 peer：没装或装坏都不影响本插件挂到原生右侧栏。
-- 提交详情窗口沿用宿主的 `--dsw-alias-bg-layer-2`，底坞用 `--dsw-alias-bg-layer-1`。装了 `dsh-any-background` 时，底色跟随它为各表面设置的透明度；磨砂读取它的 `--dsh-any-blur-card-panels` 变量，卡片模糊设为 0 时不会额外叠加模糊。窗口不使用会触发该插件不透明豁免的模态框属性。
+- Both `engines.dsh` and the `@deepseek-ai/dsh` peerDependency are `>=0.2.2-rc.1`, open-ended; one release covers the 0.2.2, 0.3.0 and 0.4.0-alpha.2 host lines. Compatibility checks prefer `engines.dsh`; peer is a second declaration marked optional.
+- On 0.4.0-alpha.2 the plugin does not depend on the host Forge worktree service, `/client/directories`, `newFilePreview`, or a custom client roster; Git worktree operations use the git CLI, native preview and the right sidebar use official seats. All local directories in a workspace's default environment participate in repository discovery automatically, and a directory change triggers a fresh scan; `WorkspaceView.path` remains the fallback when environment information is unavailable. LineDiff is a controlled port of `ui-deliverables`; the official package entry does not yet export a replacement component.
+- Since alpha.3, `ui-primitives` is an immediately-loaded client plugin instead of a platform seed module; `dsh.client.inject` now declares `@deepseek-ai/dsh-client-ui-primitives` as a factory load-order dependency. A custom web roster needs that row; when absent, icons and the diff block still degrade through the guarded require.
+- Settings have one source of truth: `ctx.configForms` is the only entry point, and every row Config field can be written; old `localStorage` config is read only once during upgrade.
+- Built on official public surfaces: the host side uses `webServer.register({ kind: 'prefix' })`, the client side uses the `window.__ModuleLoader__.load({ id, factory })` wrapper and the `slots` service; settings and dictionaries go through the official `configForms` / `locale` registries. Icons are its own SVG; file-type glyphs and the diff block optionally reuse the official `ui-primitives`, falling back to its own drawing when absent.
+- `dsh-better-sidebar` is an optional peer: absent or broken, the plugin still mounts in the native right sidebar.
+- The commit detail window uses the host's `--dsw-alias-bg-layer-2` and the dock uses `--dsw-alias-bg-layer-1`. With `dsh-any-background` installed, the base colour follows the opacity configured for those surfaces; frosted glass reads its `--dsh-any-blur-card-panels` variable, so a card blur of 0 adds no extra blur. The window avoids the modal attributes that trigger that plugin's opacity exemption.
 
-### 界面语言
+### Interface language
 
-跟随 DSH 的 `ctx.locale` 实时切换，内置 **21 种**词典：简繁中文（含 `zh-HK` / `zh-MO` / `zh-TW`）、英语、日语、韩语、德语、法语、意大利语、葡萄牙语、俄语、荷兰语、波兰语、瑞典语、土耳其语、印尼语、越南语、泰语、印地语、阿拉伯语。词典同时注册进 DSH 的 locale 注册表（`ctx.get('locale').register(...)`）。
+Follows DSH's `ctx.locale` live, with **21** dictionaries: Simplified and Traditional Chinese (including `zh-HK` / `zh-MO` / `zh-TW`), English, Japanese, Korean, German, French, Italian, Portuguese, Russian, Dutch, Polish, Swedish, Turkish, Indonesian, Vietnamese, Thai, Hindi, and Arabic. The dictionaries are also registered in DSH's locale registry (`ctx.get('locale').register(...)`).
 
-解析顺序是「精确 tag → 主语言子标签 → 英文」，英文始终是键完整的那本；任何未覆盖的语言都回退英文，不会露出键名。词典在 `src/client.js` 的 `LOCALES` 表里，冒烟测试强制每本词典的键集与中文完全一致。
+Resolution is exact tag -> primary language subtag -> English; English is always the complete key set. Any uncovered language falls back to English, never to raw keys. The dictionaries live in the `LOCALES` table in `src/client.js`, and the smoke test enforces that every dictionary has exactly the same keys as Chinese.
 
-### 已知限制
+### Known limits
 
-- 还没有：变更列表的多选与批量操作、按文件部分提交（changelist）、交互式变基（`rebase -i`）/ fixup / squash、补丁（`format-patch` / `apply`）、三方合并冲突编辑器、blame / 文件历史。
-- 桌面端本版本未单独真机验证；与 Web 共用的客户端代码在 0.4.0-alpha.2 Web 上验证。壁纸透明度与模糊只在 `dsh-any-background` 0.5.5 上验证，其他壁纸插件未单独验证。
-- 大仓库：提交列表每页 120 条，diff 输出上限 400KB（超出截断并标记）。
-- 提交详情预览的文件上限为 4 MiB；未知二进制类型不内嵌播放或解码。
-- 插件不直接改 `.git` 内部文件，所有操作都通过 `git` 命令走正常索引和引用。
+- Not yet: multi-select and bulk actions in the changes list, per-file partial commits (changelists), interactive rebase (`rebase -i`) / fixup / squash, patches (`format-patch` / `apply`), a three-way merge conflict editor, blame / file history.
+- The desktop client was not verified separately for this release; client code shared with Web is verified on 0.4.0-alpha.2 Web. Wallpaper opacity and blur were verified only with `dsh-any-background` 0.5.5. Other wallpaper plugins were not tested separately.
+- Large repositories: 120 commits per page, diff output capped at 400KB (truncated and marked).
+- Commit detail previews are limited to 4 MiB per file; unknown binary types are not decoded or played inline.
+- The plugin never edits files inside `.git` directly; every operation goes through `git` with the normal index and refs.
 
-## 开发
+## Development
 
 ```sh
-npm test                  # smoke（文件级不变量）+ api（临时真实仓库直驱宿主路由）
+npm test                  # smoke (file-level invariants) + api (real temp repos driving host routes)
 node scripts/ssr-check.mjs
 node scripts/layout-probe.mjs
 node scripts/demo-repo.mjs
 node scripts/screenshots.mjs
 ```
 
-- `npm test` 覆盖清单一致性、客户端包装、白名单、确认守卫、方法表，以及临时仓库上的解析、暂存、提交、分支、标签、stash、全部守卫与信任围栏。
-- `ssr-check.mjs` 做面板的服务端渲染冒烟；`layout-probe.mjs` 从 1600px 到 380px 逐档检查布局、溢出和 pageerror；`demo-repo.mjs` 生成截图用的虚构仓库，`screenshots.mjs` 复现 README 里的截图。
-- 本机联调：把仓库加到 web profile 后重启 `dsh web`；客户端半改动由 DSH 热加载，宿主半改动需要重启。
+- `npm test` covers manifest consistency, the client wrapper, allowlists, confirmation guards, the method table, and parsing, staging, committing, branches, tags, stash, all guards, and the trust fence on temporary repositories.
+- `ssr-check.mjs` is the server-rendered smoke test for the panel; `layout-probe.mjs` checks layout, overflow, and page errors from 1600px down to 380px; `demo-repo.mjs` builds the fictional repository used for screenshots, and `screenshots.mjs` reproduces the images in this README.
+- Local development: add the repository to the web profile and restart `dsh web`; client-side changes hot-reload, host-side changes need a restart.
 
-### 实现
+### Implementation
 
 ```
-宿主半 src/index.js                       客户端半 src/client.js
+Host side src/index.js                     Client side src/client.js
   POST /dsh-ide-git/api/<method>            ctx.betterSidebar.registerTab({ id: 'dsh-ide-git:panel' })
-  └─ spawn('git', argv, { cwd })            └─ Panel:ResizeObserver → columns / stack
-     └─ 会话工作区 = cwd（客户端 scope.cwd 传入）
+  +-- spawn('git', argv, { cwd })            +-- Panel:ResizeObserver -> columns / stack
+     +-- session workspace = cwd (from client scope.cwd)
 ```
 
-- **宿主半**：一个前缀路由 `/dsh-ide-git/api`，方法表覆盖 `summary` / `changes` / `branches` / `log` / `commitDetail` / `diff` / `compare` / `stage` / … / `push` / `tagDelete` / `version`。所有 git 调用都是 argv 数组 + `spawn`，没有 shell 字符串、没有 `exec`；参数先过校验（绝对路径、ref 不以 `-` 开头、无控制字符、路径不越出仓库）。
-- **客户端半**：无构建、单文件、`window.__ModuleLoader__.load({ id, factory })` 包装；`require('react')`，并可选复用官方 `@deepseek-ai/dsh-client-ui-primitives` 的文件类型字形与 diff 块，未命中时降级为自绘。
-- **信任围栏**：路由挂在 DSH 自己的 web server 上，天然同源；只有 Host 为 loopback，或浏览器标记 `Sec-Fetch-Site: same-origin/same-site` 的请求才会被服务。
-- **破坏性操作**：`push` / 硬重置 / 强制删分支 / 丢弃未跟踪文件 / 删除 stash 都必须显式 `confirm: true`，UI 侧一律弹二次确认。
+- **Host side**: one prefix route `/dsh-ide-git/api`; the method table covers `summary` / `changes` / `branches` / `log` / `commitDetail` / `diff` / `compare` / `stage` / ... / `push` / `tagDelete` / `version`. Every git call is an argv array with `spawn`: no shell strings and no `exec`. Arguments are validated first (absolute paths, refs not starting with `-`, no control characters, paths inside the repository).
+- **Client side**: no build step, one file, wrapped in `window.__ModuleLoader__.load({ id, factory })`; it requires `react` and optionally reuses the official `@deepseek-ai/dsh-client-ui-primitives` file-type glyphs and diff block, falling back to its own drawing when absent.
+- **Trust fence**: the routes live on DSH's own web server, so they are same-origin by construction; only requests with a loopback Host, or a browser-marked `Sec-Fetch-Site: same-origin/same-site`, are served.
+- **Destructive operations**: `push` / hard reset / force branch delete / discard untracked files / drop stash require an explicit `confirm: true`, and the UI always asks a second time.
 
-## 许可
+## License
 
-MIT © KannaKuron
+MIT (c) KannaKuron

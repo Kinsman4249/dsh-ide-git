@@ -12,7 +12,7 @@ import { setCommitServices } from './host/commit-message.js'
 export { Config }
 export { repoScanCache, REPOS_CACHE_TTL_MS } from './host/repos.js'
 
-export const name = 'dsh-ide-git'
+export const name = '@Kinsman4249/dsh-ide-git'
 export const inject = ['webServer']
 
 export function apply(ctx) {

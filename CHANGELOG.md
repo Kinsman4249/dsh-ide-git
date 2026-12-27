@@ -4,6 +4,12 @@ All notable changes to this repository are documented in this file.
 
 ## [Unreleased]
 
+## [0.46.1] - 2026-12-27
+
+### Changed
+
+- Added a "Changes in this fork" section to README.md highlighting the package rename, English-only rewrite, icon wiring, local fork changes, and release history.
+
 ## [0.46.0] - 2026-12-27
 
 ### Added

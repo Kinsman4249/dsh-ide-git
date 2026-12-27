@@ -1,8 +1,8 @@
 # AGENTS.md
 
-dsh-ide-git is a pinned copy of npm package dsh-ide-git@0.43.0 (macOS branch).
+dsh-ide-git is a pinned copy of npm package dsh-ide-git@0.45.3 (macOS branch).
 Upstream source repo: https://github.com/KannaKuron/dsh-ide-git.
-Baseline tag: upstream/0.43.0.
+Baseline tag: upstream/0.45.3.
 
 Commands:
   pnpm install
@@ -33,5 +33,8 @@ Boundaries:
 - Keep AGENTS.md, UPSTREAM.md, patches/, scripts/ repo-owned.
 - Keep LICENSE and upstream attribution.
 - Local changes: deleted-repo guard, cached deleted rows, manual path guard,
-  and all-repos scrollbar. Tests are imported from upstream v0.42.1 for local
+  and all-repos scrollbar. Tests are imported from upstream v0.45.3 for local
   verification and adapted to the local deleted-repo behavior.
+- Upstream 0.45.3 migrates the immersive conversation seat to DSH 0.4's
+  conversation-scroll-marks rules (`data-immersive` and plugin CSS instead of
+  the removed `data-conversation-composer-overlay`).

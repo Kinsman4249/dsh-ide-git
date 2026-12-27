@@ -10,7 +10,7 @@ import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import { mkdtempSync, writeFileSync, readFileSync, mkdirSync, rmSync, existsSync, chmodSync, realpathSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { join, relative } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { EventEmitter } from 'node:events'
 import { apply, repoScanCache, REPOS_CACHE_TTL_MS } from '../src/index.js'
@@ -282,6 +282,23 @@ test('changes does not cap nested untracked files or read ignored/statistics opt
     const data = await equivalentChanges(root, { stats: true, ignored: true })
     assert.equal(data.changes.untracked.length, 513)
     assert(data.changes.untracked.every((row) => row.path.startsWith('nested/') && row.path.endsWith('.txt')))
+  })
+})
+
+test('summary only labels detached HEAD with an exact lightweight or annotated tag', async () => {
+  await withChangesFixture(async (root, run) => {
+    const read = async () => (await call('summary', { cwd: root, stats: false })).body.data
+    run('tag', 'v1')
+    assert.equal((await read()).headTag, '')
+    run('checkout', '-q', '--detach', 'HEAD')
+    const tip = await read()
+    assert.equal(tip.branch, 'HEAD')
+    assert.equal(tip.detached, true)
+    assert.equal(tip.headTag, 'v1')
+    run('commit', '--allow-empty', '-m', 'past the tag')
+    assert.equal((await read()).headTag, '')
+    run('tag', '-a', 'v2', '-m', 'release')
+    assert.equal((await read()).headTag, 'v2')
   })
 })
 
@@ -610,6 +627,50 @@ test('commitDetail returns body and per-file numstat', async () => {
   assert.equal(body.data.body.trim(), 'body line')
   const paths = body.data.files.map((file) => file.path)
   assert.ok(paths.includes('sub/b.txt'))
+})
+
+test('commitFile returns byte-exact blobs for binary previews and fences unsafe paths', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'dsh-ide-git-file-'))
+  const at = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8' })
+  try {
+    at(root, 'init', '-q', '-b', 'main')
+    at(root, 'config', 'user.name', 'Check')
+    at(root, 'config', 'user.email', 'check@example.com')
+    const image = Buffer.from([0, 1, 2, 127, 128, 254, 255, 10])
+    writeFileSync(join(root, 'pixel.bin'), image)
+    writeFileSync(join(root, 'note.txt'), 'hello\n')
+    writeFileSync(join(root, 'big.bin'), Buffer.alloc(4 * 1024 * 1024 + 1, 7))
+    at(root, 'add', '-A')
+    at(root, 'commit', '-q', '-m', 'assets')
+    const hash = at(root, 'rev-parse', 'HEAD').trim()
+
+    const binary = await call('commitFile', { cwd: root, hash, path: 'pixel.bin' })
+    assert.equal(binary.status, 200)
+    assert.equal(binary.body.data.path, 'pixel.bin')
+    assert.equal(binary.body.data.size, image.length)
+    assert.equal(binary.body.data.truncated, false)
+    assert.deepEqual(Buffer.from(binary.body.data.base64, 'base64'), image)
+
+    const text = await call('commitFile', { cwd: root, hash, path: 'note.txt' })
+    assert.equal(Buffer.from(text.body.data.base64, 'base64').toString('utf8'), 'hello\n')
+
+    const tooLarge = await call('commitFile', { cwd: root, hash, path: 'big.bin' })
+    assert.equal(tooLarge.status, 200)
+    assert.equal(tooLarge.body.data.truncated, true)
+    assert.equal(Object.hasOwn(tooLarge.body.data, 'base64'), false, 'oversized blobs are never sent')
+
+    const missing = await call('commitFile', { cwd: root, hash, path: 'absent.png' })
+    assert.equal(missing.status, 200)
+    assert.equal(missing.body.data.missing, true)
+
+    for (const path of ['../outside.png', '/etc/passwd', 'a/../../escape.png', 'work\\..\\outside.png']) {
+      const escaped = await call('commitFile', { cwd: root, hash, path })
+      assert.equal(escaped.body.ok, false, 'commitFile rejects ' + path)
+      assert.equal(escaped.body.error.code, 'bad-request')
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
 })
 
 test('diff returns a unified patch and rejects escaping paths', async () => {
@@ -1813,6 +1874,16 @@ test('openRepo validates an absolute checkout and extraPaths appends one manual 
     assert.equal(opened.body.data.repo.kind, 'manual')
     assert.equal(opened.body.data.repo.path, top)
     assert.equal(opened.body.data.repo.branch, 'main')
+    const relativeOpened = await call('openRepo', { path: relative(repo, other), cwd: repo })
+    assert.equal(relativeOpened.status, 200, JSON.stringify(relativeOpened.body))
+    assert.equal(relativeOpened.body.data.repo.path, top, 'a relative path is anchored at the session cwd and resolves the top level')
+    mkdirSync(join(other, 'sub'))
+    const subdirOpened = await call('openRepo', { path: 'sub', cwd: other })
+    assert.equal(subdirOpened.status, 200, JSON.stringify(subdirOpened.body))
+    assert.equal(subdirOpened.body.data.repo.path, top, 'a relative subdirectory still returns the repository top level')
+    const missingCwd = await call('openRepo', { path: 'sub' })
+    assert.equal(missingCwd.status, 400)
+    assert.equal(missingCwd.body.error.message, 'cwd is required for a relative path')
     const invalid = await call('openRepo', { path: plain })
     assert.equal(invalid.status, 409)
     assert.equal(invalid.body.error.code, 'not-a-repo')

@@ -4,6 +4,21 @@ All notable changes to this repository are documented in this file.
 
 ## [Unreleased]
 
+## v0.45.3 — 2026-12-27
+
+### Changed
+
+- Refreshed the macOS `desktop` branch from npm package `dsh-ide-git@0.45.3`;
+  baseline tag `upstream/0.45.3`.
+- Upstream 0.45.3 migrates the immersive conversation seat to DSH 0.4's
+  conversation-scroll-marks rules (`data-immersive` and plugin CSS instead of
+  the removed `data-conversation-composer-overlay`).
+- Reapplied the local deleted-repo guard, cached deleted-row filter, manual
+  path guard, and all-repos scrollbar; `patches/local.patch` anchors now match
+  0.45.3.
+- Imported upstream v0.45.3 tests and reapplied the local deleted-repo test
+  adaptations.
+
 ## [0.43.0] - 2026-12-25
 
 ### Added

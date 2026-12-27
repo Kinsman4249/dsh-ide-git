@@ -391,80 +391,82 @@ test('diff line payloads are self-describing in the 21-gate dictionaries (v0.13.
     '第 18–19 行(旧行号)(工作区未提交)', 'a null context reads as the working tree, uncommitted')
 })
 
-test('the diff pane context menu reads the selection before the menu opens (v0.13.5)', () => {
-  // The pane carries its own menu; a selection OUTSIDE the diff rows keeps
-  // the browser's own menu (no preventDefault, no items).
-  assert.match(client, /onContextMenu: onDiffPaneContextMenu/, 'the diff pane must carry its own context menu')
-  const handler = client.slice(client.indexOf('const onDiffPaneContextMenu'), client.indexOf('const submitDialog'))
-  assert.ok(handler.length > 200 && handler.length < 4000, 'the handler must be found whole')
-  assert.match(handler, /const saved = savedSelectionOf\(\)/, 'the window selection is captured FIRST')
-  assert.match(client, /getRangeAt\(0\)\.cloneRange\(\)/, 'the captured range is a CLONE — some platforms clear it under the menu')
-  assert.match(handler, /if \(saved === null \|\| resolved === null\) return/, 'no diff selection keeps the browser menu (preventDefault skipped)')
-  assert.ok(handler.indexOf('preventDefault') < handler.indexOf('openMenuAt'), 'the browser menu is only suppressed for real diff selections')
-  assert.match(handler, /DIFF_SNIPPET_MAX/, 'the snippet degradation truncates like the core promises')
+test('the floating window is a draggable non-modal portal that closes from Escape', () => {
+  const start = client.indexOf('    function FloatWindow(props) {')
+  const end = client.indexOf('    function CommitDetail(props) {', start)
+  assert.ok(start >= 0 && end > start, 'FloatWindow slice found')
+  const floatWindow = client.slice(start, end)
+  assert.match(floatWindow, /ReactDOM\.createPortal\(\s*E\('div', \{ className: 'dig-float-layer' \},/,
+    'the window portals into a transparent layer at the document body, not an official Modal')
+  assert.match(floatWindow, /document\.body\)/, 'the portal mounts at body level, outside the panel contain block')
+  assert.match(floatWindow, /role: 'dialog', 'aria-modal': 'false', 'aria-label': title, tabIndex: -1/,
+    'the window is exposed as a non-modal dialog')
+  assert.doesNotMatch(floatWindow, /E\(Modal|useModalLayer|backdropBlur|onClose: floatBackdropNoop/,
+    'no official modal layer, focus trap or backdrop handler remains')
+  assert.doesNotMatch(floatWindow, /aria-modal': 'true'/, 'the wallpaper plugin must not match its opaque-modal exemption')
+  assert.match(floatWindow, /if \(event\.key !== 'Escape' \|\| event\.defaultPrevented\) return[\s\S]{0,620}document\.addEventListener\('keydown', closeOnEscape, true\)\s*return \(\) => document\.removeEventListener\('keydown', closeOnEscape, true\)/,
+    'Escape is heard at the document while the window is open, whatever holds focus')
+  assert.match(floatWindow, /if \(document\.querySelector\('\[role="dialog"\]\[aria-modal="true"\]'\) !== null\) return/,
+    'Escape is left to an actual modal opened above this window')
+  assert.doesNotMatch(floatWindow, /onKeyDownCapture:/, 'Escape is not bound to the dialog focus subtree')
+  assert.match(floatWindow, /'aria-label': t\('toast\.close'\), title: t\('toast\.close'\),\s*onClick: props\.onClose/,
+    'the close button calls the same close callback')
+  assert.match(floatWindow, /dialog\.style\.transform = 'translate\(' \+ offset\.x \+ 'px, ' \+ offset\.y \+ 'px\)'/,
+    'dragging translates the dialog node itself')
+  assert.match(floatWindow, /event\.currentTarget\.setPointerCapture\(event\.pointerId\)/, 'the bar captures the pointer')
+  assert.match(floatWindow, /event\.currentTarget\.releasePointerCapture\(event\.pointerId\)/, 'and releases it on up/cancel')
+  assert.match(floatWindow, /drag\.pointerId !== event\.pointerId/, 'other pointers are ignored')
+  assert.match(floatWindow, /const visibleX = Math\.min\(120, drag\.width\)/, 'clamping keeps a title-bar grip visible')
+  assert.match(floatWindow, /const highestTop = window\.innerHeight - 56 - drag\.baseTop/, 'the top edge may never leave the viewport')
+  assert.match(floatWindow, /event\.target\.closest\('button,a,input,select,textarea,\[role="button"\]'\) !== null\) return/,
+    'buttons in the bar do not begin a drag')
+  const dialogStyle = cssRule('.dig-float-dialog.dig-float-dialog')
+  assert.match(dialogStyle, /width:min\(1120px,calc\(100vw - 32px\)\)/, 'the window keeps its large centered footprint')
+  assert.match(cssRule('.dig-detail-dock'), /border-radius:inherit/, 'the file dock is clipped by the floating window corners')
+})
 
-  // Forward-compat guard (v0.13.5): the rows may be HOST-rendered
-  // (ui-primitives DiffBlock), and a future DSH may give that component its
-  // own context-menu surface. React dispatches inner handlers first, so the
-  // pane handler MUST defer to defaultPrevented before doing anything —
-  // the host menu stands alone, never two menus, never an override. This
-  // assertion pins the check to the FIRST statement of the handler so a
-  // casual refactor cannot drop it.
-  const deferPos = handler.indexOf('if (event.defaultPrevented === true) return')
-  assert.ok(deferPos >= 0, 'the pane handler must defer to inner defaultPrevented (ours is a last resort, the host menu wins)')
-  assert.ok(deferPos < handler.indexOf('const saved = savedSelectionOf()'), 'the defer check runs before the selection is even read')
+test('the floating layer lets pointer input through and follows wallpaper material tokens', () => {
+  const layer = cssRule('.dig-float-layer')
+  assert.match(layer, /position:fixed;inset:0/, 'the layer covers the window only to center its child')
+  assert.match(layer, /display:flex;align-items:center;justify-content:center/, 'the window stays centered in the viewport')
+  assert.match(layer, /pointer-events:none/, 'clicks outside the window reach whatever is underneath')
+  const dialog = cssRule('.dig-float-dialog.dig-float-dialog')
+  assert.match(dialog, /pointer-events:auto/, 'the window itself remains interactive')
+  assert.match(dialog, /background:var\(--dsw-alias-bg-layer-2,var\(--dsw-alias-bg-layer-1\)\)/,
+    'the surface uses the host layer token that dsh-any-background redefines')
+  assert.match(dialog, /backdrop-filter:var\(--dsh-any-blur-card-panels,none\)/, 'the card blur follows the wallpaper plugin slider')
+  assert.match(dialog, /-webkit-backdrop-filter:var\(--dsh-any-blur-card-panels,none\)/, 'WebKit gets the same inherited blur value')
+  assert.doesNotMatch(layer, /background:|backdrop-filter:/, 'there is no second translucent overlay painted by this plugin')
+  const start = client.indexOf('    function FloatWindow(props) {')
+  const floatWindow = client.slice(start, client.indexOf('    function CommitDetail(props) {', start))
+  assert.doesNotMatch(floatWindow, /dig-float-mask|className: 'dig-overlay'/, 'the floating window paints no backdrop mask')
+  assert.match(cssRule('.dig-detail-dock'), /background:var\(--dsw-alias-bg-layer-1\)/, 'the footer also stays on the host material token')
+})
 
-  // The funnel gains a chip+text leg: the @file chip first, then the line
-  // sentence at the NEW draft tail (the chip changed draft and rev).
-  assert.match(client, /slash\/input-insert-text', \{ text: payload\.text, span: tail \}/,
-    'the line-range sentence rides the text leg after the chip')
-  assert.match(client, /if \(chipApplied === false\) return false/, 'a lost chip leg retries the whole payload')
-  assert.match(client, /return true\n          \}\n          if \(payload\.appearance !== undefined\) \{/,
-    'a chip that landed reads as sent even when the text leg lost its race')
-
-  // The pane context rides the patch state and clears wherever the patch does
-  // (pickRepo, selectCommit, onBack, pane close, view switch).
-  assert.match(client, /const \[diffContext, setDiffContext\] = useState\(null\)/)
-  // v0.27: the clear moved into one resetDiff funnel so it could also bump
-  // the request stamp and drop the dedupe window; the five entry points call it.
-  assert.match(client, /const resetDiff = useCallback\(\(\) => \{[\s\S]*?setDiffContext\(null\)/)
-  const resets = (client.match(/resetDiff\(\)/g) || []).length
-  assert.ok(resets >= 5, 'the diff context must clear wherever the patch clears (saw ' + resets + ' resetDiff calls)')
-  // v0.14: the open verbs moved into ONE funnel, showDiff (external preview
-  // first, inline pane as the fallback). The context contract survives
-  // verbatim inside the funnel's inline legs.
-  assert.match(client, /setDiffContext\(\{ kind: 'worktree', staged: seed\.staged === true, untracked: seed\.untracked === true \}\)/,
-    'the worktree pane remembers whether it shows staged, unstaged or untracked (showDiff inline leg)')
-  assert.match(client, /setDiffContext\(\{ kind: 'commit', hash: seed\.hash, subject: seed\.subject \|\| '' \}\)/,
-    'the commit-detail pane carries hash + subject at open time (showDiff inline leg)')
-  // The funnel itself: external channel first (seat onOpenDiff, then the
-  // base's openTab toward the right sidebar), inline only as a fallback —
-  // and the external ref carries the repo root both ways (worktree + repoRoot)
-  // so a multi-root workspace cannot land the diff in the wrong repository.
-  assert.match(client, /if \(previewDiff\(seed\) === true\) return/,
-    'every diff verb goes through the preview funnel')
-  // Issue #22 shipped a boolean switch here; issue #28 replaced it with a
-  // three-way placement (panel / right sidebar / bottom workbench) because one
-  // boolean decided BOTH whether and where a diff opened. Inline-first stays the
-  // default so the panel's own split / wrap switches survive installing
-  // dsh-better-sidebar; only the "inside the panel" answer stops the hand-off.
-  assert.match(client, /if \(placement === 'inline'\) return false/,
-    'the placement setting must gate the external hand-off chain')
-  assert.match(client, /function diffPlacementOf\(\) \{/,
-    'the placement setting is read through one helper')
-  assert.match(client, /function reviewRowSpanOf\(body, fromRow, toRow\)/,
-    'selections inside the review renderer read the printed line numbers')
-  assert.match(client, /span = reviewRowSpanOf\(from\.body, from\.row, to\.row\)/,
-    'the review branch must be wired into resolveDiffSelection')
-  assert.match(client, /worktree: repoRoot, repoRoot: repoRoot/,
-    'the external diff ref pins the repository root')
-
-  // Nine new keys × 21 gates (the key-set test checks exact equality; this
-  // says WHY they exist).
-  for (const key of ['menu.sendDiffLinesToChat', 'menu.sendDiffSnippetToChat', 'menu.copyDiffRef', 'send.diffLinesCommit', 'send.diffLinesWorktree', 'send.diffStaged', 'send.diffUnstaged', 'send.diffNewLines', 'send.diffOldLines']) {
-    const occurrences = client.split("'" + key + "'").length - 1
-    assert.ok(occurrences >= 21, key + ' must ship in ZH + EN + every LOCALES entry (saw ' + occurrences + ')')
-  }
+test('primary+W closes the floating window through the official fixed-input service and restores page.close', () => {
+  const start = client.indexOf('    function FloatWindow(props) {')
+  const end = client.indexOf('    function CommitDetail(props) {', start)
+  const floatWindow = client.slice(start, end)
+  assert.match(client, /function shortcutsOf\(ctx\)[\s\S]{0,650}typeof shortcuts\.registerFixed !== 'function'[\s\S]{0,160}typeof shortcuts\.observeFixedInput !== 'function'[\s\S]{0,160}typeof shortcuts\.describeBinding !== 'function'\).*return null/,
+    'the optional shortcut service is capability-probed')
+  assert.match(floatWindow, /const raw = \{ code: 'KeyW', modifiers: \['primary'\] \}/, 'the command is primary+W so it follows macOS Cmd and other platforms Ctrl')
+  assert.match(floatWindow, /const described = shortcuts\.describeBinding\(raw\)/, 'the host normalizes the physical binding')
+  assert.match(floatWindow, /disposeFixed = shortcuts\.registerFixed\(\{[\s\S]{0,140}id: shortcutOwnerRef\.current,[\s\S]{0,220}keys: described\.keys,[\s\S]{0,100}bindings: \[raw\],[\s\S]{0,80}group: 'application'/,
+    'the fixed command reserves primary+W against page.close while this window is mounted')
+  assert.match(floatWindow, /stopObserving = shortcuts\.observeFixedInput\(\(input\) => \{[\s\S]{0,760}input\.consume\(\)\s*onCloseRef\.current\(\)/,
+    'matching keydown consumes the event and closes the window rather than the page')
+  assert.match(floatWindow, /const onCloseRef = useRef\(props\.onClose\)[\s\S]{0,160}onCloseRef\.current = props\.onClose[\s\S]{0,120}const labelRef = useRef\(t\)[\s\S]{0,80}labelRef\.current = t/,
+    'the shortcut listeners read the latest close handler and label through refs')
+  assert.match(floatWindow, /label: \(\) => labelRef\.current\('toast\.close'\)/, 'the registered label follows the current locale')
+  assert.equal((floatWindow.match(/\}, \[\]\)/g) || []).length, 2,
+    'Escape and primary+W stay reserved for the whole mount instead of re-registering on every render')
+  assert.ok(floatWindow.includes("input.context.modal !== null || input.context.region === 'terminal'"),
+    'a real modal above the window and xterm editing keep their keys')
+  assert.match(floatWindow, /return \(\) => \{ stopObserving\(\); disposeFixed\(\) \}/, 'unmounting releases input first and then restores page.close')
+  assert.match(floatWindow, /document\.addEventListener\('keydown', closeOnPrimaryW, true\)/, 'older hosts without the service fall back to a document listener')
+  assert.equal((client.match(/shortcuts: shortcutsOf\(props\.ctx\)/g) || []).length, 2, 'commit detail and worktree diff both pass the shortcut service from the panel context')
+  assert.match(client, /if \(detail === null \|\| detail === undefined\) \{\s*return E\(FloatWindow, \{ t: t, title: t\('action\.details'\), onClose: props\.onBack, shortcuts: props\.shortcuts \},/,
+    'the loading state already holds the primary+W reservation')
 })
 
 test('the conversation seat convergence is a controlled loop with a content trigger (v0.13.3 fix)', () => {
@@ -619,9 +621,11 @@ test('plugin API calls fall back to the remote pairing proxy on auth rejection (
 
 /** One rule out of the client half's injected stylesheet, by exact selector. */
 function cssRule(selector) {
-  const start = client.indexOf("'" + selector + '{')
+  let start = client.indexOf("'" + selector + '{')
+  let quote = "'"
+  if (start < 0) { start = client.indexOf('"' + selector + '{'); quote = '"' }
   assert.ok(start >= 0, 'stylesheet rule missing: ' + selector)
-  const end = client.indexOf("'", start + 1)
+  const end = client.indexOf(quote, start + 1)
   return client.slice(start + 1, end)
 }
 
@@ -665,7 +669,10 @@ test('the rc.2 surface contract: theme-owned menu material on its own layer', ()
   assert.match(cssRule('.dig-menu-wrap'), /max-width:calc\(100% - 8px\)/)
   assert.match(client, /className: 'dig-menu-scroll'/)
   assert.match(client, /'data-menu-material': 'translucent'/)
-  assert.doesNotMatch(client, /createPortal/, 'overlays must stay inside .dig-root')
+  const portalAt = client.indexOf('ReactDOM.createPortal(')
+  const windowAt = client.indexOf('    function FloatWindow(props) {')
+  const detailAt = client.indexOf('    function CommitDetail(props) {')
+  assert.ok(portalAt > windowAt && windowAt > 0 && portalAt < detailAt, 'only the non-modal FloatWindow portals to body; menus and dialogs stay inside .dig-root')
 })
 
 test('the rc.2 surface contract: elevation instead of border plus shadow', () => {
@@ -804,7 +811,7 @@ test('host half keeps the destructive-confirm guards', () => {
 })
 
 test('host half exposes the method table the client calls', () => {
-  const methods = ['summary', 'changes', 'stats', 'branches', 'log', 'me', 'merge-point', 'commitDetail', 'diff', 'compare', 'repos', 'openRepo', 'stage', 'unstage', 'discard', 'gitignoreAdd', 'commit', 'checkout', 'branchCreate', 'branchRename', 'branch-upstream', 'branchDelete', 'worktreeAdd', 'worktreeRemove', 'worktreePrune', 'merge', 'mergeAbort', 'rebase', 'cherryPick', 'revert', 'reset', 'fetch', 'pull', 'push', 'stashList', 'stashPush', 'stashApply', 'stashDrop', 'tagCreate', 'tagDelete', 'tagDeleteRemote', 'pushTags', 'clone', 'gitLogs', 'remoteAdd', 'remoteRemove', 'branchDeleteRemote', 'rebaseAbort', 'stashClear', 'undoList', 'undoApply', 'version', 'diagnostics']
+  const methods = ['summary', 'changes', 'stats', 'branches', 'log', 'me', 'merge-point', 'commitDetail', 'commitFile', 'diff', 'compare', 'repos', 'openRepo', 'stage', 'unstage', 'discard', 'gitignoreAdd', 'commit', 'checkout', 'branchCreate', 'branchRename', 'branch-upstream', 'branchDelete', 'worktreeAdd', 'worktreeRemove', 'worktreePrune', 'merge', 'mergeAbort', 'rebase', 'cherryPick', 'revert', 'reset', 'fetch', 'pull', 'push', 'stashList', 'stashPush', 'stashApply', 'stashDrop', 'tagCreate', 'tagDelete', 'tagDeleteRemote', 'pushTags', 'clone', 'gitLogs', 'remoteAdd', 'remoteRemove', 'branchDeleteRemote', 'rebaseAbort', 'stashClear', 'undoList', 'undoApply', 'version', 'diagnostics']
   for (const method of methods) {
     if (method === 'merge-point') { assert.match(host, /^  'merge-point': mergePoint,$/m, 'host method missing: merge-point'); continue }
     if (method === 'branch-upstream') { assert.match(host, /^  'branch-upstream': branchUpstream,$/m, 'host method missing: branch-upstream'); continue }
@@ -970,8 +977,10 @@ test('the tree toggle is reachable again after it was folded', () => {
     'the current root stays a header option even when the workspace scan does not know it')
   assert.match(client, /repo\.path === repoRoot && branches !== null \? Object\.assign\(\{\}, repo, \{ branch: branches\.branch \}\) : repo/,
     'the repo label follows the live HEAD after a checkout instead of the branch the scan listed')
-  assert.match(client, /t: t, repos: headerRepos, value: repoRoot/,
-    'the repo switcher reads the header options, not the raw scan')
+  assert.match(client, /const repoChoices = repoPickerOptions\(headerRepos\)/,
+    'the header options are mapped to repository names before display')
+  assert.match(client, /t: t, repos: repoChoices, value: repoRoot/,
+    'the repo switcher reads the display rows built from the header options, not the raw scan')
   assert.match(client, /body-worktrees/,
     'the worktree view has its own body class for the layout probe and styles')
   assert.match(client, /action\.available !== false/, 'an action this mount cannot perform is not rendered at all')
@@ -1336,36 +1345,17 @@ test('the pane dividers are draggable, touch-safe and keyboard reachable', () =>
   assert.match(client, /role: 'separator'/)
 })
 
-test('a divider only exists when it can move something', () => {
-  // v0.8.0 shipped the history↔diff divider as a dead control: it wrote storage
-  // and moved its own aria while the diff pane never got the inline size (the
-  // render ignored it). That part stays locked below. The second half used to
-  // lock the OPPOSITE of today's behaviour: the columns chrome's key set had no
-  // diff pane, so its diff window (fixed max-height:55%) could not be resized
-  // at all — user report. Every chrome now hands out a real diff window; the
-  // diff keeps measuring HEIGHT even where the chrome runs sideways.
-  assert.match(client, /const diffPaneOf = \(fill\) => [^\n]*style: fill === true \? null : paneStyle\('diff'\)/,
-    'the diff pane must actually consume the stored size')
-  assert.match(client, /if \(limit === undefined \|\| limit\.max <= limit\.min\) return null/,
-    'no pane in this chrome, or no travel in either direction, means no divider element')
-  assert.match(client, /value: Math\.min\(Math\.max\(Math\.round\(paneLayout\.effective\[key\]/, 'aria-valuenow is clamped into the window it announces')
-  const core = paneCore()
-  assert.deepEqual(core.PANE_CHROME_KEYS.columns, ['tree', 'changes', 'diff'])
-  assert.ok(core.PANE_LIMITS['columns:diff'] !== undefined, 'the columns chrome has a diff window to hand out')
-  const columns = core.paneGeometry('columns', { width: 700, height: 400 }, core.normalizePanes(null), { diff: 150 })
-  assert.ok(columns.limits.diff !== undefined && columns.limits.diff.max > columns.limits.diff.min,
-    'the columns chrome hands out a real diff window')
-  assert.deepEqual(core.PANE_CHROME_KEYS.stack, ['tree', 'changes'],
-    'the stacked chrome puts history and diff in one tabbed window (v0.26.1)')
-  const stacked = core.paneGeometry('stack', { width: 700, height: 800 }, core.normalizePanes(null), { diff: 150 })
-  assert.equal(stacked.limits.diff, undefined, 'so it hands out no diff divider at all')
-
-  // The columns diff divides the body HEIGHT, not the chrome's own width
-  // dimension: 0.5 of a 400px-tall body lands at 200px even in a 1000px-wide
-  // panel (and the history list keeps its 120px floor: ceiling 280).
-  const wide = core.paneGeometry('columns', { width: 1000, height: 400 },
-    core.normalizePanes({ panes: { 'columns:wide': { diff: 0.5 } } }), { diff: 150 })
-  assert.equal(wide.overrides.diff, 200, 'a columns diff ratio converts against the body height')
+test('the main pane is always history, with no inline diff divider or tab', () => {
+  assert.doesNotMatch(client, /const diffPaneOf =/, 'the old inline diff pane builder is gone')
+  assert.doesNotMatch(client, /const diffGutter =/, 'the history/diff divider is gone')
+  assert.doesNotMatch(client, /'data-action': 'diff-tab'/, 'there is no diff tab to open')
+  assert.match(client, /E\('span', \{ className: 'dig-tab', 'data-active': 'true', 'data-action': 'history-tab' \}, t\('seg\.history'\)\)/,
+    'the tab strip shows the history label as a non-interactive marker')
+  assert.equal((client.match(/E\('div', \{ className: 'dig-pane dig-pane-main' \}, historyPane\)/g) || []).length, 1,
+    'the columns body renders only the history pane')
+  assert.equal((client.match(/E\('div', \{ className: 'dig-pane dig-pane-main' \},\n\s*splitTabs\((?:true, true|false, false)\),\n\s*historyPane\)/g) || []).length, 2,
+    'the compact and stack bodies keep only the history label and list')
+  assert.match(client, /const historyPane = E\(HistoryList, \{/, 'history is never replaced by the detail view')
 })
 
 test('the changes header keeps its count right after the title (v0.26.2)', () => {
@@ -1913,6 +1903,11 @@ test('the first-paint cache seeds session switches inside one workspace (v0.13.1
     { now: () => 1_000 })
   helpers.writePaintRepos('/w', { repos: [], isRepo: true, cwd: '/w' })
   assert.deepEqual(helpers.readPaintRepos('/w'), { repos: [], isRepo: true, cwd: '/w' }, 'a fresh repos entry reads back')
+  const empty = { repos: [], isRepo: true, cwd: '/w' }
+  helpers.writePaintRepos('/w', empty, ['/a'])
+  assert.deepEqual(helpers.readPaintRepos('/w', ['/a']), empty, 'a matching directory signature hits')
+  assert.equal(helpers.readPaintRepos('/w', ['/a', '/b']), undefined, 'a different directory set misses')
+  assert.equal(helpers.readPaintRepos('/w'), undefined, 'an unscoped read cannot reuse a scoped entry')
   helpers.writePaintPage('/r', { summary: { head: 'x' }, branches: [], commits: [1], hasMore: false })
   assert.equal(helpers.readPaintPage('/r').summary.head, 'x', 'a fresh page entry reads back')
   assert.equal(helpers.readPaintPage('/missing'), undefined, 'an unknown root is a miss')
@@ -2694,45 +2689,116 @@ test('upstream management: bind, drop and create-tracking from menus (v0.20.0, i
   }
 })
 
-test('clicking a changed file shows its diff in every chrome (v0.25.1)', () => {
-  // User report (right column): clicking a changed file did nothing visible.
-  // The row handler only selected, and the compact chrome had no diff pane at
-  // all, so the patch that was already fetched had nowhere to render.
-  assert.match(client, /if \(group !== 'ignored'\) stableOnDiff\(item, group\)/,
-    'a plain click on a changed file opens its diff')
-  assert.match(client, /const stableOnDiff = useCallback\(\(item, group\) => \{[\s\S]{0,180}latestPropsRef\.current\.onDiff/,
-    'the row keeps a stable diff handler while calling the latest parent closure')
-  assert.match(client, /'dig-diff-pane' \+ \(fill === true \? ' dig-diff-pane-fill' : ''\)/,
-    'the compact chrome can render a filling diff pane')
-  assert.match(client, /const diffActive = splitTab === 'diff' && fillDiff !== null/,
-    'the compact diff is a tab beside the history window (v0.26.0)')
-  // v0.26.3: switching tabs must not unmount the history list — it used to lose
-  // its scroll position and the commit detail its expanded state.
-  assert.match(client, /const tabPane = \(active, node\) => node === null \? null : E\('div', \{ className: 'dig-tab-pane' \+ \(active === true \? '' : ' dig-tab-pane-hidden'\) \}, node\)/,
-    'both tab bodies stay mounted, the inactive one just hides')
-  assert.match(client, /'\.dig-tab-pane\{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0\}'/,
-    'the pane wrapper fills the tab window')
-  assert.match(client, /'\.dig-tab-pane-hidden\{display:none\}'/,
-    'and the hidden pane keeps its scrollTop')
-  assert.match(client, /'data-action': 'diff-tab'/, 'the compact chrome has a diff tab')
-  assert.match(client, /'data-action': 'history-tab'/, 'and a history tab next to it')
-  assert.match(client, /E\('div', \{ className: 'dig-pane dig-pane-changes-stack', 'data-pane': 'changes', style: paneStyle\('changes'\) \}, changesPane\)/,
-    'the changes list keeps the top of the compact chrome')
-  assert.match(client, /compact: \['tree', 'changes'\]/,
-    'the compact chrome hands its divider to the changes list, not the tabbed diff')
-  // v0.26.1: the stacked chrome (400–600px, the native right sidebar's bread and
-  // butter) got the same treatment — the diff is a TAB there too, not a window
-  // squeezed in at the bottom under a shrinking history list.
-  assert.match(client, /stack: \['tree', 'changes'\]/,
-    'the stacked chrome hands its divider to the changes list as well')
-  assert.match(client, /dig-body-stack[\s\S]{0,1400}splitTabs\(false, false\)/,
-    'the stacked chrome renders the shared tab strip above the history window')
-  assert.equal((client.match(/className: 'dig-pane dig-pane-main' \}, historyPane, diffGutter, diffPane/g) || []).length, 1,
-    'only the three-column chrome still splits the diff out under the history')
-  assert.match(client, /const diffPaneOf = \(fill\) => [^\n]*style: fill === true \? null : paneStyle\('diff'\)/,
-    'the split pane still consumes the stored size')
-  assert.match(client, /setSelectedPath\(seed\.path === undefined \? null : seed\.path\)/,
-    'the inline diff header names the file it shows')
+test('commit detail previews text and binary files inside the draggable window', () => {
+  const start = client.indexOf('    function CommitDetail(props) {')
+  const end = client.indexOf('    /* Worktrees view', start)
+  assert.ok(start >= 0 && end > start, 'CommitDetail slice found')
+  const body = client.slice(start, end)
+  assert.match(body, /request\('diff', Object\.assign\(\{\}, props\.base, \{ hash: detail\.hash, path: selectedFile\.path \}\)\)/,
+    'text files fetch a single-file commit diff')
+  assert.match(body, /request\('commitFile', Object\.assign\(\{\}, props\.base, \{ hash: detail\.hash, path: selectedFile\.path \}\)\)/,
+    'non-text files fetch bytes by commit hash and path')
+  assert.match(body, /if \(!cancelled && requestSeq\.current === run\)/, 'a stale response cannot replace the active preview')
+  assert.match(body, /URL\.createObjectURL\(new Blob\(\[bytes\], \{ type: previewMimeOf\(selectedFile\.path, content\.kind\) \}\)\)/,
+    'bytes become a typed same-origin Blob URL, never a data URL in state')
+  assert.match(body, /URL\.revokeObjectURL\(url\)/, 'the Blob URL is revoked on switch and unmount')
+  assert.match(body, /currentContent\.kind === 'unknown' \|\| currentContent\.kind === 'pdf'/, 'all preview kinds share the binary fetch path')
+  assert.match(body, /const currentContent = selectedFile !== null && content\.path === selectedFile\.path/, 'a previous file\'s settled payload is not rendered for the new selection')
+  assert.match(body, /content\.path !== selectedFile\.path/, 'only the selected file\'s bytes can become its preview Blob URL')
+  assert.match(body, /setContent\(\{ status: 'loading', path: selectedFile\.path \}\)/, 'each request records which file its content belongs to')
+  assert.match(body, /E\('img', \{ className: 'dig-detail-image', src: objectUrl, alt: baseName\(selectedFile\.path\) \}\)/, 'images render as img')
+  assert.match(body, /E\('iframe', \{ className: 'dig-detail-pdf', src: objectUrl, title: baseName\(selectedFile\.path\) \}\)/, 'PDFs render in an iframe')
+  assert.match(body, /E\('audio', \{ className: 'dig-detail-audio', src: objectUrl, controls: true \}\)/, 'audio has controls')
+  assert.match(body, /E\('video', \{ className: 'dig-detail-video', src: objectUrl, controls: true \}\)/, 'video has controls')
+  assert.match(body, /detail\.noPreview[\s\S]{0,180}detail\.tooLarge|detail\.tooLarge[\s\S]{0,600}detail\.noPreview/, 'unknown binaries and oversize files explain themselves')
+  assert.match(body, /data-file-path': file\.path/, 'side rows expose their path')
+  assert.equal((body.match(/onClick: \(\) => props\.onSelectFile\(file\)/g) || []).length, 2,
+    'both the side row and the bottom chip select a file')
+  assert.match(body, /const openedFiles = \(Array\.isArray\(props\.openedPaths\) \? props\.openedPaths : \[\]\)[\s\S]{0,180}\.filter\(Boolean\)/,
+    'visited paths are projected onto files that still exist in this commit')
+  assert.match(body, /openedFiles\.length === 0\s*\? E\('div', \{ className: 'dig-detail-dock-empty' \}, t\('detail\.pickFile'\)\)/,
+    'a fresh detail shows a static hint, not clickable tabs')
+  const footer = body.slice(body.indexOf('const footer = E'), body.indexOf('return E(FloatWindow', body.indexOf('const footer = E')))
+  assert.match(footer, /E\('div', \{ className: 'dig-detail-dock-list' \}, openedFiles\.map\(\(file\) => E\('button'/, 'the footer maps only the opened files to tabs')
+  assert.doesNotMatch(footer, /files\.map|dig-float-all|onSelectAll|dig-detail-dock-head/, 'the footer is no longer a second copy of every changed file')
+  assert.match(footer, /className: 'dig-float-file-chip' \+ \(props\.selectedPath === file\.path \? ' is-active' : ''\)/, 'the active tab follows the selected file')
+  assert.match(body, /E\('div', \{ className: 'dig-detail-layout' \}, fileList, preview\)/, 'the window has a file list beside the preview')
+  assert.match(body, /E\('div', \{ className: 'dig-detail-dock' \}/, 'the bottom dock is always present')
+  assert.match(body, /onKeyDown: \(event\) => \{ if \(event\.key === 'Enter' \|\| event\.key === ' '\)/, 'side rows are keyboard reachable')
+})
+test('opened commit files accumulate in visit order, reopen without duplicates, and reset per commit', () => {
+  assert.match(client, /const \[openedPaths, setOpenedPaths\] = useState\(\[\]\)/, 'the panel starts with an empty visited list')
+  const start = client.indexOf('      const openDetailFile = useCallback')
+  const end = client.indexOf('      const showDiff = useCallback', start)
+  assert.ok(start >= 0 && end > start, 'openDetailFile slice found')
+  const open = client.slice(start, end)
+  assert.match(open, /const path = file === null \|\| file === undefined \|\| file\.path === undefined \|\| file\.path === null \? null : file\.path/,
+    'only real paths enter the tab list')
+  assert.match(open, /setSelectedPath\(path\)\s*if \(path === null\) return/, 'a missing path clears selection without adding a tab')
+  assert.match(open, /setOpenedPaths\(\(previous\) => previous\.indexOf\(path\) >= 0 \? previous : previous\.concat\(path\)\)/,
+    'visited paths keep first-open order and reopen in place')
+  assert.equal((client.match(/setOpenedPaths\(\[\]\)/g) || []).length, 3, 'choosing a commit, closing detail and changing cwd each reset the visited list')
+  const previewStart = client.indexOf('const detailOverlay = view === ')
+  const previewEnd = client.indexOf('const worktreeFloat =', previewStart)
+  assert.ok(previewStart >= 0 && previewEnd > previewStart, 'detailOverlay slice found')
+  const overlay = client.slice(previewStart, previewEnd)
+  assert.match(overlay, /openedPaths: openedPaths/, 'the window gets the visited list, not the full commit file list')
+  assert.match(overlay, /onSelectFile: openDetailFile/, 'both side rows and footer tabs record what they open')
+  assert.doesNotMatch(overlay, /onSelectAll/, 'there is no all-changes or clear-tabs control')
+  assert.match(client, /\{ id: 'diff', icon: 'file', tone: 'primary', label: t\('action\.showDiff'\), run: \(\) => \{\s*openDetailFile\(file\)\s*\} \}/,
+    'the detail file context menu also records its opened tab')
+})
+
+test('commit preview kind and MIME selection are extension-first and binary-safe', () => {
+  const start = client.indexOf('const FLOAT_IMAGE_MIMES = {')
+  const end = client.indexOf('let floatShortcutSeq = 0', start)
+  assert.ok(start >= 0 && end > start, 'preview helper slice found')
+  const api = new Function(client.slice(start, end) + '; return { commitPreviewKind: commitPreviewKind, previewMimeOf: previewMimeOf, previewBytes: previewBytes, previewSizeText: previewSizeText }')()
+  assert.equal(api.commitPreviewKind('assets/Diagram.PNG', true), 'image', 'case-insensitive image path wins over git binary flag')
+  assert.equal(api.commitPreviewKind('icons/logo.svg', true), 'image', 'SVG gets image semantics')
+  assert.equal(api.commitPreviewKind('docs/manual.pdf', true), 'pdf')
+  assert.equal(api.commitPreviewKind('sounds/ding.mp3', true), 'audio')
+  assert.equal(api.commitPreviewKind('clips/take.webm', true), 'video')
+  assert.equal(api.commitPreviewKind('src/app.js', false), 'text')
+  assert.equal(api.commitPreviewKind('README.md', false), 'text')
+  assert.equal(api.commitPreviewKind('data/blob.bin', true), 'unknown')
+  assert.equal(api.previewMimeOf('assets/Diagram.PNG', 'image'), 'image/png')
+  assert.equal(api.previewMimeOf('docs/manual.pdf', 'pdf'), 'application/pdf')
+  assert.equal(api.previewMimeOf('sounds/ding.mp3', 'audio'), 'audio/mpeg')
+  assert.equal(api.previewMimeOf('clips/take.webm', 'video'), 'video/webm')
+  assert.equal(api.previewMimeOf('data/blob.bin', 'unknown'), 'application/octet-stream')
+  assert.deepEqual(Array.from(api.previewBytes('AAEC')), [0, 1, 2], 'base64 decodes to bytes without corrupting UTF-8')
+  assert.equal(api.previewSizeText(0), '0 B')
+  assert.equal(api.previewSizeText(1536), '1.5 KB')
+  assert.equal(api.previewSizeText(1024 * 1024), '1.0 MB')
+  assert.equal(api.previewSizeText(-1), '')
+})
+test('showDiff keeps commit files in the detail window and opens worktree diffs as a float', () => {
+  const start = client.indexOf('const showDiff = useCallback')
+  const end = client.indexOf('const openDiffInSidebar', start)
+  assert.ok(start >= 0 && end > start, 'showDiff slice found')
+  const show = client.slice(start, end)
+  assert.match(show, /if \(previewDiff\(seed\) === true\) return/, 'external seats still get first refusal')
+  assert.match(show, /if \(seed\.hash !== undefined && seed\.hash !== null\) \{[\s\S]{0,360}openDetailFile\(\{ path: seed\.path === undefined \|\| seed\.path === null \? null : seed\.path \}\)\s*return\s*\}/,
+    'a commit file only selects its preview path and records the opened tab')
+  assert.doesNotMatch(show, /setSelectedPath\(seed\.path/, 'the shared diff verb cannot bypass openedPaths')
+  assert.match(show, /setDiffContext\(\{ kind: 'worktree', staged: seed\.staged === true, untracked: seed\.untracked === true \}\)/,
+    'a worktree diff remembers its staged/untracked scope')
+  assert.match(show, /void openDiff\(\{ path: seed\.path, staged: seed\.staged === true, untracked: seed\.untracked === true \}\)/,
+    'the fallback fetches the worktree patch for the floating window')
+  assert.match(client, /className: 'dig-worktree-diff'[\s\S]{0,800}E\(DiffBody, \{ patch: patch, loading: patchLoading, t: t \}\)/, 'the fallback renders inside the float')
+})
+test('commit detail is a floating window over the still-mounted history list', () => {
+  assert.match(client, /const historyPane = E\(HistoryList, \{/, 'the history list is unconditional')
+  assert.doesNotMatch(client, /const historyPane = view === 'detail'/, 'the replacement branch is gone')
+  assert.match(client, /const detailOverlay = view === 'detail'\s*\? E\(CommitDetail, \{/, 'the detail is rendered by the float component')
+  assert.match(client, /const worktreeFloat = view !== 'detail' && diffContext !== null && diffContext\.kind === 'worktree' && diffPath !== null\s*\? E\(FloatWindow, \{/,
+    'worktree diffs reuse the same draggable window')
+  assert.match(client, /onClose: \(\) => \{ resetDiff\(\); setSelectedPath\(null\) \}/, 'closing the worktree float cancels pending patch work')
+  assert.match(client, /onBack: closeDetail/, 'the detail close goes through the reset funnel')
+  assert.doesNotMatch(client, /className: 'dig-detail-drawer'/, 'the old side drawer markup is gone')
+  assert.doesNotMatch(client, /className: 'dig-detail-overlay'/, 'the old panel-internal overlay wrapper is gone')
+  assert.doesNotMatch(client, /setSplitTab/, 'no inline diff tab state remains')
 })
 
 test('the diff request is single-flight, and untracked files keep their patch (v0.26.3)', () => {
@@ -2749,44 +2815,18 @@ test('the diff request is single-flight, and untracked files keep their patch (v
     'and only the newest request clears the spinner')
 })
 
-test('the inline diff can add a right-sidebar view without closing itself (issue #28)', () => {
-  // The inline pane stays mounted: this is a second view of the SAME diff, not
-  // a replacement for the panel's own split / wrap surface (#22).
-  assert.match(client, /function hasRightSidebar\(ctx\)/, 'the button needs one capability probe')
-  assert.match(client, /const openDiffInSidebar = useCallback\(\(\) => \{/, 'the hand-off is one action, not a toggle')
-  assert.match(client, /services\.betterSidebar\.openTab\(\{[\s\S]*?target: 'right'/,
-    'better-sidebar tabs are pinned to the right dock, not the click container')
-  assert.match(client, /services\.betterSidebar\.openTab\(\{[\s\S]*?title: t\('diff\.codeLabel'\)/,
-    'the reused right-dock page gets a generic title, never the first file\'s stale name')
-  assert.match(client, /previewStore\.set\(nativePreviewSeedOf\(target, scopeObject\)\)/,
-    'the native preview tab gets the same target seed')
-  // better-sidebar's diff ref has no file slot: a commit FILE must go native
-  // first, or the tab would silently widen to the whole commit.
-  assert.match(client, /target\.commitHash !== null && target\.path !== ''[\s\S]*?openNative\(\) \|\| openBetter\(\)/,
-    'a commit file prefers the native hash+path tab')
-  assert.match(client, /: \(openBetter\(\) \|\| openNative\(\)\)/,
-    'a worktree file prefers the richer better-sidebar diff surface')
-  // The header follows the file the multi-file selector is showing, and the
-  // effect runs before LineDiff's early returns so hook order stays legal.
-  assert.match(client, /const shownDiffPath = diffPath === null \? \(selectedPath === null \? '' : selectedPath\) : diffPath/,
-    'the header path mirrors the active file')
-  assert.match(client, /E\('span', \{ className: 'dig-mono dig-diff-path' \}, diffPathCrumbs\)/,
-    'the header renders the mirrored path as per-level crumbs')
-  assert.match(client, /onContextMenu: \(event\) => \{ event\.preventDefault\(\); diffPathMenu\(event, prefix, isFolder\) \}/,
-    'every path level opens the folder/file menu on right-click')
-  assert.match(client, /label: fill\(t\('menu\.discardFolderN'\), \{ n: total \}\)/,
-    'a path level can discard its whole subtree')
-  assert.match(client, /props\.onActiveFile\(file\.path\)/, 'LineDiff reports the active file, not the row that opened it')
-  assert.match(client, /onActiveFile: setDiffPath/, 'the inline DiffBody forwards that report')
-  // Disabled, never a silent failure: the wrapper carries the reason so a
-  // disabled button (which cannot show a native title) still explains itself.
-  assert.match(client, /className: 'dig-diff-action', title: sidebarBlocked === null \? t\('diff\.sidebar\.open'\) : sidebarBlocked/,
-    'the wrapper title carries either the action or the reason')
-  assert.match(client, /disabled: sidebarBlocked !== null/, 'unavailable and loading both disable the button')
-  assert.ok(client.includes("'.dig-diff-action{display:inline-flex;flex:none;align-items:center}'"), 'the action sits flush in the head row')
+test('external diff previews still honor the placement setting', () => {
+  const start = client.indexOf('const previewDiff = useCallback')
+  const end = client.indexOf('const showDiff = useCallback', start)
+  assert.ok(start >= 0 && end > start, 'previewDiff slice found')
+  const preview = client.slice(start, end)
+  assert.match(preview, /if \(placement === 'inline'\) return false/, 'inline placement falls back to the local floating window')
+  assert.match(preview, /betterSidebar\.openTab\(\{ type: 'diff', title: title, id: id, diff: ref, target: 'right' \}/, 'better-sidebar tabs stay pinned to the right dock')
+  assert.match(preview, /sidebarRight\.openTab\(NATIVE_PREVIEW_KIND\)/, 'the native right-sidebar preview remains a fallback')
+  assert.match(preview, /const commitHash = seed\.hash/, 'commit preview carries its full hash and path to external seats')
+  assert.match(preview, /kind: 'commit', hash: commitHash\.slice\(0, 7\), hashFull: commitHash, subject: seed\.subject \|\| '', worktree: repoRoot, repoRoot: repoRoot/, 'the external diff ref keeps both the worktree and repo root')
   for (const key of ['diff.sidebar.open', 'diff.sidebar.unavailable', 'diff.sidebar.loading', 'diff.sidebar.failed']) {
-    assert.equal((client.match(new RegExp("'" + key.replace(/\./g, '\\.') + "':", 'g')) || []).length, 21,
-      '21 gates carry ' + key)
+    assert.equal((client.match(new RegExp("'" + key.replace(/\./g, '\\.') + "':", 'g')) || []).length, 21, '21 gates carry ' + key)
   }
 })
 
@@ -3017,6 +3057,46 @@ test('repo and branch switchers search on type and fold slash namespaces (v0.27.
   assert.match(pickInput, /background:transparent/, 'the search field is glass over the menu, not a white box')
 })
 
+test('panel and composer repo pickers share origin-name labels with the directory as a subline', () => {
+  const start = client.indexOf('function repoPickerOptions(repos)')
+  const end = client.indexOf('\n    /* Searchable picker body', start)
+  assert.ok(start >= 0 && end > start, 'the shared repo display mapping must exist before SearchPicker')
+  const mapRows = new Function('baseNameOf', client.slice(start, end) + '\nreturn repoPickerOptions')(
+    (value) => value.replace(/\/+$/, '').split('/').pop())
+  const mapped = mapRows([
+    { path: '/work/Back', name: 'Back', origin: 'WalkManagerServer', branch: 'test', kind: 'workspace' },
+    { path: '/work/plain', name: 'plain', origin: '', branch: 'main', kind: 'workspace' },
+    { path: '/work/same', name: 'same', origin: 'same', branch: null, kind: 'manual' },
+    { path: '/work/null-origin', name: 'null-origin', origin: null, branch: null, kind: 'manual' },
+  ])
+  assert.deepEqual(mapped.map((row) => ({ name: row.name, sub: row.sub })), [
+    { name: 'WalkManagerServer', sub: 'Back' },
+    { name: 'plain', sub: undefined },
+    { name: 'same', sub: undefined },
+    { name: 'null-origin', sub: undefined },
+  ], 'origin name leads; only a different directory becomes the secondary line')
+  assert.equal(mapped[0].path, '/work/Back')
+  assert.equal(mapped[0].branch, 'test')
+  assert.equal(mapped[0].kind, 'workspace', 'display mapping must not drop picker metadata')
+  assert.equal(typeof mapped[0].sub, 'string')
+  assert.equal(mapped[1].sub, undefined, 'a matching directory is not repeated')
+
+  assert.match(client, /const repoChoices = repoPickerOptions\(headerRepos\)/,
+    'the panel derives its display rows from header options')
+  assert.match(client, /t: t, repos: repoChoices, value: repoRoot/,
+    'the panel trigger reads the shared display rows')
+  assert.match(client, /repos: picker\.kind === 'repo' \? repoChoices : \[\]/,
+    'the panel picker reads the shared display rows')
+  assert.match(client, /t: t, cwd: cwd === undefined \? '' : cwd, repos: repoChoices, onPick: pickRepo, onOpenRepo: openManualRepo/,
+    'the no-binding repo picker reads the shared display rows')
+  assert.match(client, /repos: repoPickerOptions\(data\.repos\)\.map\(\(row\) => \(\{ path: row\.path, name: row\.name, sub: row\.sub \}\)\)/,
+    'the composer picker uses the shared display mapping without exposing panel-only metadata')
+  assert.equal(client.includes("const displayName = row.origin !== undefined && row.origin !== '' ? row.origin : dirName"), false,
+    'the composer must not keep a second copy of the display logic')
+  assert.match(client, /origin: origin !== undefined && origin !== null \? origin : '',/,
+    'a transient worktree row carries its origin so the shared mapping can name it')
+})
+
 test('repo binding and patch headers resolve the workspace checkout and quoted paths (issues #30/#31)', () => {
   const coreBetween = (startMarker, endMarker) => {
     const start = client.indexOf(startMarker)
@@ -3034,7 +3114,7 @@ test('repo binding and patch headers resolve the workspace checkout and quoted p
   assert.equal(repoCore.workspaceRepoOf({ repos: [{ kind: 'workspace', path: '' }] }), null)
   assert.equal((client.match(/const workspace = workspaceRepoOf\(data\)/g) || []).length, 1, 'the shared repo pick helper is the only workspace-row lookup')
   assert.equal((client.match(/repoPickOf\(data,/g) || []).length, 4, 'definition + prewarm, panel and composer all share repoPickOf')
-  assert.equal((client.match(/extraPaths: readManualRepos\(sessionId\)/g) || []).length, 3, 'every repos request carries the session manual list')
+  assert.equal((client.match(/extraPaths: (?:repoExtras|extraPaths)\b/g) || []).length, 3, 'every repos request carries the workspace directories plus the session manual list')
   const patchCore = new Function(coreBetween('/* ---- patch path core ----', '/* ---- end patch path core ----')
     + '; return unquotePatchPath')()
   assert.equal(patchCore('b/plain.txt'), 'b/plain.txt', 'an unquoted path is untouched')
@@ -3046,32 +3126,67 @@ test('repo binding and patch headers resolve the workspace checkout and quoted p
   assert.match(client, /current\.path = raw === '\/dev\/null'/, 'the /dev/null sentinel still wins after decoding')
 })
 
-test('closing a diff invalidates the in-flight response and the dedupe window (v0.27.0)', () => {
-  // PR #24's diff pane cleared the patch but not diffSeq/diffLast: a response
-  // already in flight could repaint the closed pane, and reopening the same
-  // file inside the 400ms guard was silently swallowed.
+test('workspace directories drive repo discovery and the picker closes from outside or its own trigger', () => {
+  const coreBetween = (startMarker, endMarker) => {
+    const start = client.indexOf(startMarker)
+    const end = client.indexOf(endMarker)
+    assert.ok(start >= 0 && end > start, 'markers must survive: ' + startMarker)
+    return client.slice(start, end)
+  }
+  const workspaceCore = coreBetween(
+    '/* ---- workspace default-environment directories (soft injected) ---- */',
+    'let modelDirectoriesRef = null')
+  assert.match(workspaceCore, /defaultEnvironmentId/, 'directories come from the workspace default environment')
+  assert.match(client, /ctx\.inject\(\['workspaces'\]/, 'the workspace service is soft injected')
+  assert.equal((client.match(/const workspaceDirs = useWorkspaceDirs\(sessionId\)/g) || []).length, 2, 'Panel and Composer subscribe to workspace directories')
+  const dirsOf = (controller) => new Function('controller', workspaceCore
+    .replace('let workspaceControllerRef = null', 'let workspaceControllerRef = controller')
+    + '\nreturn workspaceDirsOf')(controller)
+  const controller = {
+    list: { getSnapshot: () => ({ items: [{ sessionIds: ['s1'], defaultEnvironmentId: 'e1', path: '/legacy' }] }) },
+    environments: { getSnapshot: () => [{ environmentId: 'e1', resources: [
+      { kind: 'dir', path: '/a' }, { kind: 'dir', path: '/b' }, { kind: 'dir', path: '/a' },
+      { kind: 'file', path: '/x' }, { kind: 'dir', path: '' },
+    ] }] },
+  }
+  assert.deepEqual(dirsOf(controller)('s1'), ['/a', '/b'], 'all local directories of the default environment, primary first and deduplicated')
+  assert.deepEqual(dirsOf(controller)('unknown'), [], 'another session is not mapped to this workspace')
+  assert.deepEqual(dirsOf({ list: controller.list, environments: null })('s1'), ['/legacy'], 'a host without environments falls back to workspace.path')
+  assert.deepEqual(dirsOf({ list: { getSnapshot: () => { throw new Error('broken') } }, environments: null })('s1'), [], 'a broken source fails soft')
+  const extrasCore = coreBetween('function repoExtraPathsOf(sessionId, workspaceDirs) {', 'const FAV_KEY')
+  const extrasOf = new Function('readManualRepos', extrasCore + '\nreturn repoExtraPathsOf')(() => ['/b', '/manual', '/manual'])
+  assert.deepEqual(extrasOf('s1', ['/a', '/b', '', '/a']), ['/a', '/b', '/manual'], 'workspace directories lead and manual paths append without duplicates')
+  assert.equal((client.match(/'data-dig-picker-trigger': ''/g) || []).length, 2, 'both header selectors identify themselves as toggles')
+  assert.match(client, /event\.target\.closest\('\[data-dig-picker-trigger\]'\) !== null\) return/, 'the outside-click handler lets the trigger click decide')
+  assert.match(client, /if \(picker !== null && picker\.kind === kind\) \{ setPicker\(null\); return \}/, 'clicking the active selector closes its picker')
+  assert.match(client, /trigger\.left - originX/, 'the picker starts at the trigger left edge')
+  assert.match(client, /trigger\.bottom - originY \+ 4/, 'the picker opens below the trigger instead of covering it')
+  assert.equal((client.match(/request\('openRepo', \{ path: path, cwd: cwd \}\)/g) || []).length, 2, 'both manual-open flows give the host the session cwd')
+})
+
+test('closing a floating diff invalidates pending worktree patches and the dedupe window', () => {
   assert.match(client, /const resetDiff = useCallback\(\(\) => \{\s*diffSeq\.current \+= 1\s*diffLast\.current = \{ key: '', at: 0 \}/,
     'resetDiff bumps the request stamp and clears the double-click window')
-  assert.match(client, /const closeDetail = useCallback\(\(\) => \{\s*setView\('history'\)\s*setSelectedPath\(null\)\s*resetDiff\(\)/,
-    'the drawer close funnel cancels a pending patch request')
+  assert.match(client, /const closeDetail = useCallback\(\(\) => \{\s*setView\('history'\)\s*setSelectedPath\(null\)\s*setOpenedPaths\(\[\]\)\s*resetDiff\(\)/,
+    'the detail close funnel cancels a pending worktree patch request')
   assert.match(client, /onBack: closeDetail/, 'leaving commit detail goes through that funnel')
-  assert.match(client, /onClick: \(\) => \{ resetDiff\(\); setSelectedPath\(null\); setSplitTab\('history'\) \}/,
-    'closing the diff pane cancels a pending patch request')
+  assert.match(client, /onClose: \(\) => \{ resetDiff\(\); setSelectedPath\(null\) \}/,
+    'closing the worktree float cancels a pending patch request')
   assert.match(client, /entry\.run = \(\) => \{ resetDiff\(\); setView\(view === 'worktrees'/, 'switching views does too')
   assert.doesNotMatch(client, /entry\.run = \(\) => \{ setPatch\(''\)/, 'no clear path bypasses resetDiff')
 })
 
-test('the commit detail is a drawer over the history list (issue #43)', () => {
-  // A detail view that replaced HistoryList unmounted its local filters, sort
-  // order and scroll position. The list now stays rendered underneath and the
-  // detail rides in a panel-internal side drawer.
-  assert.match(client, /const historyPane = E\(HistoryList, \{/, 'the history list is unconditional')
-  assert.doesNotMatch(client, /const historyPane = view === 'detail'/, 'the replacement branch is gone')
-  assert.match(client, /const detailOverlay = view === 'detail'/, 'the drawer is its own overlay')
-  assert.match(client, /className: 'dig-detail-overlay'/, 'the overlay wrapper is panel-internal')
-  assert.match(client, /className: 'dig-detail-drawer'/, 'the drawer has its own surface')
-  assert.match(client, /onBack: closeDetail/, 'the drawer closes through the reset funnel')
-  assert.match(client, /onKeyDown: \(event\) => \{\s*if \(event\.key !== 'Escape'\) return/, 'Escape closes the drawer')
+test('selecting a commit opens a loading detail window and closing returns to history', () => {
+  const start = client.indexOf('const selectCommit = useCallback')
+  const end = client.indexOf('const checkout = useCallback', start)
+  assert.ok(start >= 0 && end > start, 'selectCommit slice found')
+  const flow = client.slice(start, end)
+  assert.match(flow, /setSelectedHash\(commit\.hash\)[\s\S]{0,180}setSelectedPath\(null\)[\s\S]{0,120}resetDiff\(\)[\s\S]{0,100}setView\('detail'\)[\s\S]{0,80}setDetail\(null\)/,
+    'opening clears stale selection/patch, enters detail mode and shows loading')
+  assert.match(flow, /request\('commitDetail', Object\.assign\(\{\}, base, \{ hash: commit\.hash \}\)\)/, 'the commit detail is fetched for the selected hash')
+  assert.match(flow, /if \(activeBaseRef\.current !== base\) return/, 'a stale repo response is ignored')
+  assert.match(flow, /const closeDetail = useCallback\(\(\) => \{\s*setView\('history'\)\s*setSelectedPath\(null\)\s*setOpenedPaths\(\[\]\)\s*resetDiff\(\)/,
+    'closing returns to history without unmounting the list')
 })
 
 test('the topbar undo menu uses the recent clock glyph (issue #44)', () => {
@@ -3225,4 +3340,27 @@ test('issue #47: cwd subscriptions and cwd-bound repo roots keep old loads from 
   assert.match(reset, /setCommitsLoaded\(false\)/, 'a cwd switch clears the loaded-commits flag')
   assert.match(reset, /resetDiff\(\)/, 'a cwd switch invalidates an in-flight diff')
   assert.match(reset, /setView\('history'\)/, 'a cwd switch leaves an old detail view')
+})
+
+test('v0.45.3: immersive layout uses plugin CSS instead of the removed composer-overlay attribute', () => {
+  assert.ok(!client.includes("'data-conversation-composer-overlay'"), 'the removed host attribute must not be written')
+  assert.match(client, /\[data-conversation-scroll\]:has\(\.dig-conversation-seat\[data-immersive="1"\]\) :has\(\.dig-conversation-seat\):not\(\.dig-conversation-seat\)\{flex:1 1 0;min-height:0;overflow:hidden\}/)
+  assert.match(client, /const immersiveAttrs = immersive === true\s+\? \{ 'data-immersive': '1' \}/)
+})
+
+test('v0.45.3: diff preview opens files with absolute paths and keeps address grammar', () => {
+  const cut = (from, to) => {
+    const start = client.indexOf(from)
+    const end = client.indexOf(to, start + 1)
+    assert.ok(start >= 0 && end > start, 'block found: ' + from)
+    return client.slice(start, end)
+  }
+  const src = cut('    function absolutePathOf(', '    function hasRightSidebar(')
+    + cut('    function filePreviewAddress(', '    function nativePreviewSeedOf(')
+  const helpers = new Function(src + '\nreturn { absolutePathOf, filePreviewAddress }')()
+  assert.equal(helpers.absolutePathOf('/repo', 'src/a.js'), '/repo/src/a.js')
+  assert.equal(helpers.absolutePathOf('C:\\repo', 'src\\a.js'), 'C:\\repo/src\\a.js')
+  assert.equal(helpers.filePreviewAddress('s1', helpers.absolutePathOf('/repo', 'src/a.js')), 'dsh-resource://file/session/s1//repo/src/a.js')
+  assert.equal(helpers.filePreviewAddress('s1', 'C:/repo/src/a.js'), 'dsh-resource://file/session/s1/C:/repo/src/a.js')
+  assert.ok(client.includes('sidebarRight.openResource(filePreviewAddress(seed.sessionId, absolutePathOf(seed.repoRoot || seed.cwd, seed.path)))'), 'host preview gets the absolute path')
 })

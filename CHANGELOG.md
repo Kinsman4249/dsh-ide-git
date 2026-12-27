@@ -4,6 +4,13 @@ All notable changes to this repository are documented in this file.
 
 ## [Unreleased]
 
+## [0.47.3] - 2026-12-27
+
+### Changed
+
+- Added a `## Pinning for cybersecurity` note to README.md explaining that upstream npm package dsh-ide-git@0.45.3 is pinned for cybersecurity reasons and the automated tooling chain checks downloaded upstream code to prevent upstream attacks.
+- Genericized README install directions with direct GitHub and local-clone options using `<profile>` and `<path-to-repo>` placeholders.
+
 ## [0.47.2] - 2026-12-27
 
 ### Changed

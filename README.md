@@ -16,6 +16,16 @@ DSH's built-in Git panel covers staging, committing, reverting, and history. Thi
 - Local changes on top of upstream 0.45.3: deleted-repo guard, cached deleted rows, manual path guard, and all-repos scrollbar; tests imported from upstream v0.45.3 and adapted.
 - Release history and tags are in [CHANGELOG.md](CHANGELOG.md); legacy `linux-0.3` keeps 0.42.1 for DSH 0.3.
 
+## DSH compatibility
+
+Tested DeepSeek Harness versions and the release/branch to use for each:
+
+| DSH version | Release/branch to use | Verification notes |
+|---|---|---|
+| `0.4.0-rc.1` | `main`, release `v0.47.0` (package `0.45.3`) | 209 tests pass; live `repos` route returns HTTP 200 |
+| `0.4.0-alpha.2` | `main` (package `0.45.3`) | Web-profile verification noted in Compatibility; desktop not separately verified |
+| `0.3.0-rc.4` / `rc.5` | `linux-0.3` branch, package `0.42.1` | Legacy Linux web pin for DSH 0.3 |
+
 **Contents**
 
 - [What it is](#what-it-is)

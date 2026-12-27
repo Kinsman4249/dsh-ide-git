@@ -1,8 +1,8 @@
 diff --git a/src/client.js b/src/client.js
-index bb2362f..c24881f 100644
+index c17332f..4045dc8 100644
 --- a/src/client.js
 +++ b/src/client.js
-@@ -19370,7 +19370,8 @@ window.__ModuleLoader__.load({
+@@ -19848,7 +19848,8 @@ window.__ModuleLoader__.load({
        '.dig-root-narrow .dig-viewmode-label{display:none}',
        '.dig-topbar-all{gap:8px}',
        '.dig-all-count{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums}',
@@ -13,7 +13,7 @@ index bb2362f..c24881f 100644
        '.dig-all-head{display:flex;align-items:center;gap:8px;flex:none;min-height:20px}',
        '.dig-all-note{color:var(--dsw-alias-label-tertiary);font-size:12px;white-space:nowrap}',
 diff --git a/src/host/git.js b/src/host/git.js
-index 077fd9d..47a3c7d 100644
+index de985cf..c7a9336 100644
 --- a/src/host/git.js
 +++ b/src/host/git.js
 @@ -8,7 +8,7 @@
@@ -38,7 +38,7 @@ index 077fd9d..47a3c7d 100644
      try {
        child = spawn(gitBinary(), args, { cwd, windowsHide: true, env: gitEnv() })
 diff --git a/src/host/repos.js b/src/host/repos.js
-index 953af41..b739390 100644
+index a53a44a..e82db44 100644
 --- a/src/host/repos.js
 +++ b/src/host/repos.js
 @@ -151,7 +151,8 @@ async function scanReposCold(cwd) {
@@ -51,10 +51,10 @@ index 953af41..b739390 100644
    }
    const list = []
    const self = await runGit(cwd, ['rev-parse', '--show-toplevel'])
-@@ -221,6 +222,8 @@ async function branchOrNull(root) {
-  *  not inside any working tree; `repos` below tolerates that per entry. */
- async function resolveManualRepo(value) {
-   const dir = requireAbsolute(value, 'path')
+@@ -231,6 +232,8 @@ async function resolveManualRepo(value, cwd) {
+     if (cwd === undefined) throw badRequest('cwd is required for a relative path')
+     dir = path.resolve(requireAbsolute(cwd, 'cwd'), input)
+   }
 +  // Kinsman4249/dsh-ide-git patch: deleted manual path guard
 +  if (!existsSync(dir)) throw new PanelError('repo-missing', 'repository path does not exist: ' + dir, 409)
    const result = await runGit(dir, ['rev-parse', '--show-toplevel'])

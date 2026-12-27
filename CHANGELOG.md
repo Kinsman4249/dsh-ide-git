@@ -4,6 +4,12 @@ All notable changes to this repository are documented in this file.
 
 ## [Unreleased]
 
+## [0.47.2] - 2026-12-27
+
+### Changed
+
+- Added upstream attribution link to README.md naming KannaKuron/dsh-ide-git and npm package dsh-ide-git@0.45.3.
+
 ## [0.47.1] - 2026-12-27
 
 ### Added

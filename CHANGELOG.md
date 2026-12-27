@@ -18,6 +18,8 @@ All notable changes to this repository are documented in this file.
   0.45.3.
 - Imported upstream v0.45.3 tests and reapplied the local deleted-repo test
   adaptations.
+- Verified on DSH 0.4.0-rc.1: 209 tests pass; the live `repos` route returns
+  HTTP 200 on a throwaway Host.
 
 ## [0.43.0] - 2026-12-25
 

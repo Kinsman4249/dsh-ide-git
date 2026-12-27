@@ -1,6 +1,6 @@
 # AGENTS.md
 
-dsh-ide-git is a pinned copy of npm package dsh-ide-git@0.45.3 (macOS branch).
+dsh-ide-git is a pinned copy of npm package dsh-ide-git@0.45.3 (current main/macos-desktop).
 Upstream source repo: https://github.com/KannaKuron/dsh-ide-git.
 Baseline tag: upstream/0.45.3.
 
@@ -38,6 +38,6 @@ Boundaries:
 - Upstream 0.45.3 migrates the immersive conversation seat to DSH 0.4's
   conversation-scroll-marks rules (`data-immersive` and plugin CSS instead of
   the removed `data-conversation-composer-overlay`).
-- Legacy branch `linux-0.3` mirrors the Linux `main` pin `0.42.1` for Linux web
-  on DSH 0.3.0-rc.4/rc.5; current `macos-desktop` targets 0.45.3 for DSH
+- Legacy branch `linux-0.3` holds 0.42.1 for Linux web on DSH
+  0.3.0-rc.4/rc.5; current `main` and `macos-desktop` target 0.45.3 for DSH
   0.4.0-rc.1.

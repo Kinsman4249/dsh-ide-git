@@ -4,6 +4,17 @@ All notable changes to this repository are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Reapplied the local deleted-repo guard, cached deleted-row filter, manual
+  path guard, and all-repos scrollbar patch to 0.45.3; `patches/local.patch`
+  anchors now match 0.45.3.
+- Imported upstream v0.45.3 tests and reapplied the local deleted-repo test
+  adaptations; 209 tests pass on DSH 0.4.0-rc.1 and the live `repos` route
+  returns 200.
+- Promoted the refreshed 0.45.3 history to default `main`; legacy branch
+  `linux-0.3` keeps 0.42.1 for Linux web on DSH 0.3.0-rc.4/rc.5.
+
 ## v0.45.3 — 2026-12-27
 
 ### Changed

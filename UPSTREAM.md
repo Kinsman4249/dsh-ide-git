@@ -1,7 +1,7 @@
 # Upstream
 
 - Package: `dsh-ide-git`
-- Pinned version: `0.45.3` (macOS `desktop` branch `macos-desktop`)
+- Pinned version: `0.45.3` (current `main`/`macos-desktop`; legacy `linux-0.3` 0.42.1)
 - Upstream source: https://github.com/KannaKuron/dsh-ide-git
 - Baseline tag: `upstream/0.45.3`
 - Pristine tarball: `dsh-ide-git-0.45.3.tgz`
@@ -12,11 +12,11 @@
   all-repos scrollbar; upstream tests imported from tag `v0.42.1` and adapted
   to the local deleted-repo behavior.
 
-Profile divergence: the Linux `web` profile uses 0.42.1; the macOS `desktop`
-profile uses 0.45.3. The Linux baseline is `main` with tag
-`upstream/0.42.1`; the macOS baseline is `macos-desktop` with tag
-`upstream/0.45.3`. Refresh only when a DSH update causes an incompatibility.
-Branch `linux-0.3` mirrors the Linux `main` pin `0.42.1` for automation.
+Profile divergence: current `main` and `macos-desktop` carry 0.45.3 for DSH
+0.4.0-rc.1. Linux `web` on DSH 0.3.0-rc.4/rc.5 uses legacy branch
+`linux-0.3`, pinned 0.42.1 with baseline tag `upstream/0.42.1`; the
+`macos-desktop` baseline tag is `upstream/0.45.3`. Refresh only when a DSH
+update causes an incompatibility.
 
 Refresh procedure:
 

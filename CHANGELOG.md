@@ -4,6 +4,18 @@ All notable changes to this repository are documented in this file.
 
 ## [Unreleased]
 
+## [0.46.0] - 2026-12-27
+
+### Added
+
+- Wired the existing icon.svg into package.json exports and icon metadata.
+
+### Changed
+
+- Renamed the package to `@Kinsman4249/dsh-ide-git`; updated the bundle row, client module id, host export, tests, package metadata, and README install commands.
+- Rewrote README.md in English-only direct voice and removed README_EN.md.
+- Updated AGENTS.md, UPSTREAM.md, and dsh.plugin.json metadata for the rename.
+
 ## [0.45.4] - 2026-12-27
 
 ### Changed

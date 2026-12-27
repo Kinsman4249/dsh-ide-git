@@ -74,13 +74,21 @@ Both can coexist; this plugin does not replace the built-in panel.
 
 Requires DSH `>=0.2.2-rc.1` (one build preserves compatibility with the 0.2.2, 0.3.0 and 0.4.0-alpha.2 host lines). This release has been verified in the `web` profile with 0.4.0-alpha.2; the desktop client was not verified separately for this release (see Known limits).
 
+### Direct from GitHub (no clone needed)
+
+- DSH UI: Plugins -> Add plugin -> Git repository, paste `https://github.com/Kinsman4249/dsh-ide-git.git`.
+- CLI: `dsh plugin --profile <profile> add git+https://github.com/Kinsman4249/dsh-ide-git.git`.
+
+### From a local clone
+
 ```sh
-dsh plugin --profile web add @Kinsman4249/dsh-ide-git
+git clone https://github.com/Kinsman4249/dsh-ide-git.git <path-to-repo>
+dsh plugin --profile <profile> add <path-to-repo>
 
 # optional: bottom workbench + better-sidebar chrome
-dsh plugin --profile web add dsh-better-sidebar
+dsh plugin --profile <profile> add dsh-better-sidebar
 
-# restart dsh web
+# restart DSH
 ```
 
 Open it:

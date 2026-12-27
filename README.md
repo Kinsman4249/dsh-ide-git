@@ -2,7 +2,7 @@
 
 [![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com)
 
-Package name: `@Kinsman4249/dsh-ide-git` (upstream package `dsh-ide-git`). This repo is the Kinsman4249 pinned copy of `KannaKuron/dsh-ide-git`.
+Package name: `@Kinsman4249/dsh-ide-git` (upstream package `dsh-ide-git`). This repo is the Kinsman4249 pinned copy of [KannaKuron/dsh-ide-git](https://github.com/KannaKuron/dsh-ide-git), sourced from npm package `dsh-ide-git@0.45.3`.
 
 > An IDE-grade Git tool window for DeepSeek Harness: branch tree, commit graph, changes and commit box, and line-level diffs in one panel, with JetBrains-style actions.
 

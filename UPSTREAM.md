@@ -9,7 +9,7 @@
 - npm integrity:
   `sha512-mGfqilr9v4MOPJthv8TpqX9b5Mv7lwrnPJ7CjFjhxbBbuXkHogeM9/Xgm2vgj+cEhzotR8C2enIPvjH1z+AyiA==`
 - Local changes: deleted-repo guard, cached deleted rows, manual path guard,
-  all-repos scrollbar; upstream tests imported from tag `v0.42.1` and adapted
+  all-repos scrollbar; upstream tests imported from tag `v0.45.3` and adapted
   to the local deleted-repo behavior.
 
 Profile divergence: current `main` and `macos-desktop` carry 0.45.3 for DSH

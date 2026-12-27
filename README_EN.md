@@ -161,7 +161,7 @@ The host, when present, wins. A late-arriving host replaces the native registrat
 
 The plugin does not guess where it is; it measures its container with `ResizeObserver`: width ≥ 600px and width ≥ height × 1.15 uses columns, width < 400px uses the compact layout, everything else uses the vertical stack. Width decides; height has no veto. Both vertical layouts put commit history below the changes area; working-tree diffs open in a draggable window or an external destination according to Diff open location. The divider can be dragged and double-clicked to reset. Free-floating windows and mobile drawers adapt the same way.
 
-The action rail is a vertical strip on the left in the bottom workbench and a horizontal strip at the top in the right sidebar. It fits as many buttons as the space allows, folds the rest into `⋯`, and ends with `⚙` for reordering and visibility. Each button lights up or greys out with state; hovering a disabled button gives the reason. The status line shows the current branch, upstream, ahead/behind, stash count, and busy state. Hovering for 120ms shows the action name; the hint card is mounted at the window layer so the workbench cannot clip it.
+The action rail is a vertical strip on the left in the bottom workbench and a horizontal strip at the top in the right sidebar. It fits as many buttons as the space allows, folds the rest into `⋯`, and ends with `gear` for reordering and visibility. Each button lights up or greys out with state; hovering a disabled button gives the reason. The status line shows the current branch, upstream, ahead/behind, stash count, and busy state. Hovering for 120ms shows the action name; the hint card is mounted at the window layer so the workbench cannot clip it.
 
 ### Git in the composer
 

@@ -4,6 +4,8 @@ All notable changes to this repository are documented in this file.
 
 ## [Unreleased]
 
+## [0.45.4] - 2026-12-27
+
 ### Changed
 
 - Reapplied the local deleted-repo guard, cached deleted-row filter, manual
@@ -15,7 +17,7 @@ All notable changes to this repository are documented in this file.
 - Promoted the refreshed 0.45.3 history to default `main`; legacy branch
   `linux-0.3` keeps 0.42.1 for Linux web on DSH 0.3.0-rc.4/rc.5.
 
-## v0.45.3 — 2026-12-27
+## v0.45.3 - 2026-12-27
 
 ### Changed
 
@@ -40,7 +42,7 @@ All notable changes to this repository are documented in this file.
   `dsh-ide-git@0.43.0`; baseline tag `upstream/0.43.0`.
 - Applied the same local patch (anchors match 0.42.1 and 0.43.0).
 
-## v0.42.1 — 2026-12-25
+## v0.42.1 - 2026-12-25
 
 ### Added
 

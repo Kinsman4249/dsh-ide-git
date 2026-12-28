@@ -26,9 +26,8 @@ Tested DeepSeek Harness versions and the release/branch to use for each:
 
 | DSH version | Release/branch to use | Verification notes |
 |---|---|---|
-| `0.4.0-rc.1` | `main`, release `v0.47.0` (package `0.45.3`) | 209 tests pass; live `repos` route returns HTTP 200 |
-| `0.4.0-alpha.2` | `main` (package `0.45.3`) | Web-profile verification noted in Compatibility; desktop not separately verified |
-| `0.3.0-rc.4` / `rc.5` | `linux-0.3` branch, package `0.42.1` | Legacy Linux web pin for DSH 0.3 |
+| `0.4.0-rc.1` | `main`, release `v0.47.0` (package `0.45.3`) | macOS desktop: 209 tests pass; live `repos` route returns HTTP 200 |
+| `0.3.0-rc.5` | `linux-0.3` branch, package `0.42.1` (for DSH 0.3 line) | Linux web: 197 tests pass; live `repos` route returns HTTP 200 |
 
 **Contents**
 
@@ -72,7 +71,7 @@ Both can coexist; this plugin does not replace the built-in panel.
 
 ## Install and open
 
-Requires DSH `>=0.2.2-rc.1` (one build preserves compatibility with the 0.2.2, 0.3.0 and 0.4.0-alpha.2 host lines). This release has been verified in the `web` profile with 0.4.0-alpha.2; the desktop client was not verified separately for this release (see Known limits).
+Requires DSH `>=0.2.2-rc.1` (one build preserves compatibility with the 0.2.2, 0.3.0 and 0.4.0-alpha.2 host lines). Personally tested on DSH 0.4.0-rc.1 (209 tests pass; live `repos` route returns HTTP 200) and Linux web 0.3.0-rc.5 (197 tests pass; live `repos` route returns HTTP 200); desktop verification for other versions remains pending.
 
 ### Direct from GitHub (no clone needed)
 
@@ -209,9 +208,9 @@ If the panel takes more than 2 seconds to load, a diagnostic bar appears: phase 
 
 ### Compatibility
 
-- Both `engines.dsh` and the `@deepseek-ai/dsh` peerDependency are `>=0.2.2-rc.1`, open-ended; one release covers the 0.2.2, 0.3.0 and 0.4.0-alpha.2 host lines. Compatibility checks prefer `engines.dsh`; peer is a second declaration marked optional.
-- On 0.4.0-alpha.2 the plugin does not depend on the host Forge worktree service, `/client/directories`, `newFilePreview`, or a custom client roster; Git worktree operations use the git CLI, native preview and the right sidebar use official seats. All local directories in a workspace's default environment participate in repository discovery automatically, and a directory change triggers a fresh scan; `WorkspaceView.path` remains the fallback when environment information is unavailable. LineDiff is a controlled port of `ui-deliverables`; the official package entry does not yet export a replacement component.
-- Since alpha.3, `ui-primitives` is an immediately-loaded client plugin instead of a platform seed module; `dsh.client.inject` now declares `@deepseek-ai/dsh-client-ui-primitives` as a factory load-order dependency. A custom web roster needs that row; when absent, icons and the diff block still degrade through the guarded require.
+- Both `engines.dsh` and the `@deepseek-ai/dsh` peerDependency are `>=0.2.2-rc.1`, open-ended; declared compatibility covers the 0.2.2, 0.3.0 and 0.4.0-alpha.2 host lines. Personally tested versions are listed in DSH compatibility above. Compatibility checks prefer `engines.dsh`; peer is a second declaration marked optional.
+- Upstream compatibility detail for 0.4.0-alpha.2: the plugin does not depend on the host Forge worktree service, `/client/directories`, `newFilePreview`, or a custom client roster; Git worktree operations use the git CLI, native preview and the right sidebar use official seats. All local directories in a workspace's default environment participate in repository discovery automatically, and a directory change triggers a fresh scan; `WorkspaceView.path` remains the fallback when environment information is unavailable. LineDiff is a controlled port of `ui-deliverables`; the official package entry does not yet export a replacement component.
+- Upstream compatibility detail since alpha.3: `ui-primitives` is an immediately-loaded client plugin instead of a platform seed module; `dsh.client.inject` now declares `@deepseek-ai/dsh-client-ui-primitives` as a factory load-order dependency. A custom web roster needs that row; when absent, icons and the diff block still degrade through the guarded require.
 - Settings have one source of truth: `ctx.configForms` is the only entry point, and every row Config field can be written; old `localStorage` config is read only once during upgrade.
 - Built on official public surfaces: the host side uses `webServer.register({ kind: 'prefix' })`, the client side uses the `window.__ModuleLoader__.load({ id, factory })` wrapper and the `slots` service; settings and dictionaries go through the official `configForms` / `locale` registries. Icons are its own SVG; file-type glyphs and the diff block optionally reuse the official `ui-primitives`, falling back to its own drawing when absent.
 - `dsh-better-sidebar` is an optional peer: absent or broken, the plugin still mounts in the native right sidebar.
@@ -226,7 +225,7 @@ Resolution is exact tag -> primary language subtag -> English; English is always
 ### Known limits
 
 - Not yet: multi-select and bulk actions in the changes list, per-file partial commits (changelists), interactive rebase (`rebase -i`) / fixup / squash, patches (`format-patch` / `apply`), a three-way merge conflict editor, blame / file history.
-- The desktop client was not verified separately for this release; client code shared with Web is verified on 0.4.0-alpha.2 Web. Wallpaper opacity and blur were verified only with `dsh-any-background` 0.5.5. Other wallpaper plugins were not tested separately.
+- Desktop client personally tested on 0.4.0-rc.1 (209 tests pass; live `repos` route returns HTTP 200). Other desktop versions were not separately tested. Wallpaper opacity and blur were verified only with `dsh-any-background` 0.5.5. Other wallpaper plugins were not tested separately.
 - Large repositories: 120 commits per page, diff output capped at 400KB (truncated and marked).
 - Commit detail previews are limited to 4 MiB per file; unknown binary types are not decoded or played inline.
 - The plugin never edits files inside `.git` directly; every operation goes through `git` with the normal index and refs.

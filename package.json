@@ -84,5 +84,6 @@
   "bugs": {
     "url": "https://github.com/Kinsman4249/dsh-ide-git/issues"
   },
-  "icon": "./icon.svg"
+  "icon": "./icon.svg",
+  "author": "Kinsman4249"
 }

@@ -102,19 +102,13 @@ Open it:
 
 *Bottom workbench: action rail on the left, commit graph in the middle, changes and commit box on the right.*
 
-| | |
+| Screenshot | What it shows |
 |---|---|
-| ![Commit context menu](docs/screenshots/2-commit-menu.png)<br/>**Commit context menu**: view changed files, copy revision, checkout, new branch / tag, cherry-pick, revert, reset. | ![Centered commit detail window with non-text preview](docs/screenshots/5-commit-detail.png)<br/>**Commit detail window**: draggable, with a dock for switching opened files and text diffs plus image / PDF / audio / video previews in one window. |
-| ![Undo after branch delete](docs/screenshots/3-branch-undo.png)<br/>**Delete with undo**: a deleted branch or stash can be restored for 30 minutes. | ![The same panel in the native right sidebar](docs/screenshots/6-right-sidebar.png)<br/>**Right sidebar**: narrow and tall switches to the stacked layout. |
-
-<details>
-<summary>More screenshots</summary>
-
-![Action rail settings](docs/screenshots/4-rail-settings.png)
-
-*Action rail settings: drag to reorder, show or hide each action.*
-
-</details>
+| ![Commit context menu](docs/screenshots/2-commit-menu.png) | **Commit context menu**: view changed files, copy revision, checkout, new branch / tag, cherry-pick, revert, reset. |
+| ![Centered commit detail window with non-text preview](docs/screenshots/5-commit-detail.png) | **Commit detail window**: draggable, with a dock for switching opened files and text diffs plus image / PDF / audio / video previews in one window. |
+| ![Undo after branch delete](docs/screenshots/3-branch-undo.png) | **Delete with undo**: a deleted branch or stash can be restored for 30 minutes. |
+| ![The same panel in the native right sidebar](docs/screenshots/6-right-sidebar.png) | **Right sidebar**: narrow and tall switches to the stacked layout. |
+| ![Action rail settings](docs/screenshots/4-rail-settings.png) | **Action rail settings**: drag to reorder, show or hide each action. |
 
 ## Core workflows
 

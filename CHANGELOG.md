@@ -4,6 +4,12 @@ All notable changes to this repository are documented in this file.
 
 ## [Unreleased]
 
+## [0.47.7] - 2026-12-29
+
+### Changed
+
+- README screenshot section converted from HTML details/table markup to a Markdown table.
+
 ## [0.47.6] - 2026-12-28
 
 ## [0.47.5] - 2026-12-27

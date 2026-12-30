@@ -26,6 +26,7 @@ Tested DeepSeek Harness versions and the release/branch to use for each:
 
 | DSH version | Release/branch to use | Verification notes |
 |---|---|---|
+| `0.4.0-rc.2` | `main` (package `0.45.3`) | macOS desktop 2026-12-29: 209 tests pass; live POST `/dsh-ide-git/api/version` returns HTTP 200; row active |
 | `0.4.0-rc.1` | `main`, release `v0.47.5` (package `0.45.3`) | macOS desktop: 209 tests pass; live `repos` route returns HTTP 200 |
 | `0.3.0-rc.5` | `linux-0.3` branch, package `0.42.1` (for DSH 0.3 line) | Linux web: 197 tests pass; live `repos` route returns HTTP 200 |
 
@@ -71,7 +72,7 @@ Both can coexist; this plugin does not replace the built-in panel.
 
 ## Install and open
 
-Requires DSH `>=0.2.2-rc.1` (one build preserves compatibility with the 0.2.2, 0.3.0 and 0.4.0-alpha.2 host lines). Personally tested on DSH 0.4.0-rc.1 (209 tests pass; live `repos` route returns HTTP 200) and Linux web 0.3.0-rc.5 (197 tests pass; live `repos` route returns HTTP 200); desktop verification for other versions remains pending.
+Requires DSH `>=0.2.2-rc.1` (one build preserves compatibility with the 0.2.2, 0.3.0 and 0.4.0-alpha.2 host lines). Personally tested on DSH 0.4.0-rc.1 and 0.4.0-rc.2 (209 tests pass; live `repos` route returns HTTP 200 on rc.1 and live `version` route returns HTTP 200 on rc.2) and Linux web 0.3.0-rc.5 (197 tests pass; live `repos` route returns HTTP 200); desktop verification for other versions remains pending.
 
 ### Direct from GitHub (no clone needed)
 
@@ -219,7 +220,7 @@ Resolution is exact tag -> primary language subtag -> English; English is always
 ### Known limits
 
 - Not yet: multi-select and bulk actions in the changes list, per-file partial commits (changelists), interactive rebase (`rebase -i`) / fixup / squash, patches (`format-patch` / `apply`), a three-way merge conflict editor, blame / file history.
-- Desktop client personally tested on 0.4.0-rc.1 (209 tests pass; live `repos` route returns HTTP 200). Other desktop versions were not separately tested. Wallpaper opacity and blur were verified only with `dsh-any-background` 0.5.5. Other wallpaper plugins were not tested separately.
+- Desktop client personally tested on 0.4.0-rc.1 and 0.4.0-rc.2 (209 tests pass; live `repos` route returns HTTP 200 on rc.1 and live `version` route returns HTTP 200 on rc.2). Other desktop versions were not separately tested. Wallpaper opacity and blur were verified only with `dsh-any-background` 0.5.5. Other wallpaper plugins were not tested separately.
 - Large repositories: 120 commits per page, diff output capped at 400KB (truncated and marked).
 - Commit detail previews are limited to 4 MiB per file; unknown binary types are not decoded or played inline.
 - The plugin never edits files inside `.git` directly; every operation goes through `git` with the normal index and refs.

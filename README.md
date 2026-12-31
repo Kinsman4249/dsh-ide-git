@@ -26,7 +26,7 @@ Tested DeepSeek Harness versions and the release/branch to use for each:
 
 | DSH version | Release/branch to use | Verification notes |
 |---|---|---|
-| `0.4.0-rc.2` | `main` (package `0.45.3`) | macOS desktop 2026-12-29: 209 tests pass; live POST `/dsh-ide-git/api/version` returns HTTP 200; row active |
+| `0.4.0-rc.2` | `main`, release `v0.47.8` (package `0.47.8`) | macOS desktop 2026-12-29: 209 tests pass; live POST `/dsh-ide-git/api/version` returns HTTP 200; row active |
 | `0.4.0-rc.1` | `main`, release `v0.47.5` (package `0.45.3`) | macOS desktop: 209 tests pass; live `repos` route returns HTTP 200 |
 | `0.3.0-rc.5` | `linux-0.3` branch, package `0.42.1` (for DSH 0.3 line) | Linux web: 197 tests pass; live `repos` route returns HTTP 200 |
 

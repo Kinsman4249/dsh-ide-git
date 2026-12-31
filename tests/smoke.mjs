@@ -1048,10 +1048,10 @@ test('changelog tracks the current version', () => {
   // maintainer has not published. Either way the newest entry is on top.
   const first = changelog.slice(changelog.indexOf('\n## ') + 1).split('\n')[0]
   if (first === '## Unreleased') {
-    assert.match(changelog, new RegExp('^## v' + pkg.version.replace(/\./g, '\\.') + ' - \\d{4}-\\d{2}-\\d{2}$', 'm'),
+    assert.match(changelog, new RegExp('^## (?:v|\\[)' + pkg.version.replace(/\./g, '\\.') + '(?:\\])? - \\d{4}-\\d{2}-\\d{2}$', 'm'),
       'the released version keeps its dated heading below the unreleased one')
   } else {
-    assert.match(changelog, new RegExp('^## v' + pkg.version.replace(/\./g, '\\.') + ' - \\d{4}-\\d{2}-\\d{2}$', 'm'))
+    assert.match(changelog, new RegExp('^## (?:v|\\[)' + pkg.version.replace(/\./g, '\\.') + '(?:\\])? - \\d{4}-\\d{2}-\\d{2}$', 'm'))
   }
   assert.ok(exists('README.md') && exists('AGENTS.md'))
 })

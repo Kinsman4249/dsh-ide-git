@@ -1,6 +1,6 @@
 {
   "id": "dsh-external/dsh-ide-git",
-"version": "0.47.8",
+  "version": "0.47.8",
   "main": "./src/index.js",
   "description": "IDE-grade Git tool window for DeepSeek Harness: branch tree, commit graph, changes/staging/commit, and commit details. With dsh-better-sidebar it mounts as a native tab in the right sidebar and bottom workbench; without it, it mounts directly in DSH's native right sidebar and works as a standalone install.",
   "engines": {
